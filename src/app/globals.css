@@ -1832,8 +1832,21 @@
   aspect-ratio: 4 / 5;
 }
 
-.hero-plate-label--mobile {
-  display: none;
+.hero-media-frame {
+  padding: 0;
+  background: var(--color-obsidian);
+}
+
+.hero-media-frame__img {
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+.hero-media-frame .media-slot__corner {
+  z-index: 2;
+  color: rgba(245, 245, 243, 0.38);
+  opacity: 1;
+  pointer-events: none;
 }
 
 .hero-split__caption {
@@ -1936,11 +1949,8 @@
     height: auto;
     aspect-ratio: 4 / 3;
   }
-  .hero-plate-label--desktop {
-    display: none;
-  }
-  .hero-plate-label--mobile {
-    display: inline;
+  .hero-media-frame__img {
+    object-position: center 42%;
   }
   .hero-split__caption {
     text-align: left;

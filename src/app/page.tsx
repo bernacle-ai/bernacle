@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import BernacleMark from "@/components/brand/BernacleMark";
 
@@ -124,29 +125,22 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Right Columns 8–12: Framed HF-01 Architectural Media Placeholder */}
+            {/* Right Columns 8–12: Approved HF-01 Architectural Photograph */}
             <figure className="hero-split__media">
-              <div
-                className="media-slot media-slot--dark media-slot--hero"
-                role="img"
-                aria-label="Placeholder for HF-01 monochrome architectural photography"
-              >
+              <div className="media-slot media-slot--dark media-slot--hero hero-media-frame">
+                <Image
+                  src="/media/hf-01-hero.png"
+                  alt="Monochrome architectural installation of precision-milled vertical aluminum louvers and stepped dark concrete lit by a diagonal shaft of daylight"
+                  fill
+                  preload
+                  sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1023px) calc(50vw - 34px), 496px"
+                  quality={85}
+                  className="hero-media-frame__img"
+                />
                 <span className="media-slot__corner media-slot__corner--tl" aria-hidden="true" />
                 <span className="media-slot__corner media-slot__corner--tr" aria-hidden="true" />
                 <span className="media-slot__corner media-slot__corner--bl" aria-hidden="true" />
                 <span className="media-slot__corner media-slot__corner--br" aria-hidden="true" />
-                <div className="media-slot__inner">
-                  <span className="swiss-mono-meta">HF-01</span>
-                  <span className="swiss-mono-micro hero-plate-label--desktop">
-                    4:5 PORTRAIT PLATE
-                  </span>
-                  <span className="swiss-mono-micro hero-plate-label--mobile">
-                    4:3 LANDSCAPE PLATE
-                  </span>
-                  <span className="media-slot__status">
-                    Media slot pending Step 04 generation &amp; approval
-                  </span>
-                </div>
               </div>
               <figcaption className="hero-split__caption swiss-mono-micro">
                 FIG. 01 — MONOCHROME ARCHITECTURAL STUDY
