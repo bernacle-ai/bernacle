@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import BernacleMark from "@/components/brand/BernacleMark";
+import CapabilitiesIndex, {
+  type CapabilityItem,
+} from "@/components/editorial/CapabilitiesIndex";
 
 export const metadata: Metadata = {
   title: {
@@ -14,7 +17,7 @@ export const metadata: Metadata = {
   },
 };
 
-const CAPABILITIES = [
+const CAPABILITIES: CapabilityItem[] = [
   {
     index: "01",
     title: "AI Systems & Automation",
@@ -22,6 +25,9 @@ const CAPABILITIES = [
       "Custom agents, document processing, and workflow automation integrated with your tools.",
     href: "/services#ai",
     slot: "HF-02",
+    studyTitle: "AI Systems & Automation",
+    studyBrief:
+      "Planned macro monochrome study of stacked optical glass and dark machined metal.",
   },
   {
     index: "02",
@@ -30,6 +36,9 @@ const CAPABILITIES = [
       "Unified data infrastructure and internal reporting built for operational visibility.",
     href: "/services#data",
     slot: "HF-03",
+    studyTitle: "Data Pipelines & Intelligence",
+    studyBrief:
+      "Planned architectural study of repeating structural louvers under soft daylight.",
   },
   {
     index: "03",
@@ -38,6 +47,9 @@ const CAPABILITIES = [
       "Internal tools, ERP workflows, and tailored platforms designed around real processes.",
     href: "/services#inventory",
     slot: "HF-04",
+    studyTitle: "Custom Software & Operations",
+    studyBrief:
+      "Planned monochrome composition of modular steel bays and quiet concrete geometry.",
   },
   {
     index: "04",
@@ -46,6 +58,27 @@ const CAPABILITIES = [
       "Fast, accessible web systems engineered for clarity, maintainability, and search structure.",
     href: "/services#websites",
     slot: "HF-05",
+    studyTitle: "Web Engineering & Technical SEO",
+    studyBrief:
+      "Planned raking-light study of crisp folded architectural paper grid planes.",
+  },
+];
+
+const THESIS_TENETS = [
+  {
+    index: "01",
+    title: "Problem before stack",
+    detail: "Architecture follows operational friction, not fashionable tooling.",
+  },
+  {
+    index: "02",
+    title: "Human review gates",
+    detail: "Systems stay inspectable with clear accountability at every stage.",
+  },
+  {
+    index: "03",
+    title: "Maintainable handover",
+    detail: "Clean code and documentation designed for real long-term ownership.",
   },
 ];
 
@@ -53,21 +86,21 @@ const WORK_SLOTS = [
   {
     index: "01",
     slot: "HF-07a",
-    label: "SELECTED PROJECT SLOT 01",
+    label: "Reserved Case Study 01",
     aspect: "3 / 2",
     reverse: false,
   },
   {
     index: "02",
     slot: "HF-07b",
-    label: "SELECTED PROJECT SLOT 02",
+    label: "Reserved Case Study 02",
     aspect: "3 / 2",
     reverse: true,
   },
   {
     index: "03",
     slot: "HF-07c",
-    label: "SELECTED PROJECT SLOT 03",
+    label: "Reserved Case Study 03",
     aspect: "3 / 2",
     reverse: false,
   },
@@ -78,21 +111,25 @@ const PROCESS_STEPS = [
     index: "01",
     title: "Discovery",
     body: "Direct engineering conversation to understand your workflow, constraints, and real bottlenecks.",
+    output: "Shared problem brief",
   },
   {
     index: "02",
     title: "Technical Scope",
     body: "Written specification defining architecture, deliverables, boundaries, and assumptions before build.",
+    output: "Written specification",
   },
   {
     index: "03",
     title: "Iterative Build",
     body: "Structured development with visible demos and human review checkpoints at each milestone.",
+    output: "Reviewable milestones",
   },
   {
     index: "04",
     title: "Review & Handover",
     body: "Testing, clear documentation, and structured walkthroughs so your team can operate confidently.",
+    output: "Code & documentation",
   },
 ];
 
@@ -189,6 +226,21 @@ export default function Home() {
                 friction, human review checkpoints, and maintainable
                 architecture.
               </p>
+              <ul className="thesis-tenets">
+                {THESIS_TENETS.map((tenet) => (
+                  <li key={tenet.index} className="thesis-tenets__item">
+                    <span className="swiss-mono-micro thesis-tenets__index">
+                      {tenet.index}
+                    </span>
+                    <div>
+                      <span className="thesis-tenets__title">{tenet.title}</span>
+                      <span className="thesis-tenets__detail">
+                        {tenet.detail}
+                      </span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
 
@@ -202,7 +254,7 @@ export default function Home() {
               <p>Written scope before engineering begins</p>
             </div>
             <div className="datum-strip__item">
-              <span className="swiss-mono-micro">VERIFIED FACTS</span>
+              <span className="swiss-mono-micro">COMPANY DETAILS</span>
               <p>Founding year &amp; location pending confirmation</p>
             </div>
           </div>
@@ -223,52 +275,7 @@ export default function Home() {
             Engineering Capabilities
           </h2>
 
-          <div className="capabilities-layout">
-            <ul className="capabilities-list">
-              {CAPABILITIES.map((cap) => (
-                <li key={cap.index} className="capabilities-list__item">
-                  <Link href={cap.href} className="capabilities-row">
-                    <span className="capabilities-row__index swiss-mono-meta">
-                      {cap.index}
-                    </span>
-                    <div className="capabilities-row__content">
-                      <h3 className="capabilities-row__title">{cap.title}</h3>
-                      <p className="capabilities-row__summary">{cap.summary}</p>
-                    </div>
-                    <span className="capabilities-row__slot swiss-mono-micro">
-                      {cap.slot}
-                    </span>
-                    <span className="capabilities-row__arrow" aria-hidden="true">
-                      ↗
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-
-            <figure className="capabilities-preview">
-              <div
-                className="media-slot media-slot--paper media-slot--four-three"
-                role="img"
-                aria-label="Placeholder for HF-02 through HF-05 capability imagery"
-              >
-                <span className="media-slot__corner media-slot__corner--tl" aria-hidden="true" />
-                <span className="media-slot__corner media-slot__corner--tr" aria-hidden="true" />
-                <span className="media-slot__corner media-slot__corner--bl" aria-hidden="true" />
-                <span className="media-slot__corner media-slot__corner--br" aria-hidden="true" />
-                <div className="media-slot__inner">
-                  <span className="swiss-mono-meta">HF-02 — HF-05</span>
-                  <span className="swiss-mono-micro">4:3 PREVIEW PLATE</span>
-                  <span className="media-slot__status">
-                    Generated after HF-01 approval
-                  </span>
-                </div>
-              </div>
-              <figcaption className="capabilities-preview__caption swiss-mono-micro">
-                FIG. 02–05 — MONOCHROME MATERIAL STUDIES
-              </figcaption>
-            </figure>
-          </div>
+          <CapabilitiesIndex items={CAPABILITIES} />
         </div>
       </section>
 
@@ -287,9 +294,9 @@ export default function Home() {
               Case studies &amp; engineering monographs
             </h2>
             <p className="work-intro__note">
-              Client attributions, metrics, and permissions are under review.
-              Verified case studies will populate these editorial plates in Step
-              08.
+              Client attributions, metrics, and permissions are under
+              verification. Confirmed engagements will populate these editorial
+              plates once approved.
             </p>
           </div>
 
@@ -309,7 +316,9 @@ export default function Home() {
                   <span className="media-slot__corner media-slot__corner--tr" aria-hidden="true" />
                   <span className="media-slot__corner media-slot__corner--bl" aria-hidden="true" />
                   <span className="media-slot__corner media-slot__corner--br" aria-hidden="true" />
-                  <div className="media-slot__inner">
+                  <span className="work-plate__crosshair work-plate__crosshair--h" aria-hidden="true" />
+                  <span className="work-plate__crosshair work-plate__crosshair--v" aria-hidden="true" />
+                  <div className="media-slot__inner work-plate__slot-inner">
                     <span className="swiss-mono-meta">{item.slot}</span>
                     <span className="swiss-mono-micro">3:2 EDITORIAL PLATE</span>
                     <span className="media-slot__status">
@@ -320,12 +329,26 @@ export default function Home() {
 
                 <div className="work-plate__meta">
                   <div className="work-plate__copy">
-                    <span className="swiss-mono-meta">{item.index} / CASE STUDY</span>
+                    <span className="swiss-mono-meta">{item.index} / ENGAGEMENT</span>
                     <h3>{item.label}</h3>
                     <p>
                       Project title, client permission, and measured outcome are
                       withheld until verification is complete.
                     </p>
+                    <dl className="work-spec-list">
+                      <div className="work-spec-list__row">
+                        <dt className="swiss-mono-micro">STATUS</dt>
+                        <dd>Pending verification</dd>
+                      </div>
+                      <div className="work-spec-list__row">
+                        <dt className="swiss-mono-micro">MEDIA</dt>
+                        <dd>{item.slot} placeholder</dd>
+                      </div>
+                      <div className="work-spec-list__row">
+                        <dt className="swiss-mono-micro">OUTCOME</dt>
+                        <dd>Withheld until confirmed</dd>
+                      </div>
+                    </dl>
                   </div>
                   <Link href="/portfolio" className="swiss-action-link swiss-action-link--light">
                     Portfolio index <span aria-hidden="true">→</span>
@@ -354,11 +377,13 @@ export default function Home() {
           <ol className="process-timeline">
             {PROCESS_STEPS.map((step) => (
               <li key={step.index} className="process-timeline__step">
-                <span className="swiss-mono-meta process-timeline__index">
-                  {step.index}
-                </span>
+                <span className="process-timeline__index">{step.index}</span>
                 <h3>{step.title}</h3>
                 <p>{step.body}</p>
+                <div className="process-timeline__output">
+                  <span className="swiss-mono-micro">OUTPUT</span>
+                  <span>{step.output}</span>
+                </div>
               </li>
             ))}
           </ol>
@@ -372,10 +397,15 @@ export default function Home() {
             <span id="perspective-heading" className="swiss-mono-meta">
               [05 / CLIENT PERSPECTIVE]
             </span>
-            <p className="perspective-slot__text">
-              Verified client testimonial slot — withheld pending written
-              attribution and permission.
-            </p>
+            <div className="perspective-slot__body">
+              <span className="perspective-slot__mark" aria-hidden="true">
+                “
+              </span>
+              <p className="perspective-slot__text">
+                Verified client attribution and written permission are pending.
+                No unverified testimonials are published.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -390,8 +420,8 @@ export default function Home() {
             </h2>
             <p>
               Start with a clear problem statement. Online email delivery is
-              currently deferred during this phase; the contact page provides
-              validated frontend intake.
+              pending backend integration; the contact page provides validated
+              frontend inquiry intake.
             </p>
             <div className="closing-cta__actions">
               <Link href="/contact" className="swiss-btn swiss-btn--invert">
