@@ -3963,3 +3963,433 @@ a.pf-ledger__row:focus-visible {
     grid-column: auto;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   STEP 09 — /CONTACT SWISS-EDITORIAL FRONTEND & VALIDATION
+   (Scoped classes; Steps 01–08 untouched)
+   ═══════════════════════════════════════════════════════════════ */
+
+.ct-layout {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 48px;
+  align-items: start;
+}
+
+.ct-rail {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  min-width: 0;
+}
+
+.ct-rail__title {
+  font-family: var(--font-sans);
+  font-size: var(--type-heading-md);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  margin-bottom: 24px;
+}
+
+.ct-guide-list {
+  border-top: 1px solid var(--color-rule-light);
+}
+
+.ct-guide-row {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 14px;
+  align-items: baseline;
+  padding-block: 18px;
+  border-bottom: 1px solid var(--color-rule-light);
+}
+
+.ct-guide-row > span {
+  color: var(--color-stone);
+}
+
+.ct-guide-row h3 {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-ink);
+  margin-bottom: 4px;
+}
+
+.ct-guide-row p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--color-slate);
+}
+
+.ct-privacy-box {
+  border-top: 1px solid var(--color-ink);
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ct-privacy-box > span {
+  color: var(--color-ink);
+}
+
+.ct-privacy-box p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--color-slate);
+}
+
+.ct-form-wrap {
+  grid-column: 6 / span 7;
+  min-width: 0;
+}
+
+.ct-form-fallback {
+  padding: 48px 0;
+  border-top: 1px solid var(--color-rule-light);
+  color: var(--color-stone);
+}
+
+.ct-form {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.ct-error-summary {
+  border: 1px solid var(--color-error-light);
+  background: rgba(185, 28, 28, 0.04);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--color-error-light);
+}
+
+.ct-error-summary:focus-visible {
+  outline: 2px solid var(--color-error-light);
+  outline-offset: 2px;
+}
+
+.ct-error-summary ul {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ct-error-summary a {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--color-error-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ct-form__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 24px;
+  border-top: 1px solid var(--color-rule-light);
+  padding-top: 28px;
+}
+
+.ct-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ct-field--full {
+  grid-column: 1 / -1;
+}
+
+.ct-field__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ct-label {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.ct-req {
+  color: var(--color-ink);
+}
+
+.ct-opt {
+  color: var(--color-stone);
+}
+
+.ct-input,
+.ct-select,
+.ct-textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  background: #FFFFFF;
+  border: 1px solid var(--color-rule-light-strong);
+  border-radius: var(--radius-none);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--color-ink);
+  transition: border-color var(--dur-micro) var(--ease-utility),
+    background-color var(--dur-micro) var(--ease-utility);
+}
+
+.ct-input::placeholder,
+.ct-textarea::placeholder {
+  color: #767672;
+}
+
+.ct-select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--color-ink) 50%),
+    linear-gradient(135deg, var(--color-ink) 50%, transparent 50%);
+  background-position: calc(100% - 18px) calc(50% - 2px),
+    calc(100% - 13px) calc(50% - 2px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 38px;
+  cursor: pointer;
+}
+
+.ct-textarea {
+  min-height: 156px;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.ct-input:hover,
+.ct-select:hover,
+.ct-textarea:hover {
+  border-color: var(--color-ink);
+}
+
+.ct-input:focus-visible,
+.ct-select:focus-visible,
+.ct-textarea:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+  border-color: var(--color-ink);
+}
+
+.ct-input.is-invalid,
+.ct-select.is-invalid,
+.ct-textarea.is-invalid {
+  border-color: var(--color-error-light);
+  background-color: #FEF2F2;
+}
+
+.ct-input.is-invalid:focus-visible,
+.ct-select.is-invalid:focus-visible,
+.ct-textarea.is-invalid:focus-visible {
+  outline-color: var(--color-error-light);
+}
+
+.ct-field__footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ct-hint {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-stone);
+}
+
+.ct-count {
+  color: var(--color-stone);
+  flex-shrink: 0;
+}
+
+.ct-error {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-error-light);
+}
+
+.ct-submit-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-rule-light);
+}
+
+.ct-submit-btn {
+  cursor: pointer;
+  min-height: 48px;
+}
+
+.ct-submit-note {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--color-slate);
+  max-width: 58ch;
+}
+
+/* Honest pending-integration summary state */
+.ct-notice-panel {
+  border: 1px solid var(--color-ink);
+  background: var(--color-paper);
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ct-notice-panel:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.ct-notice-panel__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-rule-light);
+  color: var(--color-ink);
+}
+
+.ct-notice-panel__meta > span:last-child {
+  padding: 4px 8px;
+  border: 1px dashed var(--color-ink);
+  color: var(--color-ink);
+}
+
+.ct-notice-panel__title {
+  font-family: var(--font-sans);
+  font-size: var(--type-heading-md);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+.ct-notice-panel__body {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-slate);
+  max-width: 60ch;
+}
+
+.ct-summary-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+  padding-block: 20px;
+  border-top: 1px solid var(--color-rule-light);
+  border-bottom: 1px solid var(--color-rule-light);
+}
+
+.ct-summary-list__full {
+  grid-column: 1 / -1;
+}
+
+.ct-summary-list dt {
+  color: var(--color-stone);
+  margin-bottom: 4px;
+}
+
+.ct-summary-list dd {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+.ct-summary-list__pre {
+  white-space: pre-wrap;
+}
+
+.ct-notice-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ct-btn-outline {
+  background: transparent;
+  color: var(--color-ink);
+  border: 1px solid var(--color-ink);
+  cursor: pointer;
+}
+
+.ct-btn-outline:hover,
+.ct-btn-outline:focus-visible {
+  background: rgba(17, 17, 17, 0.06);
+}
+
+.ct-copy-hint {
+  font-size: 13px;
+  color: var(--color-notice-light);
+}
+
+.ct-notice-panel__next {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--color-slate);
+}
+
+.ct-inline-link {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 1023px) {
+  .ct-layout {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .ct-rail,
+  .ct-form-wrap {
+    grid-column: auto;
+  }
+  .ct-rail {
+    order: 2;
+  }
+  .ct-form-wrap {
+    order: 1;
+  }
+  .ct-form__grid {
+    border-top: 0;
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .ct-form__grid,
+  .ct-summary-list {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .ct-field__footer {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .ct-submit-btn,
+  .ct-notice-panel__actions .swiss-btn {
+    width: 100%;
+  }
+  .ct-notice-panel {
+    padding: 24px 20px;
+  }
+}

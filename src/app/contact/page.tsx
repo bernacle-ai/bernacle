@@ -1,159 +1,168 @@
-"use client";
-
-import { useState } from "react";
+import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
+import ContactForm from "@/components/contact/ContactForm";
 
-export default function Contact() {
-  const [form, setForm] = useState({
-    name: "", email: "", company: "", type: "", budget: "", message: "",
-  });
-  const [errors, setErrors] = useState<Record<string, string>>({});
-  const [done, setDone] = useState(false);
+export const metadata: Metadata = {
+  title: "Contact",
+  description:
+    "Discuss an AI, machine learning, data pipeline, custom software, or web engineering problem with BERNACLE. Online email submission is currently pending backend integration.",
+  alternates: {
+    canonical: "/contact",
+  },
+};
 
-  const validate = () => {
-    const e: Record<string, string> = {};
-    if (!form.name.trim()) e.name = "Enter your full name.";
-    if (!form.email.trim() || !/\S+@\S+\.\S+/.test(form.email)) e.email = "Enter a valid email address.";
-    if (!form.company.trim()) e.company = "Enter your company or business name.";
-    if (!form.type) e.type = "Select a project type.";
-    if (!form.message.trim() || form.message.length < 20) e.message = "Tell us a bit more, at least 20 characters.";
-    return e;
-  };
+const BRIEF_GUIDES = [
+  {
+    index: "01",
+    title: "The operational problem",
+    body: "Describe what slows the team down today, where errors happen, or what workflow needs to scale reliably.",
+  },
+  {
+    index: "02",
+    title: "Current tools & data",
+    body: "List the spreadsheets, databases, APIs, or internal tools the solution needs to connect with or replace.",
+  },
+  {
+    index: "03",
+    title: "Constraints & boundaries",
+    body: "Flag compliance requirements, hosting preferences, internal maintenance capacity, or fixed decision dates.",
+  },
+  {
+    index: "04",
+    title: "What success looks like",
+    body: "Focus on the practical operational outcome rather than prescribing a specific model or framework upfront.",
+  },
+];
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const errs = validate();
-    if (Object.keys(errs).length > 0) { setErrors(errs); return; }
-    setErrors({});
-    setDone(true);
-  };
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    const { name, value } = e.target;
-    setForm(p => ({ ...p, [name]: value }));
-    if (errors[name]) setErrors(p => ({ ...p, [name]: "" }));
-  };
-
+export default function ContactPage() {
   return (
-    <main>
-      <section className="page-header">
-        <div className="container">
-          <p className="page-label">Get in touch</p>
-          <h1>Let's talk about your project</h1>
-          <p className="page-intro">
-            We start every engagement with a conversation, not a quote. Tell us about your business and what you're trying to fix, and we'll tell you honestly whether we can help.
-          </p>
+    <main className="contact-editorial">
+      {/* ━━━ BAND 01 — EDITORIAL OPENING (Obsidian #080808) ━━━ */}
+      <section className="subpage-hero" aria-labelledby="contact-heading">
+        <div className="swiss-container">
+          <div className="subpage-hero__meta">
+            <span className="swiss-mono-meta">[CONTACT]</span>
+            <span className="swiss-mono-micro">PROJECT INQUIRY</span>
+          </div>
+
+          <div className="subpage-hero__grid">
+            <div className="subpage-hero__lead">
+              <h1 id="contact-heading" className="subpage-hero__title">
+                Discuss an engineering problem.
+              </h1>
+              <p className="subpage-hero__intro">
+                Share the workflow, operational constraint, or system you need
+                to build. Clear context upfront makes technical scoping more
+                useful than a generic estimate.
+              </p>
+            </div>
+
+            <aside
+              className="subpage-hero__note"
+              aria-label="Submission delivery status"
+            >
+              <span className="swiss-mono-micro">DELIVERY STATUS</span>
+              <p>
+                Online email submission is not connected yet. The form validates
+                locally in your browser without sending or storing data.
+              </p>
+            </aside>
+          </div>
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <div className="contact-grid">
+      {/* ━━━ BAND 02 — STRUCTURED INTAKE & PRIVACY (Warm Paper #F6F6F4) ━━━ */}
+      <section
+        className="chapter chapter--paper ct-intake"
+        aria-labelledby="intake-heading"
+      >
+        <div className="swiss-container">
+          <div className="section-meta-bar">
+            <span className="swiss-mono-meta">[01 / INQUIRY BRIEF]</span>
+            <span className="swiss-mono-micro">FRONTEND VALIDATION ONLY</span>
+          </div>
 
-            {/* Sidebar */}
-            <div className="contact-sidebar">
-              <h2>What happens next</h2>
-              <div className="whats-next">
-                {[
-                  { n: 1, t: "We read your message", b: "A real person on our team reviews every enquiry. No bots, no auto-sorting." },
-                  { n: 2, t: "We respond within 1 business day", b: "We'll reply with questions, context, or a proposed time to talk, whichever is most useful." },
-                  { n: 3, t: "Discovery call (30 min)", b: "We get on a call to understand your situation in full before we scope anything." },
-                ].map(s => (
-                  <div key={s.n} className="wn-step">
-                    <div className="wn-num">{s.n}</div>
-                    <div>
-                      <h3>{s.t}</h3>
-                      <p>{s.b}</p>
-                    </div>
-                  </div>
-                ))}
+          <div className="ct-layout">
+            {/* Left guidance & privacy rail */}
+            <aside className="ct-rail" aria-label="Inquiry guidance and privacy">
+              <div>
+                <h2 id="intake-heading" className="ct-rail__title">
+                  What helps us evaluate a brief
+                </h2>
+                <ol className="ct-guide-list">
+                  {BRIEF_GUIDES.map((item) => (
+                    <li key={item.index} className="ct-guide-row">
+                      <span className="swiss-mono-meta">{item.index}</span>
+                      <div>
+                        <h3>{item.title}</h3>
+                        <p>{item.body}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
               </div>
-              <div className="contact-direct-info">
-                <h3>Prefer to reach us directly?</h3>
-                <a href="mailto:info@bernacle.com" className="direct-link">
-                  <span className="di">✉</span> info@bernacle.com
-                </a>
-                <a href="tel:+918300643821" className="direct-link">
-                  <span className="di">☎</span> +91 83006 43821
-                </a>
-                <p className="direct-location">
-                  <span className="di">📍</span> Tamil Nadu, India
+
+              <div className="ct-privacy-box">
+                <span className="swiss-mono-micro">
+                  PRIVACY &amp; SUBMISSION EXPECTATIONS
+                </span>
+                <p>
+                  This page currently operates as a frontend-only inquiry form.
+                  No email service, database, or tracking endpoint receives what
+                  you enter here, and no message is stored after you close the
+                  tab.
+                </p>
+                <p>
+                  Direct email, phone number, office location, and confirmed
+                  response-time commitments are intentionally omitted until
+                  verified for publication.
                 </p>
               </div>
+            </aside>
+
+            {/* Right structured form */}
+            <div className="ct-form-wrap">
+              <Suspense
+                fallback={
+                  <div className="ct-form-fallback" aria-live="polite">
+                    <span className="swiss-mono-meta">LOADING FORM…</span>
+                  </div>
+                }
+              >
+                <ContactForm />
+              </Suspense>
             </div>
+          </div>
+        </div>
+      </section>
 
-            {/* Form */}
-            <div className="contact-form-card">
-              {done ? (
-                <div className="form-success">
-                  <div className="success-icon">✓</div>
-                  <h2>Message received</h2>
-                  <p>
-                    Thanks for reaching out. We've received your message and will reply to <strong>{form.email}</strong> within one business day.
-                  </p>
-                  <Link href="/" className="btn btn-secondary" style={{ marginTop: "24px" }}>
-                    Back to Home
-                  </Link>
-                </div>
-              ) : (
-                <form className="cform" onSubmit={handleSubmit} noValidate>
-                  <div className="frow">
-                    <div className="fgroup">
-                      <label htmlFor="name">Full name *</label>
-                      <input id="name" name="name" type="text" placeholder="Jane Smith" value={form.name} onChange={handleChange} className={errors.name ? "ferr-input" : ""} autoComplete="name" />
-                      {errors.name && <span className="ferr">{errors.name}</span>}
-                    </div>
-                    <div className="fgroup">
-                      <label htmlFor="email">Work email *</label>
-                      <input id="email" name="email" type="email" placeholder="jane@company.com" value={form.email} onChange={handleChange} className={errors.email ? "ferr-input" : ""} autoComplete="email" />
-                      {errors.email && <span className="ferr">{errors.email}</span>}
-                    </div>
-                  </div>
-
-                  <div className="fgroup">
-                    <label htmlFor="company">Company / Business name *</label>
-                    <input id="company" name="company" type="text" placeholder="Acme Corp" value={form.company} onChange={handleChange} className={errors.company ? "ferr-input" : ""} autoComplete="organization" />
-                    {errors.company && <span className="ferr">{errors.company}</span>}
-                  </div>
-
-                  <div className="frow">
-                    <div className="fgroup">
-                      <label htmlFor="type">Project type *</label>
-                      <select id="type" name="type" value={form.type} onChange={handleChange} className={errors.type ? "ferr-input" : ""}>
-                        <option value="">Select one...</option>
-                        <option value="website">Custom Website</option>
-                        <option value="ai">AI System / Chatbot</option>
-                        <option value="automation">Workflow Automation</option>
-                        <option value="inventory">Inventory Management</option>
-                        <option value="marketing">Digital Marketing / SEO</option>
-                        <option value="other">Something else</option>
-                      </select>
-                      {errors.type && <span className="ferr">{errors.type}</span>}
-                    </div>
-                    <div className="fgroup">
-                      <label htmlFor="budget">Approximate budget</label>
-                      <select id="budget" name="budget" value={form.budget} onChange={handleChange}>
-                        <option value="">Prefer not to say</option>
-                        <option value="under5k">Under $5,000</option>
-                        <option value="5k-15k">$5,000 to $15,000</option>
-                        <option value="15k-50k">$15,000 to $50,000</option>
-                        <option value="over50k">Over $50,000</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <div className="fgroup">
-                    <label htmlFor="message">What are you trying to solve? *</label>
-                    <textarea id="message" name="message" rows={5} placeholder="Describe the business problem you're facing, your current process, and what a good outcome looks like for you." value={form.message} onChange={handleChange} className={errors.message ? "ferr-input" : ""} />
-                    {errors.message && <span className="ferr">{errors.message}</span>}
-                  </div>
-
-                  <button type="submit" className="btn btn-primary btn-full">Send message</button>
-                  <p className="form-note">We reply within 1 business day. No spam, ever.</p>
-                </form>
-              )}
+      {/* ━━━ BAND 03 — RESTRAINED CLOSING SECTION (Obsidian #080808) ━━━ */}
+      <section
+        className="chapter chapter--obsidian closing-cta"
+        aria-labelledby="contact-next-heading"
+      >
+        <div className="swiss-container closing-cta__inner">
+          <div className="closing-cta__copy">
+            <span className="swiss-mono-meta">[EXPLORE]</span>
+            <h2 id="contact-next-heading">
+              Review capabilities while online delivery is prepared.
+            </h2>
+            <p>
+              Inspect how we structure technical scopes, engineering disciplines,
+              and conceptual architecture studies.
+            </p>
+            <div className="closing-cta__actions">
+              <Link href="/services" className="swiss-btn swiss-btn--invert">
+                Explore services <span aria-hidden="true">→</span>
+              </Link>
+              <Link
+                href="/plans"
+                className="swiss-action-link swiss-action-link--light"
+              >
+                Engagement models <span aria-hidden="true">→</span>
+              </Link>
             </div>
-
           </div>
         </div>
       </section>
