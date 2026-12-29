@@ -137,7 +137,12 @@ export default function Home() {
                 <span className="media-slot__corner media-slot__corner--br" aria-hidden="true" />
                 <div className="media-slot__inner">
                   <span className="swiss-mono-meta">HF-01</span>
-                  <span className="swiss-mono-micro">4:5 PORTRAIT PLATE</span>
+                  <span className="swiss-mono-micro hero-plate-label--desktop">
+                    4:5 PORTRAIT PLATE
+                  </span>
+                  <span className="swiss-mono-micro hero-plate-label--mobile">
+                    4:3 LANDSCAPE PLATE
+                  </span>
                   <span className="media-slot__status">
                     Media slot pending Step 04 generation &amp; approval
                   </span>
@@ -320,12 +325,14 @@ export default function Home() {
                 </div>
 
                 <div className="work-plate__meta">
-                  <span className="swiss-mono-meta">{item.index} / CASE STUDY</span>
-                  <h3>{item.label}</h3>
-                  <p>
-                    Project title, client permission, and measured outcome are
-                    withheld until verification is complete.
-                  </p>
+                  <div className="work-plate__copy">
+                    <span className="swiss-mono-meta">{item.index} / CASE STUDY</span>
+                    <h3>{item.label}</h3>
+                    <p>
+                      Project title, client permission, and measured outcome are
+                      withheld until verification is complete.
+                    </p>
+                  </div>
                   <Link href="/portfolio" className="swiss-action-link swiss-action-link--light">
                     Portfolio index <span aria-hidden="true">→</span>
                   </Link>
