@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import SiteHeader from "@/components/layout/SiteHeader";
+import SiteFooter from "@/components/layout/SiteFooter";
 import SkipLink from "@/components/layout/SkipLink";
 
 const geist = Geist({
@@ -50,11 +50,11 @@ export default function RootLayout({
     <html lang="en" className={`${geist.variable} ${ibmPlexMono.variable}`}>
       <body>
         <SkipLink />
-        <Navbar />
+        <SiteHeader />
         <div id="main-content" tabIndex={-1}>
           {children}
         </div>
-        <Footer />
+        <SiteFooter />
       </body>
     </html>
   );

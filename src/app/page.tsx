@@ -1,308 +1,412 @@
-import Link from "next/link";
 import type { Metadata } from "next";
+import Link from "next/link";
+import BernacleMark from "@/components/brand/BernacleMark";
 
 export const metadata: Metadata = {
-  title: "Bernacle — AI Solutions for Indian Businesses",
-  description: "We build custom AI systems, workflow automation, and intelligent internal tools for growing Indian businesses. Fixed price, full ownership, built for how you actually work.",
+  title: {
+    absolute: "BERNACLE — AI, ML & Technology Engineering",
+  },
+  description:
+    "Custom AI systems, machine learning workflows, data pipelines, and software engineered around how your business actually operates.",
+  alternates: {
+    canonical: "/",
+  },
 };
+
+const CAPABILITIES = [
+  {
+    index: "01",
+    title: "AI Systems & Automation",
+    summary:
+      "Custom agents, document processing, and workflow automation integrated with your tools.",
+    href: "/services#ai",
+    slot: "HF-02",
+  },
+  {
+    index: "02",
+    title: "Data Pipelines & Intelligence",
+    summary:
+      "Unified data infrastructure and internal reporting built for operational visibility.",
+    href: "/services#data",
+    slot: "HF-03",
+  },
+  {
+    index: "03",
+    title: "Custom Software & Operations",
+    summary:
+      "Internal tools, ERP workflows, and tailored platforms designed around real processes.",
+    href: "/services#inventory",
+    slot: "HF-04",
+  },
+  {
+    index: "04",
+    title: "Web Engineering & Technical SEO",
+    summary:
+      "Fast, accessible web systems engineered for clarity, maintainability, and search structure.",
+    href: "/services#websites",
+    slot: "HF-05",
+  },
+];
+
+const WORK_SLOTS = [
+  {
+    index: "01",
+    slot: "HF-07a",
+    label: "SELECTED PROJECT SLOT 01",
+    aspect: "3 / 2",
+    reverse: false,
+  },
+  {
+    index: "02",
+    slot: "HF-07b",
+    label: "SELECTED PROJECT SLOT 02",
+    aspect: "3 / 2",
+    reverse: true,
+  },
+  {
+    index: "03",
+    slot: "HF-07c",
+    label: "SELECTED PROJECT SLOT 03",
+    aspect: "3 / 2",
+    reverse: false,
+  },
+];
+
+const PROCESS_STEPS = [
+  {
+    index: "01",
+    title: "Discovery",
+    body: "Direct engineering conversation to understand your workflow, constraints, and real bottlenecks.",
+  },
+  {
+    index: "02",
+    title: "Technical Scope",
+    body: "Written specification defining architecture, deliverables, boundaries, and assumptions before build.",
+  },
+  {
+    index: "03",
+    title: "Iterative Build",
+    body: "Structured development with visible demos and human review checkpoints at each milestone.",
+  },
+  {
+    index: "04",
+    title: "Review & Handover",
+    body: "Testing, clear documentation, and structured walkthroughs so your team can operate confidently.",
+  },
+];
 
 export default function Home() {
   return (
-    <main>
-
-      {/* ━━━━━ HERO ━━━━━ */}
-      <section className="hero">
-        <div className="container">
-          <div className="hero-inner">
-
-            {/* Left */}
-            <div>
-              <div className="hero-badge">
-                <span>Built for Indian businesses, not Silicon Valley templates</span>
-              </div>
-              <h1 className="hero-title">
-                AI solutions built<br />
-                for <span className="accent">your</span> business,<br />
-                your way.
+    <main className="home-editorial">
+      {/* ━━━ BAND 01 — HERO (Concept A Asymmetric Split + Concept B Datum Bar) ━━━ */}
+      <section className="hero-split" aria-labelledby="hero-heading">
+        <div className="swiss-container hero-split__frame">
+          <div className="hero-split__grid">
+            {/* Left Columns 1–7: Independent High-Contrast Typography on Solid #080808 */}
+            <div className="hero-split__content">
+              <p className="swiss-mono-meta hero-split__eyebrow">
+                AI, ML &amp; TECHNOLOGY ENGINEERING
+              </p>
+              <h1 id="hero-heading" className="hero-split__title">
+                Intelligent systems, engineered around how you work.
               </h1>
-              <p className="hero-sub">
-                Growing businesses in India are drowning in manual work, broken Excel sheets, and tools that were never built for them. We change that with custom AI systems that actually work the way you do.
+              <p className="hero-split__lead">
+                Custom AI workflows, data pipelines, and software designed for
+                real operational clarity.
               </p>
-              <div className="hero-actions">
-                <Link href="/contact" className="btn btn-primary">Book a free 30-min call</Link>
-                <Link href="/portfolio" className="btn btn-ghost-light">See our work</Link>
+              <div className="hero-split__actions">
+                <Link href="/contact" className="swiss-btn swiss-btn--invert">
+                  Start a Project <span aria-hidden="true">→</span>
+                </Link>
+                <Link href="/portfolio" className="swiss-action-link swiss-action-link--light">
+                  See our work <span aria-hidden="true">→</span>
+                </Link>
               </div>
             </div>
 
-            {/* Right: proof card */}
-            <div className="hero-card">
-              <div className="hero-stat-row">
-                <div className="hero-stat">
-                  <span className="hero-stat-num">2022</span>
-                  <span className="hero-stat-label">Operating since</span>
-                </div>
-                <div className="hero-stat">
-                  <span className="hero-stat-num">5+</span>
-                  <span className="hero-stat-label">Industries served</span>
-                </div>
-                <div className="hero-stat">
-                  <span className="hero-stat-num">100%</span>
-                  <span className="hero-stat-label">Fixed-price projects</span>
-                </div>
-                <div className="hero-stat">
-                  <span className="hero-stat-num">30</span>
-                  <span className="hero-stat-label">Days post-launch support</span>
-                </div>
-              </div>
-              <div className="hero-process">
-                <div className="hero-process-item">
-                  <div className="hpi-dot" />
-                  <span className="hpi-text">Discovery call in Tamil or English, no jargon</span>
-                </div>
-                <div className="hero-process-item">
-                  <div className="hpi-dot" />
-                  <span className="hpi-text">Written scope with fixed price before we start</span>
-                </div>
-                <div className="hero-process-item">
-                  <div className="hpi-dot" />
-                  <span className="hpi-text">You own 100% of the code on delivery</span>
+            {/* Right Columns 8–12: Framed HF-01 Architectural Media Placeholder */}
+            <figure className="hero-split__media">
+              <div
+                className="media-slot media-slot--dark media-slot--hero"
+                role="img"
+                aria-label="Placeholder for HF-01 monochrome architectural photography"
+              >
+                <span className="media-slot__corner media-slot__corner--tl" aria-hidden="true" />
+                <span className="media-slot__corner media-slot__corner--tr" aria-hidden="true" />
+                <span className="media-slot__corner media-slot__corner--bl" aria-hidden="true" />
+                <span className="media-slot__corner media-slot__corner--br" aria-hidden="true" />
+                <div className="media-slot__inner">
+                  <span className="swiss-mono-meta">HF-01</span>
+                  <span className="swiss-mono-micro">4:5 PORTRAIT PLATE</span>
+                  <span className="media-slot__status">
+                    Media slot pending Step 04 generation &amp; approval
+                  </span>
                 </div>
               </div>
-            </div>
+              <figcaption className="hero-split__caption swiss-mono-micro">
+                FIG. 01 — MONOCHROME ARCHITECTURAL STUDY
+              </figcaption>
+            </figure>
+          </div>
 
+          {/* Concept B Bottom Datum Bar */}
+          <div className="hero-datum">
+            <div className="hero-datum__left">
+              <span className="swiss-mono-micro">[01 / INDEX]</span>
+              <span className="swiss-mono-micro hero-datum__sep" aria-hidden="true">
+                /
+              </span>
+              <span className="swiss-mono-micro">AI, ML &amp; SOFTWARE</span>
+            </div>
+            <div className="hero-datum__center swiss-mono-micro">
+              OPERATING DETAILS PENDING VERIFICATION
+            </div>
+            <a href="#thesis" className="hero-datum__scroll swiss-mono-micro">
+              SCROLL <span aria-hidden="true">↓</span>
+            </a>
           </div>
         </div>
       </section>
 
-      {/* ━━━━━ PROOF STRIP ━━━━━ */}
-      <div className="proof-strip">
-        <div className="container">
-          <div className="proof-inner">
-            <div className="proof-item">
-              <strong>Tamil Nadu, India</strong>
-              <span>Serving businesses across India</span>
-            </div>
-            <div className="proof-divider" />
-            <div className="proof-item">
-              <strong>No surprise invoices</strong>
-              <span>Fixed-price, agreed before we start</span>
-            </div>
-            <div className="proof-divider" />
-            <div className="proof-item">
-              <strong>Works in Indian context</strong>
-              <span>WhatsApp, UPI, GST, and more</span>
-            </div>
-            <div className="proof-divider" />
-            <div className="proof-item">
-              <strong>Full code handover</strong>
-              <span>You own what we build, forever</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* ━━━━━ BENTO GRID: CAPABILITIES ━━━━━ */}
-      <section className="bento-section">
-        <div className="container">
-          <div style={{ marginBottom: "48px" }}>
-            <span className="section-label">What we solve</span>
-            <h2 className="section-title">Real problems for Indian businesses.</h2>
-            <p className="section-subtitle">Most software is built for Western markets. We understand the Indian business context — GST compliance, WhatsApp-first customers, multi-branch operations, and teams that juggle ten things at once.</p>
+      {/* ━━━ BAND 02 — EDITORIAL THESIS LEDGER (Warm Paper #F6F6F4) ━━━ */}
+      <section id="thesis" className="chapter chapter--paper" aria-labelledby="thesis-heading">
+        <div className="swiss-container">
+          <div className="section-meta-bar">
+            <span className="swiss-mono-meta">[01 / THESIS]</span>
+            <span className="swiss-mono-micro">ENGINEERING PRACTICE</span>
           </div>
 
-          <div className="bento-grid">
-
-            {/* Wide: AI Workflows */}
-            <div className="bento-card bento-card--wide bento-card--tall bento-card--dark">
-              <span className="bento-card-icon">⬡</span>
-              <span className="bento-card-label">AI & Automation</span>
-              <h3 className="bento-card-title lg">Custom AI Agents & Automation</h3>
-              <p className="bento-card-desc">
-                Stop doing manually what a machine should handle. We build AI agents, WhatsApp bots, and workflow automation tailored to your team&apos;s actual daily processes.
+          <div className="thesis-grid">
+            <div className="thesis-grid__lead">
+              <h2 id="thesis-heading" className="thesis-title">
+                Software should adapt to your operation, not force your team
+                into generic templates.
+              </h2>
+            </div>
+            <div className="thesis-grid__body">
+              <p>
+                We design and build custom AI, machine learning, and software
+                systems from the ground up — starting from actual operational
+                friction, human review checkpoints, and maintainable
+                architecture.
               </p>
-              <ul className="bento-card-list">
-                <li>WhatsApp & voice-based AI agents</li>
-                <li>GST, invoice & document automation</li>
-                <li>Custom RAG systems on your data</li>
-                <li>Fully deployed, fully yours</li>
-              </ul>
-              <Link href="/services#ai" className="bento-card-arrow">
-                Learn more <span>→</span>
-              </Link>
             </div>
+          </div>
 
-            {/* Narrow: Since 2022 */}
-            <div className="bento-card bento-card--narrow bento-card--stat">
-              <span className="bento-card-label">Operating since</span>
-              <div className="bento-card-stat-num">2022</div>
-              <p className="bento-card-desc">Building solutions for Indian businesses, not selling generic packages.</p>
+          <div className="datum-strip">
+            <div className="datum-strip__item">
+              <span className="swiss-mono-micro">DISCIPLINE</span>
+              <p>AI, ML, Data &amp; Custom Software</p>
             </div>
-
-            {/* Narrow: Fixed price */}
-            <div className="bento-card bento-card--narrow bento-card--stat bento-card--accent">
-              <span className="bento-card-label">Our promise</span>
-              <div className="bento-card-stat-num">Fixed<br />price</div>
-              <p className="bento-card-desc">Written scope, agreed cost, no surprises.</p>
+            <div className="datum-strip__item">
+              <span className="swiss-mono-micro">ENGAGEMENT</span>
+              <p>Written scope before engineering begins</p>
             </div>
-
-            {/* Row 2 */}
-            {/* Third: Operations */}
-            <div className="bento-card bento-card--third bento-card--ink">
-              <span className="bento-card-icon">▦</span>
-              <span className="bento-card-label">Operations</span>
-              <h3 className="bento-card-title">Inventory & ERP Systems</h3>
-              <p className="bento-card-desc">Multi-branch stock, GST billing, vendor management — built exactly for how your business runs, not a template you bend yourself around.</p>
-              <Link href="/services#inventory" className="bento-card-arrow">
-                See how <span>→</span>
-              </Link>
+            <div className="datum-strip__item">
+              <span className="swiss-mono-micro">VERIFIED FACTS</span>
+              <p>Founding year &amp; location pending confirmation</p>
             </div>
-
-            {/* Third: Data & Insights */}
-            <div className="bento-card bento-card--third">
-              <span className="bento-card-icon">◈</span>
-              <span className="bento-card-label">Data & Intelligence</span>
-              <h3 className="bento-card-title">Business Intelligence</h3>
-              <p className="bento-card-desc">Turn scattered data from Tally, Excel, and WhatsApp into one dashboard that tells you what&apos;s actually happening in your business.</p>
-              <Link href="/services#data" className="bento-card-arrow">
-                See how <span>→</span>
-              </Link>
-            </div>
-
-            {/* Third: Growth */}
-            <div className="bento-card bento-card--third">
-              <span className="bento-card-icon">◎</span>
-              <span className="bento-card-label">Digital Growth</span>
-              <h3 className="bento-card-title">AI-Powered Marketing</h3>
-              <p className="bento-card-desc">Programmatic SEO, automated content pipelines, and lead generation built to get your business found by customers in India who are looking for you.</p>
-              <Link href="/services#marketing" className="bento-card-arrow">
-                See how <span>→</span>
-              </Link>
-            </div>
-
-            {/* Row 3: Full-width problem statement */}
-            <div className="bento-card bento-card--full" style={{ gridRow: "span 1", minHeight: "160px", flexDirection: "row", alignItems: "center", gap: "48px" }}>
-              <div style={{ flex: 1 }}>
-                <span className="bento-card-label">Who we work with</span>
-                <h3 className="bento-card-title" style={{ fontSize: "20px", maxWidth: "44ch" }}>
-                  Indian businesses stuck with tools that were never built for them
-                </h3>
-              </div>
-              <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "12px" }}>
-                {[
-                  "Tracking stock in Excel while losing lakhs to errors",
-                  "Following up on leads manually over WhatsApp for hours every day",
-                  "Paying for 5 software tools that still don't talk to each other"
-                ].map(item => (
-                  <div key={item} style={{ display: "flex", alignItems: "flex-start", gap: "8px" }}>
-                    <span style={{ color: "var(--color-accent)", fontWeight: 700, flexShrink: 0 }}>→</span>
-                    <span style={{ fontSize: "14px", color: "var(--text-muted)" }}>{item}</span>
-                  </div>
-                ))}
-              </div>
-              <div style={{ flexShrink: 0 }}>
-                <Link href="/contact" className="btn btn-primary">Talk to us</Link>
-              </div>
-            </div>
-
           </div>
         </div>
       </section>
 
-      {/* ━━━━━ HOW WE WORK ━━━━━ */}
-      <section className="section-dark">
-        <div className="container">
-          <div className="section-header-centered" style={{ marginBottom: "0" }}>
-            <span className="section-label">The process</span>
-            <h2 className="section-title on-dark">How a project works</h2>
-            <p className="section-subtitle on-dark" style={{ marginLeft: "auto", marginRight: "auto" }}>
-              We don&apos;t start work until we fully understand your situation. A real discovery call, not a 15-minute sales pitch followed by a generic proposal.
+      {/* ━━━ BAND 03 — CAPABILITIES INDEX (Warm Paper #F6F6F4) ━━━ */}
+      <section className="chapter chapter--paper chapter--ruled-top" aria-labelledby="capabilities-heading">
+        <div className="swiss-container">
+          <div className="section-meta-bar">
+            <span className="swiss-mono-meta">[02 / CAPABILITIES]</span>
+            <Link href="/services" className="swiss-action-link swiss-action-link--dark">
+              View all services <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+
+          <h2 id="capabilities-heading" className="sr-only">
+            Engineering Capabilities
+          </h2>
+
+          <div className="capabilities-layout">
+            <ul className="capabilities-list">
+              {CAPABILITIES.map((cap) => (
+                <li key={cap.index} className="capabilities-list__item">
+                  <Link href={cap.href} className="capabilities-row">
+                    <span className="capabilities-row__index swiss-mono-meta">
+                      {cap.index}
+                    </span>
+                    <div className="capabilities-row__content">
+                      <h3 className="capabilities-row__title">{cap.title}</h3>
+                      <p className="capabilities-row__summary">{cap.summary}</p>
+                    </div>
+                    <span className="capabilities-row__slot swiss-mono-micro">
+                      {cap.slot}
+                    </span>
+                    <span className="capabilities-row__arrow" aria-hidden="true">
+                      ↗
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <figure className="capabilities-preview">
+              <div
+                className="media-slot media-slot--paper media-slot--four-three"
+                role="img"
+                aria-label="Placeholder for HF-02 through HF-05 capability imagery"
+              >
+                <span className="media-slot__corner media-slot__corner--tl" aria-hidden="true" />
+                <span className="media-slot__corner media-slot__corner--tr" aria-hidden="true" />
+                <span className="media-slot__corner media-slot__corner--bl" aria-hidden="true" />
+                <span className="media-slot__corner media-slot__corner--br" aria-hidden="true" />
+                <div className="media-slot__inner">
+                  <span className="swiss-mono-meta">HF-02 — HF-05</span>
+                  <span className="swiss-mono-micro">4:3 PREVIEW PLATE</span>
+                  <span className="media-slot__status">
+                    Generated after HF-01 approval
+                  </span>
+                </div>
+              </div>
+              <figcaption className="capabilities-preview__caption swiss-mono-micro">
+                FIG. 02–05 — MONOCHROME MATERIAL STUDIES
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      {/* ━━━ BAND 04 — SELECTED WORK STRUCTURAL PLATES (Obsidian #080808) ━━━ */}
+      <section className="chapter chapter--obsidian" aria-labelledby="work-heading">
+        <div className="swiss-container">
+          <div className="section-meta-bar section-meta-bar--dark">
+            <span className="swiss-mono-meta">[03 / SELECTED WORK]</span>
+            <Link href="/portfolio" className="swiss-action-link swiss-action-link--light">
+              View portfolio <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+
+          <div className="work-intro">
+            <h2 id="work-heading" className="section-heading-light">
+              Case studies &amp; engineering monographs
+            </h2>
+            <p className="work-intro__note">
+              Client attributions, metrics, and permissions are under review.
+              Verified case studies will populate these editorial plates in Step
+              08.
             </p>
           </div>
-          <div className="process-grid">
-            {[
-              { n: "01", title: "First conversation", body: "We talk about your business and the actual problem causing you daily pain. No slides, no pitch. In Tamil or English. If we're not the right fit, we tell you here." },
-              { n: "02", title: "Discovery and scoping", body: "We map your current process, understand your team's workflow, and define exactly what needs to be built. For complex AI projects, this is a paid engagement." },
-              { n: "03", title: "Fixed-price proposal", body: "You get a written scope with a fixed price in rupees before we start. Agreed deliverables, clear timeline, and zero ambiguity." },
-              { n: "04", title: "Build with check-ins", body: "We build in iterations with weekly updates. You see progress and give feedback before decisions are locked in. Full documentation and handover at delivery." },
-            ].map(step => (
-              <div key={step.n} className="process-step-card">
-                <div className="process-step-num">Step {step.n}</div>
-                <h3>{step.title}</h3>
-                <p>{step.body}</p>
-              </div>
+
+          <div className="work-plates">
+            {WORK_SLOTS.map((item) => (
+              <article
+                key={item.slot}
+                className={`work-plate${item.reverse ? " is-reverse" : ""}`}
+              >
+                <div
+                  className="media-slot media-slot--dark work-plate__media"
+                  style={{ aspectRatio: item.aspect }}
+                  role="img"
+                  aria-label={`Placeholder for ${item.slot} case study plate`}
+                >
+                  <span className="media-slot__corner media-slot__corner--tl" aria-hidden="true" />
+                  <span className="media-slot__corner media-slot__corner--tr" aria-hidden="true" />
+                  <span className="media-slot__corner media-slot__corner--bl" aria-hidden="true" />
+                  <span className="media-slot__corner media-slot__corner--br" aria-hidden="true" />
+                  <div className="media-slot__inner">
+                    <span className="swiss-mono-meta">{item.slot}</span>
+                    <span className="swiss-mono-micro">3:2 EDITORIAL PLATE</span>
+                    <span className="media-slot__status">
+                      Sanitized UI or architectural study pending verification
+                    </span>
+                  </div>
+                </div>
+
+                <div className="work-plate__meta">
+                  <span className="swiss-mono-meta">{item.index} / CASE STUDY</span>
+                  <h3>{item.label}</h3>
+                  <p>
+                    Project title, client permission, and measured outcome are
+                    withheld until verification is complete.
+                  </p>
+                  <Link href="/portfolio" className="swiss-action-link swiss-action-link--light">
+                    Portfolio index <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ━━━━━ TESTIMONIALS ━━━━━ */}
-      <section className="section-surface">
-        <div className="container">
-          <div className="section-header-centered" style={{ marginBottom: "0" }}>
-            <span className="section-label">Client results</span>
-            <h2 className="section-title">What our clients say</h2>
-            <p className="section-subtitle">Real feedback from businesses we have worked with.</p>
+      {/* ━━━ BAND 05 — PROCESS TIMELINE (Warm Paper #F6F6F4) ━━━ */}
+      <section className="chapter chapter--paper" aria-labelledby="process-heading">
+        <div className="swiss-container">
+          <div className="section-meta-bar">
+            <span className="swiss-mono-meta">[04 / PROCESS]</span>
+            <Link href="/plans" className="swiss-action-link swiss-action-link--dark">
+              Engagement model <span aria-hidden="true">→</span>
+            </Link>
           </div>
-          <div className="testimonials-grid">
-            <div className="tcard">
-              <p className="tcard-quote">
-                "The AI system Bernacle built handles our entire quotation and follow-up process. What used to take my team 3 hours a day now happens automatically. We haven't missed a single lead since."
-              </p>
-              <div className="tcard-author">
-                <div className="tcard-avatar">RK</div>
-                <div>
-                  <div className="tcard-name">Rajesh Kumar</div>
-                  <div className="tcard-role">MD, Shree Engineering Works, Coimbatore</div>
-                </div>
-              </div>
-            </div>
-            <div className="tcard">
-              <p className="tcard-quote">
-                "Our WhatsApp chatbot handles 80% of guest enquiries now. My team only steps in for complex bookings. Bernacle understood exactly what a hospitality business in Tamil Nadu needs."
-              </p>
-              <div className="tcard-author">
-                <div className="tcard-avatar">HK</div>
-                <div>
-                  <div className="tcard-name">Harish Kumar</div>
-                  <div className="tcard-role">Operations Manager, Acceso Paradise</div>
-                </div>
-              </div>
-            </div>
-            <div className="tcard">
-              <p className="tcard-quote">
-                "We were tracking 2,000+ SKUs in Excel. Bernacle built us a custom inventory system with GST billing. It paid for itself within two months in time savings alone."
-              </p>
-              <div className="tcard-author">
-                <div className="tcard-avatar">PS</div>
-                <div>
-                  <div className="tcard-name">Priya Subramanian</div>
-                  <div className="tcard-role">Founder, Textile Wholesale Business, Erode</div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div style={{ display: "flex", justifyContent: "center", marginTop: "32px" }}>
-            <Link href="/portfolio" className="btn btn-secondary">Read the full case studies</Link>
+
+          <h2 id="process-heading" className="process-heading">
+            Human-reviewed engineering. No black boxes.
+          </h2>
+
+          <ol className="process-timeline">
+            {PROCESS_STEPS.map((step) => (
+              <li key={step.index} className="process-timeline__step">
+                <span className="swiss-mono-meta process-timeline__index">
+                  {step.index}
+                </span>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* ━━━ BAND 06 — CLIENT PERSPECTIVE PLACEHOLDER (Warm Paper #F6F6F4) ━━━ */}
+      <section className="chapter chapter--paper chapter--ruled-top chapter--compact" aria-labelledby="perspective-heading">
+        <div className="swiss-container">
+          <div className="perspective-slot">
+            <span id="perspective-heading" className="swiss-mono-meta">
+              [05 / CLIENT PERSPECTIVE]
+            </span>
+            <p className="perspective-slot__text">
+              Verified client testimonial slot — withheld pending written
+              attribution and permission.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* ━━━━━ CTA BAND ━━━━━ */}
-      <section className="cta-band">
-        <div className="container">
-          <div className="cta-band-inner">
-            <div className="cta-band-text">
-              <h2>Ready to stop doing this manually?</h2>
-              <p>Start with a 30-minute call. We'll tell you honestly whether AI can solve your problem, and what it would actually take to build it.</p>
+      {/* ━━━ BAND 07 — CLOSING DISPATCH CTA (Obsidian #080808) ━━━ */}
+      <section className="chapter chapter--obsidian closing-cta" aria-labelledby="closing-cta-heading">
+        <div className="swiss-container closing-cta__inner">
+          <div className="closing-cta__copy">
+            <span className="swiss-mono-meta">[06 / INQUIRE]</span>
+            <h2 id="closing-cta-heading">
+              Have a real problem worth engineering?
+            </h2>
+            <p>
+              Start with a clear problem statement. Online email delivery is
+              currently deferred during this phase; the contact page provides
+              validated frontend intake.
+            </p>
+            <div className="closing-cta__actions">
+              <Link href="/contact" className="swiss-btn swiss-btn--invert">
+                Start a Project <span aria-hidden="true">→</span>
+              </Link>
+              <Link href="/services" className="swiss-action-link swiss-action-link--light">
+                Explore capabilities <span aria-hidden="true">→</span>
+              </Link>
             </div>
-            <div className="cta-band-actions">
-              <Link href="/contact" className="btn btn-primary">Book a free call</Link>
-              <Link href="/services" className="btn btn-ghost-light">Our services</Link>
-            </div>
+          </div>
+
+          <div className="closing-cta__stamp" aria-hidden="true">
+            <BernacleMark variant="mark" size="lg" decorative />
           </div>
         </div>
       </section>
-
     </main>
   );
 }
