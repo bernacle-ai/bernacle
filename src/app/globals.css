@@ -1931,14 +1931,18 @@
     max-width: 100%;
     margin-bottom: 20px;
   }
-  .hero-split__lead { margin-bottom: 28px; }
+  .hero-split__lead { margin-bottom: 24px; }
   .hero-split__actions {
     flex-direction: column;
     align-items: flex-start;
-    gap: 16px;
+    gap: 8px;
   }
   .hero-split__actions .swiss-btn {
     width: 100%;
+  }
+  .hero-split__actions .swiss-action-link,
+  .hero-datum__scroll {
+    min-height: 44px;
   }
   .hero-split__media {
     grid-column: auto;
