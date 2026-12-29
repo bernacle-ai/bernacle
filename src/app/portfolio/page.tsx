@@ -1,137 +1,369 @@
-import Link from "next/link";
 import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Portfolio - Bernacle",
-  description: "Case studies and client projects: custom websites, AI systems, and automation tools built by Bernacle.",
+  title: "Portfolio",
+  description:
+    "Editorial archive of BERNACLE engineering studies. Verified client case studies are withheld pending written attribution and permission; conceptual architecture studies are clearly labelled.",
+  alternates: {
+    canonical: "/portfolio",
+  },
 };
 
-const cases = [
+const CONCEPT_STUDIES = [
   {
-    id: "pebroofing",
-    client: "Pebroofing",
-    sector: "Construction / Roofing",
-    tags: ["Website", "SEO", "Lead Generation"],
-    headline: "A website that actually converts roofing leads",
-    situation: "Pebroofing had an outdated site that was slow, poorly structured, and wasn't showing up in local searches. Potential customers were bouncing before they could get a quote.",
-    built: "We rebuilt the site from scratch: mobile-first, fast-loading, with a clear service breakdown and a streamlined quote request form. We restructured the site's local SEO from the ground up.",
-    result: "Within 6 weeks of launch, inbound enquiries via the site increased. The site now loads in under 1.5 seconds on mobile.",
-    quote: "Bernacle didn't just build us a website. They solved our entire customer onboarding problem. The system they created has changed how we work with clients.",
-    author: "Sarah Martinez",
-    role: "CEO, Pebroofing",
+    index: "01",
+    slot: "HF-07a",
+    discipline: "AI SYSTEMS & AUTOMATION",
+    title: "Applied AI Workflow Architecture",
+    theme: "obsidian" as const,
+    reverse: false,
+    problem:
+      "Demonstrates how incoming operational requests, unstructured documents, and repetitive routing steps can be structured into an auditable workflow instead of relying on opaque automation.",
+    architecture: [
+      "Intake normalization separating routine records from edge cases",
+      "Retrieval grounded strictly in approved operational documentation",
+      "Explicit human-in-the-loop escalation before irreversible actions",
+      "Structured execution logs for traceability and ongoing review",
+    ],
+    artifacts: "System boundary diagram · Review-gate spec · Operational handoff notes",
+    serviceHref: "/services#ai",
+    contactHref: "/contact?type=ai",
   },
   {
-    id: "acceso-paradise",
-    client: "Acceso Paradise",
-    sector: "Hospitality / Tourism",
-    tags: ["AI Chatbot", "Automation", "Hospitality"],
-    headline: "AI chatbot handling 80% of guest enquiries automatically",
-    situation: "The operations team was spending 3 to 4 hours a day answering repetitive guest questions: check-in times, amenities, directions, booking changes. This left less time for complex requests.",
-    built: "We built a custom AI chatbot trained on their property information, FAQs, and booking policies. It handles routine questions 24/7 and routes complex ones to the right team member with full context already captured.",
-    result: "The chatbot now handles around 80% of routine guest enquiries without human intervention. The ops team focuses on the 20% that actually need a person.",
-    quote: "It's like having a 24/7 customer service team that never gets tired. My customers get answers instantly, and my team has bandwidth for the things that matter.",
-    author: "Harish Kumar",
-    role: "Operations Manager, Acceso Paradise",
+    index: "02",
+    slot: "HF-07b",
+    discipline: "DATA PIPELINES & INTELLIGENCE",
+    title: "Operational Data Pipeline Architecture",
+    theme: "paper" as const,
+    reverse: true,
+    problem:
+      "Illustrates how fragmented records across spreadsheets, forms, and operational tools can be reconciled into a dependable, schema-validated internal data flow.",
+    architecture: [
+      "Repeatable ingestion adapters with source-level provenance",
+      "Validation checks surfacing missing or conflicting entries early",
+      "Consolidated internal reporting aligned to real decision cycles",
+      "Clear schema and ownership documentation for long-term maintenance",
+    ],
+    artifacts: "Schema contract · Validation rules · Reporting specification",
+    serviceHref: "/services#data",
+    contactHref: "/contact?type=data",
   },
   {
-    id: "fly-first-drones",
-    client: "Fly First Drones",
-    sector: "Retail / E-commerce",
-    tags: ["Inventory", "AI Forecasting", "Operations"],
-    headline: "Inventory dashboard that predicts what sells before it runs out",
-    situation: "Fly First Drones was running inventory decisions on gut feel and spreadsheets. They were consistently over-ordering some models and stocking out on others, costing them sales and tying up cash.",
-    built: "We built a custom inventory management tool that pulls from their sales data, tracks stock in real time, and uses demand forecasting to surface reorder recommendations before a stockout happens.",
-    result: "Overstock and stockout events have reduced significantly. Ordering decisions are now backed by data, not instinct.",
-    quote: "They understood what I needed and built something that actually shows me which products sell, when, and why. Their tool has helped me make better decisions from day one.",
-    author: "Emily Rodriguez",
-    role: "Founder, Fly First Drones",
+    index: "03",
+    slot: "HF-07c",
+    discipline: "CUSTOM SOFTWARE & OPERATIONS",
+    title: "Tailored Internal Operations System",
+    theme: "obsidian" as const,
+    reverse: false,
+    problem:
+      "Outlines the engineering structure of a browser-based internal tool built around actual catalog, approval, and coordination constraints rather than forcing teams into rigid templates.",
+    architecture: [
+      "Domain-specific data models reflecting real product and team structure",
+      "Role-aware workflows keeping operational actions explicit and safe",
+      "Integration hooks into existing systems where manual re-entry occurs",
+      "Maintainable codebase structure designed for future extension",
+    ],
+    artifacts: "Domain model · Workflow state map · Handover documentation",
+    serviceHref: "/services#inventory",
+    contactHref: "/contact?type=inventory",
   },
 ];
 
-export default function Portfolio() {
+export default function PortfolioPage() {
   return (
-    <main>
-      <section className="page-header">
-        <div className="container">
-          <p className="page-label">Our work</p>
-          <h1>Projects that solved real business problems</h1>
-          <p className="page-intro">
-            Real clients, real problems, real outcomes. We describe what the situation was, what we built, and what changed, not just what the deliverable looked like.
-          </p>
+    <main className="portfolio-editorial">
+      {/* ━━━ BAND 01 — EDITORIAL OPENING (Obsidian #080808) ━━━ */}
+      <section className="subpage-hero" aria-labelledby="portfolio-heading">
+        <div className="swiss-container">
+          <div className="subpage-hero__meta">
+            <span className="swiss-mono-meta">[PORTFOLIO]</span>
+            <span className="swiss-mono-micro">ARCHIVE &amp; CONCEPTUAL STUDIES</span>
+          </div>
+
+          <div className="subpage-hero__grid">
+            <div className="subpage-hero__lead">
+              <h1 id="portfolio-heading" className="subpage-hero__title">
+                Engineering archive, governed by evidence.
+              </h1>
+              <p className="subpage-hero__intro">
+                Client engagements are published only with verified details and
+                explicit written permission. While client releases are under
+                review, this archive clearly separates unpublished client slots
+                from conceptual architecture studies.
+              </p>
+            </div>
+
+            <aside
+              className="subpage-hero__note"
+              aria-label="Publication status"
+            >
+              <span className="swiss-mono-micro">ARCHIVE STATUS</span>
+              <p>
+                Verified client case studies: pending permission &amp; review.
+                Entries below are conceptual studies — not client deployments.
+              </p>
+            </aside>
+          </div>
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <div className="portfolio-list">
-            {cases.map(cs => (
-              <div key={cs.id} className="cs-card">
-                <div className="cs-sidebar">
-                  <div className="cs-tags">
-                    {cs.tags.map(t => <span key={t} className="cs-tag">{t}</span>)}
-                  </div>
-                  <h2 className="cs-client-name">{cs.client}</h2>
-                  <p className="cs-client-sector">{cs.sector}</p>
-                </div>
-                <div className="cs-main">
-                  <h3>{cs.headline}</h3>
-                  <div className="cs-body">
-                    <div className="cs-body-section">
-                      <h4>The situation</h4>
-                      <p>{cs.situation}</p>
-                    </div>
-                    <div className="cs-body-section">
-                      <h4>What we built</h4>
-                      <p>{cs.built}</p>
-                    </div>
-                    <div className="cs-body-section">
-                      <h4>The result</h4>
-                      <p>{cs.result}</p>
-                    </div>
-                  </div>
-                  <blockquote className="cs-blockquote">
-                    <p>"{cs.quote}"</p>
-                    <cite>
-                      <div className="cs-bq-avatar">
-                        {cs.author.split(" ").map(n => n[0]).join("")}
-                      </div>
-                      <div className="cs-bq-info">
-                        <strong>{cs.author}</strong>
-                        <span>{cs.role}</span>
-                      </div>
-                    </cite>
-                  </blockquote>
-                </div>
-              </div>
+      {/* ━━━ BAND 02 — ARCHIVE INDEX LEDGER (Warm Paper #F6F6F4) ━━━ */}
+      <section
+        className="chapter chapter--paper chapter--compact-lg"
+        aria-labelledby="archive-index-heading"
+      >
+        <div className="swiss-container">
+          <div className="section-meta-bar">
+            <span className="swiss-mono-meta">[01 / PUBLICATION INDEX]</span>
+            <span className="swiss-mono-micro">VERIFIED VS. CONCEPTUAL</span>
+          </div>
+
+          <div className="pf-index-intro">
+            <h2 id="archive-index-heading" className="eng-section-heading">
+              Clear distinction before detail
+            </h2>
+            <p className="pf-index-intro__copy">
+              Legacy project references are withheld from public display until
+              client attribution, factual accuracy, and permission are
+              confirmed.
+            </p>
+          </div>
+
+          <div
+            className="pf-ledger"
+            role="table"
+            aria-label="Portfolio archive index"
+          >
+            <div className="pf-ledger__head" role="row">
+              <span className="swiss-mono-micro" role="columnheader">NO.</span>
+              <span className="swiss-mono-micro" role="columnheader">TITLE</span>
+              <span className="swiss-mono-micro" role="columnheader">CLASSIFICATION</span>
+              <span className="swiss-mono-micro" role="columnheader">DISCIPLINE</span>
+              <span className="swiss-mono-micro" role="columnheader">MEDIA</span>
+            </div>
+
+            <div className="pf-ledger__row pf-ledger__row--muted" role="row">
+              <span className="swiss-mono-meta" role="cell">—</span>
+              <span className="pf-ledger__title" role="cell">
+                Verified Client Case Studies
+              </span>
+              <span className="swiss-mono-micro pf-badge pf-badge--pending" role="cell">
+                PENDING VERIFICATION
+              </span>
+              <span className="pf-ledger__text" role="cell">
+                Withheld pending attribution &amp; permission
+              </span>
+              <span className="swiss-mono-micro" role="cell">—</span>
+            </div>
+
+            {CONCEPT_STUDIES.map((study) => (
+              <a
+                key={study.index}
+                href={`#study-${study.index}`}
+                className="pf-ledger__row"
+                role="row"
+              >
+                <span className="swiss-mono-meta" role="cell">{study.index}</span>
+                <span className="pf-ledger__title" role="cell">{study.title}</span>
+                <span className="swiss-mono-micro pf-badge" role="cell">
+                  CONCEPTUAL STUDY
+                </span>
+                <span className="pf-ledger__text" role="cell">
+                  {study.discipline}
+                </span>
+                <span className="swiss-mono-micro" role="cell">{study.slot}</span>
+              </a>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section-surface">
-        <div className="container" style={{ display: "flex", justifyContent: "center" }}>
-          <div className="portfolio-note-box">
-            <h2>A note on what we share</h2>
-            <p>
-              We only share case studies with explicit client permission. We describe outcomes honestly, which means we don't use vague language like "improved performance" when we can say something specific, and we don't inflate results.
-            </p>
-            <p>
-              If we haven't published a case study in your industry yet, it doesn't mean we haven't worked in it. Ask us and we'll tell you honestly what we've built and for whom.
-            </p>
-            <Link href="/contact" className="btn btn-secondary">Ask about our experience in your industry</Link>
+      {/* ━━━ BANDS 03–05 — CONCEPTUAL ENGINEERING MONOGRAPHS ━━━ */}
+      {CONCEPT_STUDIES.map((study) => {
+        const isDark = study.theme === "obsidian";
+        return (
+          <section
+            key={study.index}
+            id={`study-${study.index}`}
+            className={`chapter ${isDark ? "chapter--obsidian" : "chapter--paper"} pf-study`}
+            aria-labelledby={`study-heading-${study.index}`}
+          >
+            <div className="swiss-container">
+              <div
+                className={`section-meta-bar${isDark ? " section-meta-bar--dark" : ""}`}
+              >
+                <span className="swiss-mono-meta">
+                  [{study.index} / CONCEPTUAL STUDY]
+                </span>
+                <span className="swiss-mono-micro">
+                  NOT A CLIENT DEPLOYMENT
+                </span>
+              </div>
+
+              <div
+                className={`pf-monograph${study.reverse ? " is-reverse" : ""}`}
+              >
+                {/* Reserved Architectural Plate Placeholder */}
+                <figure className="pf-monograph__media">
+                  <div
+                    className={`media-slot ${isDark ? "media-slot--dark" : "media-slot--paper"} pf-plate`}
+                    role="img"
+                    aria-label={`Conceptual visual placeholder ${study.slot} for ${study.title}`}
+                  >
+                    <span className="media-slot__corner media-slot__corner--tl" aria-hidden="true" />
+                    <span className="media-slot__corner media-slot__corner--tr" aria-hidden="true" />
+                    <span className="media-slot__corner media-slot__corner--bl" aria-hidden="true" />
+                    <span className="media-slot__corner media-slot__corner--br" aria-hidden="true" />
+                    <span
+                      className={`work-plate__crosshair work-plate__crosshair--h${isDark ? "" : " pf-crosshair--paper"}`}
+                      aria-hidden="true"
+                    />
+                    <span
+                      className={`work-plate__crosshair work-plate__crosshair--v${isDark ? "" : " pf-crosshair--paper"}`}
+                      aria-hidden="true"
+                    />
+                    <div
+                      className={`media-slot__inner ${isDark ? "work-plate__slot-inner" : "pf-plate__inner-paper"}`}
+                    >
+                      <span className="swiss-mono-meta">{study.slot}</span>
+                      <span className="swiss-mono-micro">3:2 CONCEPT PLATE</span>
+                      <span className="media-slot__status">
+                        Visual asset pending separate approval — not a client
+                        screenshot
+                      </span>
+                    </div>
+                  </div>
+                  <figcaption
+                    className={`pf-plate__caption swiss-mono-micro${isDark ? " is-dark" : ""}`}
+                  >
+                    FIG. {study.index} — CONCEPTUAL ARCHITECTURE REFERENCE
+                  </figcaption>
+                </figure>
+
+                {/* Monograph Content */}
+                <div className="pf-monograph__body">
+                  <span
+                    className={`swiss-mono-micro pf-study-tag${isDark ? " is-dark" : ""}`}
+                  >
+                    CONCEPTUAL STUDY · {study.discipline}
+                  </span>
+                  <h2
+                    id={`study-heading-${study.index}`}
+                    className={`pf-study-title${isDark ? " is-dark" : ""}`}
+                  >
+                    {study.title}
+                  </h2>
+                  <p className={`pf-study-lead${isDark ? " is-dark" : ""}`}>
+                    {study.problem}
+                  </p>
+
+                  <div className="pf-study-block">
+                    <h3
+                      className={`swiss-mono-micro svc-sublabel${isDark ? " svc-sublabel--light" : ""}`}
+                    >
+                      ARCHITECTURE OUTLINE
+                    </h3>
+                    <ul
+                      className={`svc-ledger${isDark ? " svc-ledger--dark" : ""}`}
+                    >
+                      {study.architecture.map((line) => (
+                        <li key={line}>{line}</li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <dl
+                    className={`pf-spec-grid${isDark ? " is-dark" : ""}`}
+                  >
+                    <div>
+                      <dt className="swiss-mono-micro">STATUS</dt>
+                      <dd>Conceptual study (no client metrics)</dd>
+                    </div>
+                    <div>
+                      <dt className="swiss-mono-micro">DELIVERABLE ARTIFACTS</dt>
+                      <dd>{study.artifacts}</dd>
+                    </div>
+                  </dl>
+
+                  <div className="pf-study-actions">
+                    <Link
+                      href={study.contactHref}
+                      className={`swiss-btn ${isDark ? "swiss-btn--invert" : "swiss-btn--dark"}`}
+                    >
+                      Discuss a similar system <span aria-hidden="true">→</span>
+                    </Link>
+                    <Link
+                      href={study.serviceHref}
+                      className={`swiss-action-link ${isDark ? "swiss-action-link--light" : "swiss-action-link--dark"}`}
+                    >
+                      Related capability <span aria-hidden="true">→</span>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        );
+      })}
+
+      {/* ━━━ BAND 06 — PUBLICATION POLICY (Warm Paper #F6F6F4) ━━━ */}
+      <section
+        className="chapter chapter--paper"
+        aria-labelledby="policy-heading"
+      >
+        <div className="swiss-container">
+          <div className="section-meta-bar">
+            <span className="swiss-mono-meta">[EVIDENCE STANDARD]</span>
+            <span className="swiss-mono-micro">PUBLICATION POLICY</span>
+          </div>
+
+          <div className="pf-policy">
+            <h2 id="policy-heading" className="pf-policy__title">
+              What we publish — and what we withhold
+            </h2>
+            <div className="pf-policy__copy">
+              <p>
+                A case study enters the verified client archive only when the
+                client name, problem statement, engineering scope, and any
+                stated outcome are confirmed accurately with permission to
+                publish.
+              </p>
+              <p>
+                We do not display fabricated dashboards, simulated screenshots,
+                or placeholder testimonials as proof of past client deployments.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="cta-band">
-        <div className="container">
-          <div className="cta-band-inner">
-            <div className="cta-band-text">
-              <h2>Want to see work like this for your business?</h2>
-              <p>Start with a conversation. We'll tell you honestly what we can do for you.</p>
-            </div>
-            <div className="cta-band-actions">
-              <Link href="/contact" className="btn btn-primary">Book a 30-min call</Link>
+      {/* ━━━ BAND 07 — CLOSING CTA (Obsidian #080808) ━━━ */}
+      <section
+        className="chapter chapter--obsidian closing-cta"
+        aria-labelledby="portfolio-cta-heading"
+      >
+        <div className="swiss-container closing-cta__inner">
+          <div className="closing-cta__copy">
+            <span className="swiss-mono-meta">[INQUIRE]</span>
+            <h2 id="portfolio-cta-heading">
+              Want to discuss a technical problem directly?
+            </h2>
+            <p>
+              Share context on your current workflow and constraints. We can
+              outline a practical architecture approach tailored to your
+              operation.
+            </p>
+            <div className="closing-cta__actions">
+              <Link href="/contact" className="swiss-btn swiss-btn--invert">
+                Start a Project <span aria-hidden="true">→</span>
+              </Link>
+              <Link
+                href="/services"
+                className="swiss-action-link swiss-action-link--light"
+              >
+                Explore capabilities <span aria-hidden="true">→</span>
+              </Link>
             </div>
           </div>
         </div>
