@@ -1,13 +1,79 @@
 /* ============================================================
-   BERNACLE — BentoML-inspired Design System
-   Dark hero + bento grid + clean Inter/Sora typography
+   BERNACLE — Swiss-Editorial Design Tokens & Foundation
+   Step 02: Confirmed tokens + Tailwind v4 @layer base resets.
+   Existing page/component rules are preserved below until
+   subsequent redesign steps migrate each route.
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap');
 @import "tailwindcss";
 
-/* ── Design Tokens ── */
+@theme inline {
+  /* Typography (bound via next/font/google in src/app/layout.tsx) */
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
+
+  /* Core Brand Polarity */
+  --color-obsidian: #080808;
+  --color-obsidian-soft: #111111;
+  --color-graphite: #1A1A1A;
+  --color-paper: #F6F6F4;
+  --color-chalk: #F5F5F3;
+  --color-ink: #111111;
+
+  /* Secondary & Metadata Ink (WCAG AA+ targets) */
+  --color-silver: #A3A39E;
+  --color-ash: #8A8A85;
+  --color-slate: #4A4A47;
+  --color-stone: #5E5E5A;
+
+  /* Structural Hairlines */
+  --color-rule-dark: #262626;
+  --color-rule-dark-strong: #404040;
+  --color-rule-light: #DEDEDA;
+  --color-rule-light-strong: #B5B5B0;
+
+  /* Functional Validation States Only (never decorative) */
+  --color-error-light: #B91C1C;
+  --color-error-dark: #F87171;
+  --color-notice-light: #3F3F3C;
+
+  /* Sharp Architectural Geometry */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+}
+
+/* ── Confirmed Swiss-Editorial Tokens + Preserved Legacy Aliases ── */
 :root {
+  /* Fluid Type Scale */
+  --type-display-xl: clamp(2.85rem, 5.4vw, 5.5rem);
+  --type-display-lg: clamp(2.25rem, 4.4vw, 4rem);
+  --type-heading-lg: clamp(1.625rem, 2.8vw, 2.5rem);
+  --type-heading-md: clamp(1.25rem, 1.8vw, 1.625rem);
+  --type-lead: clamp(1.0625rem, 1.25vw, 1.25rem);
+  --type-body: 0.9375rem;
+  --type-meta: 0.75rem;
+  --type-micro: 0.6875rem;
+
+  /* Layout */
+  --container-max: 1440px;
+  --header-h: 64px;
+  --section-y-desktop: 128px;
+  --section-y-tablet: 88px;
+  --section-y-mobile: 64px;
+
+  /* Geometry (Zero Shadows) */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-utility: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-micro: 180ms;
+  --dur-link: 300ms;
+  --dur-reveal: 650ms;
+  --dur-media: 450ms;
+
+  /* ── Preserved Legacy Tokens (remove during route migration) ── */
   /* Backgrounds */
   --bg-dark:      #11100F;   /* warm charcoal black */
   --bg-dark-2:    #1C1A18;   /* slightly lighter warm dark */
@@ -21,9 +87,8 @@
   --text-muted-dark: rgba(250,250,249,0.62);
 
   /* Brand */
-  --color-ink:        #27251F;
   --color-ink-hover:  #18181B;
-  --color-accent:     #E2882B;   /* Amber/Gold — warm trust, expertise */
+  --color-accent:     #E2882B;   /* Amber/Gold — legacy pages only */
   --color-accent-hover: #C9741F;
   --color-accent-light: rgba(226,136,43,0.12);
 
@@ -36,9 +101,9 @@
   --color-success: #16A34A;
   --color-error:   #DC2626;
 
-  /* Type */
-  --font-heading: 'Sora', sans-serif;
-  --font-body:    'Inter', sans-serif;
+  /* Type (mapped to self-hosted next/font variables) */
+  --font-heading: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-body:    var(--font-geist), ui-sans-serif, system-ui, sans-serif;
 
   /* Spacing (4px base) */
   --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
@@ -59,23 +124,65 @@
   --navbar-h: 64px;
 }
 
-/* ── Reset ── */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-  background: var(--bg-light);
-  color: var(--text-primary);
-  font-family: var(--font-body);
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
+/* ── Reset & Base Accessibility (strictly layered for Tailwind v4) ── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg-light);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,h2,h3,h4,h5,h6 { font-family: var(--font-heading); line-height: 1.15; color: var(--text-primary); }
+  p { line-height: 1.65; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  ul { list-style: none; }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  #main-content:focus {
+    outline: none;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 200;
+    padding: 10px 16px;
+    background: var(--color-chalk);
+    color: var(--color-obsidian);
+    border: 1px solid var(--color-ink);
+    font-family: var(--font-mono);
+    font-size: var(--type-meta);
+    letter-spacing: 0.04em;
+    transform: translateY(-200%);
+    transition: transform var(--dur-micro) var(--ease-utility);
+  }
+  .skip-link:focus-visible {
+    transform: translateY(0);
+    outline: 2px solid var(--color-obsidian);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
-h1,h2,h3,h4,h5,h6 { font-family: var(--font-heading); line-height: 1.15; color: var(--text-primary); }
-p { line-height: 1.65; }
-a { color: inherit; text-decoration: none; }
-img { display: block; max-width: 100%; }
-ul { list-style: none; }
 
 /* ── Container ── */
 .container {

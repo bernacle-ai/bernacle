@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Archived legacy Astro build (not part of Next.js app):
+    "_legacy_backup/**",
   ]),
 ]);
 

@@ -1,33 +1,44 @@
 import type { Metadata } from "next";
+import { Geist, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import SkipLink from "@/components/layout/SkipLink";
+
+const geist = Geist({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-geist",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+  variable: "--font-ibm-plex-mono",
+});
 
 export const metadata: Metadata = {
-  title: "Bernacle: Enterprise AI Solutions and Workflow Automation",
-  description: "Bernacle builds intelligent, custom-fit digital solutions to solve unique business challenges. We specialize in tailored AI systems, data pipelines, and workflow automation that drive growth.",
-  alternates: {
-    canonical: "https://bernacle.com/",
+  metadataBase: new URL("https://bernacle.com"),
+  title: {
+    default: "BERNACLE — AI, ML & Technology Engineering",
+    template: "%s — BERNACLE",
   },
+  description:
+    "BERNACLE is an AI, machine learning, and technology engineering agency building custom software, data pipelines, and intelligent workflows.",
   openGraph: {
     type: "website",
-    url: "https://bernacle.com/",
-    title: "Bernacle: Enterprise AI Solutions and Workflow Automation",
-    description: "Bernacle builds intelligent, custom-fit digital solutions to solve unique business challenges. We specialize in tailored AI systems, data pipelines, and workflow automation that drive growth.",
-    images: [
-      {
-        url: "https://bernacle.com/og-image.png",
-      }
-    ],
-    siteName: "Bernacle",
+    siteName: "BERNACLE",
+    title: "BERNACLE — AI, ML & Technology Engineering",
+    description:
+      "BERNACLE is an AI, machine learning, and technology engineering agency building custom software, data pipelines, and intelligent workflows.",
   },
   twitter: {
     card: "summary_large_image",
-    site: "@bernacle",
-    title: "Bernacle: Enterprise AI Solutions and Workflow Automation",
-    description: "Bernacle builds intelligent, custom-fit digital solutions to solve unique business challenges. We specialize in tailored AI systems, data pipelines, and workflow automation that drive growth.",
-    images: ["https://bernacle.com/og-image.png"],
-  }
+    title: "BERNACLE — AI, ML & Technology Engineering",
+    description:
+      "BERNACLE is an AI, machine learning, and technology engineering agency building custom software, data pipelines, and intelligent workflows.",
+  },
 };
 
 export default function RootLayout({
@@ -36,14 +47,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${geist.variable} ${ibmPlexMono.variable}`}>
       <body>
+        <SkipLink />
         <Navbar />
-        {children}
+        <div id="main-content" tabIndex={-1}>
+          {children}
+        </div>
         <Footer />
       </body>
     </html>
   );
 }
-
-
