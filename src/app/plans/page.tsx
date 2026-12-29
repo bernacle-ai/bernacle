@@ -1,164 +1,371 @@
-import Link from "next/link";
 import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "How We Work - Bernacle",
-  description: "Every project starts with a discovery call. We give you a written scope and fixed price before we start. No surprise invoices, no hourly billing.",
+  title: "Engagement Models",
+  description:
+    "How BERNACLE approaches project-based engineering, defined-scope engagements, and ongoing technical collaboration. Commercial terms are confirmed per written scope.",
+  alternates: {
+    canonical: "/plans",
+  },
 };
 
-export default function Plans() {
+const ENGAGEMENT_MODELS = [
+  {
+    index: "01",
+    title: "Project-Based Engineering",
+    type: "END-TO-END BUILD",
+    summary:
+      "Structured delivery for a specific operational system, workflow automation, data pipeline, or custom web platform from discovery through handover.",
+    bestFor:
+      "Teams replacing manual processes, disconnected spreadsheets, or template-bound tools with a tailored system.",
+    definedFirst:
+      "Operational constraints, architecture boundaries, deliverables, acceptance criteria, and commercial terms in writing.",
+    href: "/contact",
+  },
+  {
+    index: "02",
+    title: "Defined-Scope Engagements",
+    type: "FOCUSED SCOPE",
+    summary:
+      "Targeted engineering work centered on a single technical question or bounded deliverable before committing to a larger build.",
+    bestFor:
+      "Evaluating automation feasibility, auditing existing workflows or data readiness, or integrating two specific systems.",
+    definedFirst:
+      "Narrow problem statement, inputs required, review outputs, and clear stopping point.",
+    href: "/contact",
+  },
+  {
+    index: "03",
+    title: "Ongoing Engineering Collaboration",
+    type: "LONG-TERM PARTNERSHIP",
+    summary:
+      "Continued technical support and iterative improvement for systems that evolve alongside operational needs after initial delivery.",
+    bestFor:
+      "Organizations maintaining custom internal software, extending data workflows, or refining web platforms over time.",
+    definedFirst:
+      "Support boundaries, communication cadence, prioritization workflow, and review terms agreed mutually.",
+    href: "/contact",
+  },
+];
+
+const SCOPING_STEPS = [
+  {
+    index: "01",
+    title: "Initial conversation",
+    body: "Understand the business problem, existing workflow, and whether custom engineering is actually the right approach.",
+  },
+  {
+    index: "02",
+    title: "Problem & constraint mapping",
+    body: "Identify current tools, data sources, edge cases, human-review requirements, and operational dependencies.",
+  },
+  {
+    index: "03",
+    title: "Written scope & commercial confirmation",
+    body: "Confirm deliverables, exclusions, schedule expectations, pricing structure, and ownership terms in writing before build.",
+  },
+  {
+    index: "04",
+    title: "Iterative engineering & review",
+    body: "Build in visible milestones with review checkpoints so decisions can be validated early rather than discovered at launch.",
+  },
+  {
+    index: "05",
+    title: "Verification & documentation",
+    body: "Test behavior, edge cases, and responsive/accessibility quality alongside clear technical and operational documentation.",
+  },
+  {
+    index: "06",
+    title: "Handover & next-phase decision",
+    body: "Structured walkthrough for your team, with any ongoing maintenance or extension decided deliberately afterward.",
+  },
+];
+
+const COMMERCIAL_CONFIRMATIONS = [
+  {
+    item: "Pricing & billing structure",
+    status: "Confirmed per written scope",
+    note: "No fixed public packages or unverified rate cards are published.",
+  },
+  {
+    item: "Payment schedule & currency",
+    status: "Confirmed before kickoff",
+    note: "Deposit terms, milestones, currency, and accepted rails are agreed in contract.",
+  },
+  {
+    item: "Delivery timeline",
+    status: "Scoped per project complexity",
+    note: "No generic duration promises apply across distinct systems.",
+  },
+  {
+    item: "Ownership & IP handover",
+    status: "Defined in agreement",
+    note: "Source code, assets, and third-party license terms are documented explicitly.",
+  },
+  {
+    item: "Post-launch support & SLAs",
+    status: "Confirmed prior to delivery",
+    note: "Support duration, response expectations, and maintenance scope are agreed separately.",
+  },
+];
+
+const FAQS = [
+  {
+    q: "Why are prices not listed on this page?",
+    a: "Engineering work varies substantially with data complexity, integrations, and operational constraints. Rather than publishing arbitrary tier prices, we confirm commercial terms in writing after understanding the actual scope.",
+  },
+  {
+    q: "Do we need a full technical specification before reaching out?",
+    a: "No. Start by describing the operational problem, the tools involved today, and what a useful outcome looks like. Turning that problem into a technical scope is part of the discovery conversation.",
+  },
+  {
+    q: "Can an engagement start small before committing to a larger build?",
+    a: "Yes. A defined-scope engagement can clarify feasibility, data readiness, or a single workflow slice first so larger investments are backed by concrete evidence.",
+  },
+  {
+    q: "Are timelines, revisions, and support terms standardized?",
+    a: "Those terms depend on the system being built and are documented clearly in the written agreement for each project rather than promised generically here.",
+  },
+  {
+    q: "How do we start a conversation?",
+    a: "Use the project inquiry form on the contact page to share context on your challenge. Please note that online email submission is currently pending backend integration.",
+  },
+];
+
+export default function PlansPage() {
   return (
-    <main>
-      <section className="page-header">
-        <div className="container">
-          <p className="page-label">How we engage</p>
-          <h1>No packages. No hourly billing. Just honest work.</h1>
-          <p className="page-intro">
-            We don't sell fixed packages because every business problem is different. We scope your project properly first, then give you a fixed price you agree to before we touch a line of code.
-          </p>
-        </div>
-      </section>
-
-      {/* How we price */}
-      <section className="section">
-        <div className="container">
-          <div className="pricing-intro-grid">
-            <div>
-              <h2>How we price work</h2>
-              <p>
-                We price per project, not per hour. After a discovery call, we map your problem, define exactly what needs to be built, and send you a written fixed-price proposal. You approve it before anything starts.
-              </p>
-              <p>
-                If your needs change mid-project, we scope the change separately and give you the option to approve or decline. Nothing gets added without your sign-off.
-              </p>
-            </div>
-            <div className="always-included">
-              <h3>Always included</h3>
-              <ul className="check-list">
-                <li>Discovery session before any proposal</li>
-                <li>Written scope you approve before we start</li>
-                <li>Two rounds of revision in every project</li>
-                <li>Handover documentation and walkthrough</li>
-                <li>30-day post-launch support for bugs</li>
-              </ul>
-            </div>
+    <main className="plans-editorial">
+      {/* ━━━ BAND 01 — EDITORIAL OPENING (Obsidian #080808) ━━━ */}
+      <section className="subpage-hero" aria-labelledby="plans-heading">
+        <div className="swiss-container">
+          <div className="subpage-hero__meta">
+            <span className="swiss-mono-meta">[ENGAGEMENT MODELS]</span>
+            <span className="swiss-mono-micro">NO FIXED PUBLIC PACKAGES</span>
           </div>
 
-          {/* Engagement Types */}
-          <div style={{ marginBottom: "24px", marginTop: "64px" }}>
-            <span className="section-label">Types of engagement</span>
-            <h2 className="section-title">What we build for Indian businesses</h2>
-            <p className="section-subtitle">Talk to us about your problem — we&apos;ll tell you honestly whether we can help and what it would take.</p>
-          </div>
-          <div className="pricing-cards">
-            {/* Card 1: AI Workflows */}
-            <div className="pricing-card">
-              <span className="service-chip pricing-chip" style={{ background: 'transparent', border: '1px solid var(--border-light)', color: 'var(--text-muted)' }}>FIXED PRICE PROJECT</span>
-              <h3>AI Agents & Automation</h3>
-              <p className="pricing-desc" style={{ marginTop: '16px' }}>
-                WhatsApp bots, document automation, lead follow-up systems, inventory alerts — built for your actual business process, not a generic template you have to fight.
+          <div className="subpage-hero__grid">
+            <div className="subpage-hero__lead">
+              <h1 id="plans-heading" className="subpage-hero__title">
+                Structured ways to work together — scoped before build.
+              </h1>
+              <p className="subpage-hero__intro">
+                Every engineering problem carries different constraints. Instead
+                of selling pre-packaged tiers or publishing unverified pricing,
+                we match the engagement approach to the scope and confirm all
+                commercial terms in writing.
               </p>
-              <ul className="pricing-features">
-                <li>Works with WhatsApp, Email, Tally</li>
-                <li>GST & invoice automation</li>
-                <li>Custom agents built on your data</li>
-                <li>Deployed in your environment</li>
-                <li>Team training on handover</li>
-              </ul>
-              <Link href="/contact" className="btn btn-secondary btn-full" style={{ marginTop: '24px' }}>Start the conversation</Link>
             </div>
 
-            {/* Card 2: Infrastructure */}
-            <div className="pricing-card featured" style={{ border: '2px solid var(--color-accent)' }}>
-              <div className="featured-badge" style={{ background: 'var(--color-accent)' }}>Most requested</div>
-              <span className="service-chip pricing-chip" style={{ background: 'transparent', border: '1px solid var(--color-accent-light)', color: 'var(--color-accent)' }}>CUSTOM BUILD</span>
-              <h3>Custom Software & ERP</h3>
-              <p className="pricing-desc" style={{ marginTop: '16px' }}>
-                Inventory management, multi-branch operations, GST billing, and supplier tracking — built exactly for how your business runs, not a generic SaaS you compromise around.
+            <aside
+              className="subpage-hero__note"
+              aria-label="Commercial terms notice"
+            >
+              <span className="swiss-mono-micro">TRANSPARENCY NOTE</span>
+              <p>
+                Pricing, timelines, payment terms, ownership clauses, and
+                support arrangements are confirmed during scoping — never
+                assumed upfront.
               </p>
-              <ul className="pricing-features">
-                <li>Built from scratch, no templates</li>
-                <li>Full GST, billing & compliance</li>
-                <li>Multi-branch & multi-user</li>
-                <li>Integrated with your existing tools</li>
-                <li>You own 100% of the source code</li>
-              </ul>
-              <Link href="/contact" className="btn btn-primary btn-full" style={{ marginTop: '24px' }}>Talk to us</Link>
-            </div>
-
-            {/* Card 3: Growth */}
-            <div className="pricing-card">
-              <span className="service-chip pricing-chip" style={{ background: 'transparent', border: '1px solid var(--border-light)', color: 'var(--text-muted)' }}>MONTHLY RETAINER</span>
-              <h3>AI-Powered Growth</h3>
-              <p className="pricing-desc" style={{ marginTop: '16px' }}>
-                Get found by the right customers online. Programmatic SEO, automated content pipelines, and reporting built for Indian markets and Indian search intent.
-              </p>
-              <ul className="pricing-features">
-                <li>Local & national SEO strategy</li>
-                <li>AI content generation pipeline</li>
-                <li>Lead tracking & reporting</li>
-                <li>Google Business optimisation</li>
-                <li>Monthly performance review</li>
-              </ul>
-              <Link href="/contact" className="btn btn-secondary btn-full" style={{ marginTop: '24px' }}>Get a proposal</Link>
-            </div>
+            </aside>
           </div>
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="section-surface">
-        <div className="container">
-          <div style={{ marginBottom: "40px" }}>
-            <span className="section-label">Common questions</span>
-            <h2 className="section-title">Before you contact us</h2>
+      {/* ━━━ BAND 02 — ENGAGEMENT APPROACHES (Warm Paper #F6F6F4) ━━━ */}
+      <section
+        className="chapter chapter--paper"
+        aria-labelledby="models-heading"
+      >
+        <div className="swiss-container">
+          <div className="section-meta-bar">
+            <span className="swiss-mono-meta">[01 / APPROACHES]</span>
+            <span className="swiss-mono-micro">03 ENGAGEMENT MODELS</span>
           </div>
-          <div className="faq-two-col">
-            {[
-              {
-                q: "Do you require a deposit?",
-                a: "Yes. We require 50% upfront before starting work, with the remainder due on delivery. For larger projects, we can agree on milestone-based payments. We accept bank transfer, UPI, and Stripe."
-              },
-              {
-                q: "What if my budget is limited?",
-                a: "Tell us honestly. We'd rather scope a smaller project that delivers real value than oversell you something you don't need. Sometimes the right answer is to start with one automation and expand from there."
-              },
-              {
-                q: "Do you serve businesses outside Tamil Nadu?",
-                a: "Yes. We work with clients across India and internationally. Most of our communication is over video calls and email. We can work in Tamil or English."
-              },
-              {
-                q: "Who owns the code and design?",
-                a: "You do, once final payment is made. We hand over all source files, assets, and credentials. We don't retain any rights to what we build for you — it's yours completely."
-              },
-              {
-                q: "How long do projects take?",
-                a: "A focused AI automation takes 4 to 8 weeks. A full custom ERP or platform takes 8 to 16 weeks depending on complexity. We give you a detailed timeline in the proposal before you commit."
-              },
-              {
-                q: "What happens after launch?",
-                a: "We provide 30 days of free bug fixes post-launch. After that, we can set up a maintenance arrangement or you can manage it yourself — you have the full source code either way."
-              },
-            ].map(({ q, a }) => (
-              <div key={q} className="faq-item">
-                <h3>{q}</h3>
-                <p>{a}</p>
+
+          <h2 id="models-heading" className="eng-section-heading">
+            How engagements can be structured
+          </h2>
+
+          <div className="eng-models">
+            {ENGAGEMENT_MODELS.map((model) => (
+              <article key={model.index} className="eng-model-row">
+                <div className="eng-model-row__id">
+                  <span className="svc-num">{model.index}</span>
+                  <span className="swiss-mono-micro">{model.type}</span>
+                </div>
+
+                <div className="eng-model-row__main">
+                  <h3>{model.title}</h3>
+                  <p>{model.summary}</p>
+                </div>
+
+                <div className="eng-model-row__specs">
+                  <div className="eng-spec-item">
+                    <span className="swiss-mono-micro">BEST FOR</span>
+                    <p>{model.bestFor}</p>
+                  </div>
+                  <div className="eng-spec-item">
+                    <span className="swiss-mono-micro">DEFINED FIRST</span>
+                    <p>{model.definedFirst}</p>
+                  </div>
+                </div>
+
+                <div className="eng-model-row__cta">
+                  <Link
+                    href={model.href}
+                    className="swiss-action-link swiss-action-link--dark"
+                  >
+                    Discuss this approach <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ━━━ BAND 03 — SCOPING SEQUENCE (Obsidian #080808) ━━━ */}
+      <section
+        className="chapter chapter--obsidian"
+        aria-labelledby="scoping-heading"
+      >
+        <div className="swiss-container">
+          <div className="section-meta-bar section-meta-bar--dark">
+            <span className="swiss-mono-meta">[02 / SCOPING SEQUENCE]</span>
+            <span className="swiss-mono-micro">06 STAGES</span>
+          </div>
+
+          <div className="eng-scoping-grid">
+            <div className="eng-scoping-grid__lead">
+              <h2
+                id="scoping-heading"
+                className="section-heading-light"
+              >
+                From first problem statement to handover
+              </h2>
+              <p className="eng-scoping-grid__intro">
+                Each stage keeps technical assumptions, deliverables, and
+                decision gates visible to your team.
+              </p>
+            </div>
+
+            <ol className="eng-steps">
+              {SCOPING_STEPS.map((step) => (
+                <li key={step.index} className="eng-step">
+                  <span className="swiss-mono-meta eng-step__index">
+                    {step.index}
+                  </span>
+                  <div className="eng-step__body">
+                    <h3>{step.title}</h3>
+                    <p>{step.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      {/* ━━━ BAND 04 — COMMERCIAL TERMS CONFIRMED IN WRITING (Warm Paper #F6F6F4) ━━━ */}
+      <section
+        className="chapter chapter--paper"
+        aria-labelledby="terms-heading"
+      >
+        <div className="swiss-container">
+          <div className="section-meta-bar">
+            <span className="swiss-mono-meta">[03 / COMMERCIAL TERMS]</span>
+            <span className="swiss-mono-micro">CONFIRMED PER AGREEMENT</span>
+          </div>
+
+          <h2 id="terms-heading" className="eng-section-heading">
+            What is confirmed before work begins
+          </h2>
+
+          <div
+            className="eng-terms-list"
+            role="table"
+            aria-label="Commercial terms confirmed per agreement"
+          >
+            <div className="eng-terms-list__head" role="row">
+              <span className="swiss-mono-micro" role="columnheader">ITEM</span>
+              <span className="swiss-mono-micro" role="columnheader">STATUS</span>
+              <span className="swiss-mono-micro" role="columnheader">NOTE</span>
+            </div>
+            {COMMERCIAL_CONFIRMATIONS.map((row) => (
+              <div key={row.item} className="eng-terms-list__row" role="row">
+                <span className="eng-terms-list__item" role="cell">
+                  {row.item}
+                </span>
+                <span className="swiss-mono-micro eng-terms-list__status" role="cell">
+                  {row.status}
+                </span>
+                <span className="eng-terms-list__note" role="cell">
+                  {row.note}
+                </span>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="cta-band">
-        <div className="container">
-          <div className="cta-band-inner">
-            <div className="cta-band-text">
-              <h2>Ready to talk about your problem?</h2>
-              <p>Tell us what you&apos;re dealing with and we&apos;ll give you an honest view on whether AI or custom software can fix it.</p>
+      {/* ━━━ BAND 05 — ACCESSIBLE FAQ ACCORDION (Warm Paper #F6F6F4) ━━━ */}
+      <section
+        className="chapter chapter--paper chapter--ruled-top"
+        aria-labelledby="faq-heading"
+      >
+        <div className="swiss-container">
+          <div className="section-meta-bar">
+            <span className="swiss-mono-meta">[04 / QUESTIONS]</span>
+            <span className="swiss-mono-micro">BEFORE YOU INQUIRE</span>
+          </div>
+
+          <div className="eng-faq-layout">
+            <h2 id="faq-heading" className="eng-faq-layout__title">
+              Common scoping questions
+            </h2>
+
+            <div className="eng-faq-list">
+              {FAQS.map((faq) => (
+                <details key={faq.q} className="eng-faq-item">
+                  <summary className="eng-faq-item__summary">
+                    <span>{faq.q}</span>
+                    <span className="eng-faq-item__icon" aria-hidden="true">
+                      +
+                    </span>
+                  </summary>
+                  <p className="eng-faq-item__answer">{faq.a}</p>
+                </details>
+              ))}
             </div>
-            <div className="cta-band-actions">
-              <Link href="/contact" className="btn btn-primary">Start the conversation</Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ━━━ BAND 06 — CLOSING CTA (Obsidian #080808) ━━━ */}
+      <section
+        className="chapter chapter--obsidian closing-cta"
+        aria-labelledby="plans-cta-heading"
+      >
+        <div className="swiss-container closing-cta__inner">
+          <div className="closing-cta__copy">
+            <span className="swiss-mono-meta">[INQUIRE]</span>
+            <h2 id="plans-cta-heading">Ready to discuss your scope?</h2>
+            <p>
+              Share the problem you are working on and any known constraints. We
+              can outline which engagement approach makes sense before anything
+              is committed.
+            </p>
+            <div className="closing-cta__actions">
+              <Link href="/contact" className="swiss-btn swiss-btn--invert">
+                Start a Project <span aria-hidden="true">→</span>
+              </Link>
+              <Link
+                href="/services"
+                className="swiss-action-link swiss-action-link--light"
+              >
+                Explore services <span aria-hidden="true">→</span>
+              </Link>
             </div>
           </div>
         </div>

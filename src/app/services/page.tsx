@@ -1,192 +1,543 @@
-import Link from "next/link";
 import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Services - Bernacle",
-  description: "Custom website development, AI systems, workflow automation, inventory management, and digital marketing. All built to fit your specific business needs.",
+  title: "Services",
+  description:
+    "AI systems and automation, data pipelines and intelligence, custom software and operations, and web engineering built around real operational workflows.",
+  alternates: {
+    canonical: "/services",
+  },
 };
 
-export default function Services() {
+const JUMP_LINKS = [
+  { id: "ai", index: "01", label: "AI Systems & Automation" },
+  { id: "data", index: "02", label: "Data Pipelines & Intelligence" },
+  { id: "inventory", index: "03", label: "Custom Software & Operations" },
+  { id: "websites", index: "04", label: "Web Engineering & Technical SEO" },
+];
+
+const MATRIX_ROWS = [
+  {
+    index: "01",
+    capability: "AI Systems & Automation",
+    focus: "Workflow automation, document extraction, custom agents",
+    fit: "Manual repetitive work & disconnected processes",
+    href: "#ai",
+  },
+  {
+    index: "02",
+    capability: "Data Pipelines & Intelligence",
+    focus: "Ingestion, transformation, internal reporting systems",
+    fit: "Scattered operational data across spreadsheets & tools",
+    href: "#data",
+  },
+  {
+    index: "03",
+    capability: "Custom Software & Operations",
+    focus: "Internal tools, inventory tracking, tailored operations apps",
+    fit: "Off-the-shelf software forcing unnatural workflows",
+    href: "#inventory",
+  },
+  {
+    index: "04",
+    capability: "Web Engineering & Technical SEO",
+    focus: "Accessible web architecture, structured markup, CMS setup",
+    fit: "Outdated, slow, or template-bound web presence",
+    href: "#websites",
+  },
+];
+
+export default function ServicesPage() {
   return (
-    <main>
-      <section className="page-header">
-        <div className="container">
-          <p className="page-label">What we build</p>
-          <h1>Services designed around your problem, not our portfolio</h1>
-          <p className="page-intro">
-            We don't sell packages. We scope work based on what you actually need, whether that's a simple website or a complex AI-powered workflow system.
+    <main className="services-editorial">
+      {/* ━━━ BAND 01 — EDITORIAL OPENING (Obsidian #080808) ━━━ */}
+      <section className="subpage-hero" aria-labelledby="services-heading">
+        <div className="swiss-container">
+          <div className="subpage-hero__meta">
+            <span className="swiss-mono-meta">[SERVICES]</span>
+            <span className="swiss-mono-micro">04 CORE DISCIPLINES</span>
+          </div>
+
+          <div className="subpage-hero__grid">
+            <div className="subpage-hero__lead">
+              <h1 id="services-heading" className="subpage-hero__title">
+                Engineering capabilities built around operational reality.
+              </h1>
+              <p className="subpage-hero__intro">
+                We scope work around the problem in front of your team — not
+                rigid packages or generic templates. Each discipline focuses on
+                maintainable systems, human review, and practical operational
+                value.
+              </p>
+            </div>
+
+            <nav
+              className="subpage-hero__index"
+              aria-label="Service categories"
+            >
+              <span className="swiss-mono-micro subpage-hero__index-label">
+                INDEX
+              </span>
+              <ul>
+                {JUMP_LINKS.map((item) => (
+                  <li key={item.id}>
+                    <a href={`#${item.id}`} className="subpage-jump-link">
+                      <span className="swiss-mono-micro">{item.index}</span>
+                      <span>{item.label}</span>
+                      <span aria-hidden="true">↓</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+        </div>
+      </section>
+
+      {/* ━━━ SERVICE 01 — AI SYSTEMS & AUTOMATION (Warm Paper #F6F6F4) ━━━ */}
+      <section
+        id="ai"
+        className="chapter chapter--paper svc-section"
+        aria-labelledby="svc-ai-heading"
+      >
+        <div className="swiss-container">
+          <div className="section-meta-bar">
+            <span className="swiss-mono-meta">[01 / CAPABILITY]</span>
+            <span className="swiss-mono-micro">MEDIA SLOT: HF-02 (PENDING)</span>
+          </div>
+
+          <div className="svc-layout-rail">
+            {/* Sticky Left Rail */}
+            <div className="svc-rail">
+              <span className="svc-num">01</span>
+              <span className="swiss-mono-micro svc-rail__tag">
+                AI &amp; AUTOMATION
+              </span>
+              <p className="svc-rail__problem">
+                Addresses repetitive manual coordination, fragmented approvals,
+                and error-prone data re-entry across tools.
+              </p>
+            </div>
+
+            {/* Center Capabilities */}
+            <div className="svc-center">
+              <h2 id="svc-ai-heading" className="svc-title">
+                AI Systems &amp; Automation
+              </h2>
+              <p className="svc-lead">
+                Practical automation and applied AI systems connected to your
+                existing tools — designed with human-in-the-loop checkpoints so
+                routine work runs reliably and exceptions stay reviewable.
+              </p>
+
+              <div className="svc-block">
+                <h3 className="swiss-mono-micro svc-sublabel">
+                  CAPABILITIES &amp; DELIVERABLES
+                </h3>
+                <ul className="svc-ledger">
+                  <li>
+                    Customer-facing assistants grounded in approved product and
+                    policy knowledge
+                  </li>
+                  <li>
+                    Internal workflow automation for approvals, routing, data
+                    entry, and reporting
+                  </li>
+                  <li>
+                    Document processing and structured extraction for invoices,
+                    forms, and contracts
+                  </li>
+                  <li>
+                    System integrations connecting tools that do not communicate
+                    natively
+                  </li>
+                  <li>
+                    Human-in-the-loop escalation paths and transparent execution
+                    logs
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            {/* Right Use Cases & CTA */}
+            <div className="svc-aside">
+              <div className="svc-block">
+                <h3 className="swiss-mono-micro svc-sublabel">
+                  PRACTICAL USE CASES
+                </h3>
+                <ul className="svc-cases">
+                  <li>Triaging high-volume incoming enquiries and handoffs</li>
+                  <li>Extracting fields from incoming documents into internal records</li>
+                  <li>Eliminating repeated manual updates across operational apps</li>
+                </ul>
+              </div>
+
+              <div className="svc-cta-wrap">
+                <Link
+                  href="/contact?type=ai"
+                  className="swiss-btn swiss-btn--dark"
+                >
+                  Enquire on AI systems <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ━━━ SERVICE 02 — DATA PIPELINES & INTELLIGENCE (Obsidian #080808) ━━━ */}
+      <section
+        id="data"
+        className="chapter chapter--obsidian svc-section"
+        aria-labelledby="svc-data-heading"
+      >
+        <div className="swiss-container">
+          <div className="section-meta-bar section-meta-bar--dark">
+            <span className="swiss-mono-meta">[02 / CAPABILITY]</span>
+            <span className="swiss-mono-micro">MEDIA SLOT: HF-03 (PENDING)</span>
+          </div>
+
+          <div className="svc-wide-head">
+            <div className="svc-wide-head__num">
+              <span className="svc-num svc-num--light">02</span>
+            </div>
+            <div className="svc-wide-head__copy">
+              <h2 id="svc-data-heading" className="svc-title svc-title--light">
+                Data Pipelines &amp; Intelligence
+              </h2>
+              <p className="svc-lead svc-lead--light">
+                Turn scattered operational records from spreadsheets and
+                separate tools into structured, reliable pipelines and focused
+                internal reporting.
+              </p>
+            </div>
+          </div>
+
+          <div className="svc-split-dark">
+            <div className="svc-block">
+              <h3 className="swiss-mono-micro svc-sublabel svc-sublabel--light">
+                CAPABILITIES &amp; DELIVERABLES
+              </h3>
+              <ul className="svc-ledger svc-ledger--dark">
+                <li>
+                  Structured data ingestion from spreadsheets, forms, databases,
+                  and external APIs
+                </li>
+                <li>
+                  Transformation and validation pipelines with clear failure
+                  visibility
+                </li>
+                <li>
+                  Consolidated operational views tailored to actual team
+                  decisions
+                </li>
+                <li>
+                  Data-readiness preparation for downstream machine learning and
+                  forecasting workflows
+                </li>
+                <li>
+                  Documentation covering schemas, sources, and maintenance
+                  ownership
+                </li>
+              </ul>
+            </div>
+
+            <div className="svc-split-dark__right">
+              <div className="svc-block">
+                <h3 className="swiss-mono-micro svc-sublabel svc-sublabel--light">
+                  PRACTICAL USE CASES
+                </h3>
+                <ul className="svc-cases svc-cases--dark">
+                  <li>
+                    Replacing manually merged spreadsheet reports with repeatable
+                    pipelines
+                  </li>
+                  <li>
+                    Consolidating sales, inventory, and operational feeds into
+                    one view
+                  </li>
+                  <li>
+                    Structuring historical records before introducing automated
+                    analysis
+                  </li>
+                </ul>
+              </div>
+
+              <div className="svc-cta-wrap">
+                <Link
+                  href="/contact?type=data"
+                  className="swiss-btn swiss-btn--invert"
+                >
+                  Enquire on data pipelines <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ━━━ SERVICE 03 — CUSTOM SOFTWARE & OPERATIONS (Warm Paper #F6F6F4) ━━━ */}
+      <section
+        id="inventory"
+        className="chapter chapter--paper svc-section"
+        aria-labelledby="svc-ops-heading"
+      >
+        <div className="swiss-container">
+          <div className="section-meta-bar">
+            <span className="swiss-mono-meta">[03 / CAPABILITY]</span>
+            <span className="swiss-mono-micro">MEDIA SLOT: HF-04 (PENDING)</span>
+          </div>
+
+          <div className="svc-offset">
+            <div className="svc-offset__left">
+              <span className="svc-num">03</span>
+              <h2 id="svc-ops-heading" className="svc-title">
+                Custom Software &amp; Operations
+              </h2>
+              <p className="svc-lead">
+                Internal web applications, inventory tools, and operational
+                workflows engineered around how your business actually runs —
+                not off-the-shelf software your team works around.
+              </p>
+              <p className="svc-body">
+                Built for browser access across teams, shaped around your real
+                product structure, supplier relationships, and operational
+                constraints.
+              </p>
+              <div className="svc-cta-wrap">
+                <Link
+                  href="/contact?type=inventory"
+                  className="swiss-btn swiss-btn--dark"
+                >
+                  Enquire on custom software <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </div>
+
+            <div className="svc-offset__right">
+              <div className="svc-block">
+                <h3 className="swiss-mono-micro svc-sublabel">
+                  CAPABILITIES &amp; DELIVERABLES
+                </h3>
+                <ul className="svc-ledger">
+                  <li>
+                    Stock and variant tracking aligned with your real catalog
+                    model
+                  </li>
+                  <li>
+                    Supplier order management, lead-time records, and reorder
+                    alerts
+                  </li>
+                  <li>
+                    Internal dashboards focused on actionable operational
+                    metrics
+                  </li>
+                  <li>
+                    Forecasting support built on verified historical sales
+                    records where data allows
+                  </li>
+                  <li>
+                    Browser-based architecture with structured handover
+                    documentation
+                  </li>
+                </ul>
+              </div>
+
+              <div className="svc-block">
+                <h3 className="swiss-mono-micro svc-sublabel">
+                  PRACTICAL USE CASES
+                </h3>
+                <ul className="svc-cases">
+                  <li>
+                    Moving critical stock tracking off fragile shared
+                    spreadsheets
+                  </li>
+                  <li>
+                    Coordinating purchase orders and inventory visibility across
+                    locations
+                  </li>
+                  <li>
+                    Building focused internal portals instead of stacking
+                    disconnected SaaS subscriptions
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ━━━ SERVICE 04 — WEB ENGINEERING & TECHNICAL SEO (Obsidian #080808) ━━━ */}
+      <section
+        id="websites"
+        className="chapter chapter--obsidian svc-section"
+        aria-labelledby="svc-web-heading"
+      >
+        <div className="swiss-container">
+          <div className="section-meta-bar section-meta-bar--dark">
+            <span className="swiss-mono-meta">[04 / CAPABILITY]</span>
+            <span className="swiss-mono-micro">MEDIA SLOT: HF-05 (PENDING)</span>
+          </div>
+
+          <div className="svc-web-top">
+            <span className="svc-num svc-num--light">04</span>
+            <div>
+              <h2 id="svc-web-heading" className="svc-title svc-title--light">
+                Web Engineering &amp; Technical SEO
+              </h2>
+              <p className="svc-lead svc-lead--light">
+                Bespoke, responsive websites engineered with clean code,
+                semantic structure, accessibility, and technical search
+                foundations built in from day one.
+              </p>
+            </div>
+          </div>
+
+          <div className="svc-two-col-dark">
+            <div className="svc-block">
+              <h3 className="swiss-mono-micro svc-sublabel svc-sublabel--light">
+                CAPABILITIES &amp; DELIVERABLES
+              </h3>
+              <ul className="svc-ledger svc-ledger--dark">
+                <li>
+                  Custom design systems and layouts tailored to your brand
+                  identity
+                </li>
+                <li>
+                  Responsive, mobile-first frontend engineering and semantic
+                  HTML
+                </li>
+                <li>
+                  Technical SEO foundations: metadata, canonical structure,
+                  indexing, and clean markup
+                </li>
+                <li>
+                  Content-management integration when teams need self-service
+                  updates
+                </li>
+                <li>
+                  Maintainable codebase handover with clear technical
+                  documentation
+                </li>
+              </ul>
+            </div>
+
+            <div className="svc-block">
+              <h3 className="swiss-mono-micro svc-sublabel svc-sublabel--light">
+                PRACTICAL USE CASES
+              </h3>
+              <ul className="svc-cases svc-cases--dark">
+                <li>
+                  Replacing a slow, outdated, or template-bound company site
+                </li>
+                <li>
+                  Structuring service and case-study pages for clear buyer
+                  navigation and search crawlability
+                </li>
+                <li>
+                  Launching a disciplined digital foundation aligned with brand
+                  credibility
+                </li>
+              </ul>
+
+              <div className="svc-cta-wrap">
+                <Link
+                  href="/contact?type=website"
+                  className="swiss-btn swiss-btn--invert"
+                >
+                  Enquire on web engineering <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ━━━ BAND 06 — CAPABILITIES MATRIX (Warm Paper #F6F6F4) ━━━ */}
+      <section
+        className="chapter chapter--paper"
+        aria-labelledby="svc-matrix-heading"
+      >
+        <div className="swiss-container">
+          <div className="section-meta-bar">
+            <span className="swiss-mono-meta">[OVERVIEW MATRIX]</span>
+            <Link
+              href="/plans"
+              className="swiss-action-link swiss-action-link--dark"
+            >
+              Engagement models <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+
+          <h2 id="svc-matrix-heading" className="svc-matrix-heading">
+            Capabilities at a glance
+          </h2>
+
+          <div className="swiss-table" role="table" aria-label="Services overview matrix">
+            <div className="swiss-table__head" role="row">
+              <span className="swiss-mono-micro" role="columnheader">NO.</span>
+              <span className="swiss-mono-micro" role="columnheader">CAPABILITY</span>
+              <span className="swiss-mono-micro" role="columnheader">PRIMARY FOCUS</span>
+              <span className="swiss-mono-micro" role="columnheader">TYPICAL FIT</span>
+            </div>
+            {MATRIX_ROWS.map((row) => (
+              <a
+                key={row.index}
+                href={row.href}
+                className="swiss-table__row"
+                role="row"
+              >
+                <span className="swiss-mono-meta swiss-table__idx" role="cell">
+                  {row.index}
+                </span>
+                <span className="swiss-table__title" role="cell">
+                  {row.capability}
+                </span>
+                <span className="swiss-table__text" role="cell">
+                  {row.focus}
+                </span>
+                <span className="swiss-table__text" role="cell">
+                  {row.fit}
+                </span>
+              </a>
+            ))}
+          </div>
+
+          <p className="svc-matrix-note">
+            Scope, delivery timelines, pricing, and support terms are not fixed
+            publicly — each engagement is confirmed in writing based on project
+            requirements.
           </p>
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-
-          {/* Custom Websites */}
-          <div className="service-block" id="websites">
-            <div className="service-block-layout">
-              <div className="service-block-content">
-                <span className="service-chip">Web Development</span>
-                <h2>Custom Website Development</h2>
-                <p className="service-lead">
-                  A website built specifically for your business goals, not a template with your logo dropped in.
-                </p>
-                <p>
-                  We design and develop from scratch. Every layout, every interaction, every line of copy is written to serve your specific audience and conversion goals. We don't reuse components from other client projects.
-                </p>
-                <ul className="service-checklist">
-                  <li>Bespoke design system aligned with your brand</li>
-                  <li>Fast-loading, mobile-first build (Core Web Vitals compliant)</li>
-                  <li>SEO structure built in from day one, not bolted on later</li>
-                  <li>CMS integration if you need to update content yourself</li>
-                  <li>Handover with documentation so you're never dependent on us to make changes</li>
-                </ul>
-                <p className="service-note">
-                  Typical engagement: 4 to 10 weeks, depending on scope. Includes discovery, design review, and 2 rounds of revision before launch.
-                </p>
-                <Link href="/contact" className="btn btn-primary">Talk to us about your site</Link>
-              </div>
-              <div className="service-block-aside">
-                <div className="outcome-box">
-                  <h4>What a good outcome looks like</h4>
-                  <ul>
-                    <li>Visitors can find what they need in under 10 seconds</li>
-                    <li>Your site loads in under 2 seconds on mobile</li>
-                    <li>Enquiry or conversion rate increases vs. previous site</li>
-                    <li>You can update content without calling us</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* AI Systems */}
-          <div className="service-block" id="ai">
-            <div className="service-block-layout flip">
-              <div className="service-block-content">
-                <span className="service-chip">AI and Automation</span>
-                <h2>AI Systems and Workflow Automation</h2>
-                <p className="service-lead">
-                  Automating the repetitive parts of your operation so your team can focus on work that actually needs a human.
-                </p>
-                <p>
-                  We build tools that are trained on your data, connected to your existing systems, and designed around how your team actually works. This is not a generic chatbot or off-the-shelf automation tool. It's engineered for your specific process.
-                </p>
-                <ul className="service-checklist">
-                  <li>Customer-facing chatbots trained on your products and FAQs</li>
-                  <li>Internal workflow automation (approvals, data entry, reporting)</li>
-                  <li>Integrations between tools that don't talk to each other</li>
-                  <li>Document processing and extraction (invoices, contracts, forms)</li>
-                  <li>Human-in-the-loop design: AI handles routine, your team handles exceptions</li>
-                </ul>
-                <p className="service-note">
-                  We scope AI projects with a 2-week discovery first. We won't recommend an AI solution if a simpler one solves the problem.
-                </p>
-                <Link href="/contact" className="btn btn-primary">Discuss your automation needs</Link>
-              </div>
-              <div className="service-block-aside">
-                <div className="outcome-box">
-                  <h4>What a good outcome looks like</h4>
-                  <ul>
-                    <li>Routine tasks that took 2 to 3 hours now take minutes</li>
-                    <li>Your team isn't re-entering the same data in multiple systems</li>
-                    <li>Customer questions are answered consistently, even at 2am</li>
-                    <li>You have a clear audit trail of what the automation did and why</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Inventory */}
-          <div className="service-block" id="inventory">
-            <div className="service-block-layout">
-              <div className="service-block-content">
-                <span className="service-chip">Operations</span>
-                <h2>Custom Inventory and Operations Systems</h2>
-                <p className="service-lead">
-                  When off-the-shelf inventory software doesn't fit how your business actually runs.
-                </p>
-                <p>
-                  We build inventory and operations tools that reflect your actual stock model, your supplier relationships, and your team's workflow. Not a generic template you have to work around. These are internal tools, not products, built specifically for how your business operates.
-                </p>
-                <ul className="service-checklist">
-                  <li>Stock tracking that matches your specific product types and variants</li>
-                  <li>AI-assisted demand forecasting based on your actual sales history</li>
-                  <li>Supplier order management and lead time tracking</li>
-                  <li>Low-stock alerts with configurable reorder logic</li>
-                  <li>Dashboard with the metrics your team actually uses to make decisions</li>
-                </ul>
-                <p className="service-note">
-                  Built as a web application your team accesses in the browser. No software to install, no per-seat licensing fees.
-                </p>
-                <Link href="/contact" className="btn btn-primary">Tell us about your inventory challenges</Link>
-              </div>
-              <div className="service-block-aside">
-                <div className="outcome-box">
-                  <h4>What a good outcome looks like</h4>
-                  <ul>
-                    <li>You know exactly what stock you have and where it is</li>
-                    <li>Overstock and stockout situations reduce significantly</li>
-                    <li>Your team spends less time on manual counts and spreadsheets</li>
-                    <li>Ordering decisions are backed by data, not guesswork</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Marketing */}
-          <div className="service-block" id="marketing">
-            <div className="service-block-layout flip">
-              <div className="service-block-content">
-                <span className="service-chip">Digital Marketing</span>
-                <h2>Digital Marketing and SEO</h2>
-                <p className="service-lead">
-                  Getting found by the right people, not just more traffic, but the kind that converts.
-                </p>
-                <p>
-                  We build SEO strategies grounded in what your potential customers are actually searching for, and connect that to content and channels that reach them. We don't promise first-page rankings on day one. We build sustainable visibility.
-                </p>
-                <ul className="service-checklist">
-                  <li>Technical SEO audit and remediation (site structure, speed, indexing)</li>
-                  <li>Keyword strategy based on search intent, not just volume</li>
-                  <li>Content strategy tied to your sales cycle</li>
-                  <li>Social media setup and management (LinkedIn, Instagram)</li>
-                  <li>Monthly reporting: what changed, why, and what we're doing about it</li>
-                </ul>
-                <p className="service-note">
-                  Marketing engagements run on a minimum 3-month retainer. SEO takes time and we'll tell you what to expect and when.
-                </p>
-                <Link href="/contact" className="btn btn-primary">Discuss your marketing goals</Link>
-              </div>
-              <div className="service-block-aside">
-                <div className="outcome-box">
-                  <h4>What a good outcome looks like</h4>
-                  <ul>
-                    <li>Your site appears for searches your customers are actually making</li>
-                    <li>Inbound enquiries increase over a 3 to 6 month period</li>
-                    <li>You understand where your leads are coming from</li>
-                    <li>Your social presence reflects your brand accurately and consistently</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="cta-band">
-        <div className="container">
-          <div className="cta-band-inner">
-            <div className="cta-band-text">
-              <h2>Not sure which service you need?</h2>
-              <p>Tell us the problem. We'll tell you what would actually help.</p>
-            </div>
-            <div className="cta-band-actions">
-              <Link href="/contact" className="btn btn-primary">Book a free 30-min call</Link>
+      {/* ━━━ BAND 07 — CLOSING CTA (Obsidian #080808) ━━━ */}
+      <section
+        className="chapter chapter--obsidian closing-cta"
+        aria-labelledby="services-cta-heading"
+      >
+        <div className="swiss-container closing-cta__inner">
+          <div className="closing-cta__copy">
+            <span className="swiss-mono-meta">[INQUIRE]</span>
+            <h2 id="services-cta-heading">
+              Not sure which capability fits your problem?
+            </h2>
+            <p>
+              Describe the workflow or operational constraint you are dealing
+              with. We will help clarify what should — and should not — be
+              built.
+            </p>
+            <div className="closing-cta__actions">
+              <Link href="/contact" className="swiss-btn swiss-btn--invert">
+                Start a Project <span aria-hidden="true">→</span>
+              </Link>
+              <Link
+                href="/plans"
+                className="swiss-action-link swiss-action-link--light"
+              >
+                View engagement models <span aria-hidden="true">→</span>
+              </Link>
             </div>
           </div>
         </div>
