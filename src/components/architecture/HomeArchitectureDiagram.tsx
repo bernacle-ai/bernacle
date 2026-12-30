@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import {
   ArchitectureDefs,
   ConnectorPath,
@@ -19,6 +19,8 @@ interface ArchitectureLayer {
   leftFill: string;
   rightFill: string;
   delayMs: number;
+  entryOffset: number;
+  scrollDepth: number;
   showGrid?: boolean;
 }
 
@@ -33,6 +35,8 @@ const LAYERS: ArchitectureLayer[] = [
     leftFill: "url(#home-arch-edge-left)",
     rightFill: "url(#home-arch-edge-right)",
     delayMs: 0,
+    entryOffset: 42,
+    scrollDepth: 0,
   },
   {
     index: "02",
@@ -43,7 +47,9 @@ const LAYERS: ArchitectureLayer[] = [
     topFill: "url(#home-arch-slab-mid)",
     leftFill: "url(#home-arch-edge-left)",
     rightFill: "url(#home-arch-edge-right)",
-    delayMs: 110,
+    delayMs: 140,
+    entryOffset: 52,
+    scrollDepth: 0.45,
     showGrid: true,
   },
   {
@@ -55,7 +61,9 @@ const LAYERS: ArchitectureLayer[] = [
     topFill: "url(#home-arch-slab-mid)",
     leftFill: "url(#home-arch-edge-left)",
     rightFill: "url(#home-arch-edge-right)",
-    delayMs: 220,
+    delayMs: 280,
+    entryOffset: 60,
+    scrollDepth: 0.85,
     showGrid: true,
   },
   {
@@ -67,7 +75,9 @@ const LAYERS: ArchitectureLayer[] = [
     topFill: "url(#home-arch-slab-hero)",
     leftFill: "url(#home-arch-edge-left)",
     rightFill: "url(#home-arch-edge-right)",
-    delayMs: 330,
+    delayMs: 420,
+    entryOffset: 68,
+    scrollDepth: 1.3,
     showGrid: true,
   },
 ];
@@ -80,6 +90,127 @@ export default function HomeArchitectureDiagram() {
   const sectionRef = useRef<HTMLElement>(null);
   const { reducedMotion } = useArchitectureReveal(sectionRef);
   const [activeLayer, setActiveLayer] = useState<string | null>("04");
+  const userInteractedRef = useRef(false);
+
+  // Restrained scroll-linked slab spread while scrolling through this section.
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof window === "undefined") return;
+
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motionQuery.matches) {
+      el.style.setProperty("--arch-spread", "0px");
+      return;
+    }
+
+    let currentSpread = 0;
+    let rafId: number | null = null;
+
+    const tick = () => {
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || 900;
+      const centerDelta = (rect.top + rect.height / 2 - vh / 2) / vh;
+      const clamped = Math.max(-1, Math.min(1, centerDelta));
+      // Separate slabs gently as section enters from below (positive spread),
+      // settle cleanly near 0 at center, compress slightly as section exits.
+      const targetSpread = clamped * 22;
+
+      currentSpread += (targetSpread - currentSpread) * 0.14;
+      el.style.setProperty("--arch-spread", `${currentSpread.toFixed(2)}px`);
+
+      if (Math.abs(targetSpread - currentSpread) < 0.08) {
+        el.style.setProperty("--arch-spread", `${targetSpread.toFixed(2)}px`);
+        rafId = null;
+        return;
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const schedule = () => {
+      if (rafId === null) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+
+    const onMotionChange = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        el.style.setProperty("--arch-spread", "0px");
+      } else {
+        schedule();
+      }
+    };
+    if (typeof motionQuery.addEventListener === "function") {
+      motionQuery.addEventListener("change", onMotionChange);
+    }
+
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      if (typeof motionQuery.removeEventListener === "function") {
+        motionQuery.removeEventListener("change", onMotionChange);
+      }
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  // One-shot indicator highlight sweep synchronized to each slab assembling.
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || reducedMotion || typeof window === "undefined") return;
+
+    let timers: number[] = [];
+    let started = false;
+
+    const runSweep = () => {
+      if (started || userInteractedRef.current) return;
+      started = true;
+      timers = [
+        window.setTimeout(() => {
+          if (!userInteractedRef.current) setActiveLayer("01");
+        }, 100),
+        window.setTimeout(() => {
+          if (!userInteractedRef.current) setActiveLayer("02");
+        }, 380),
+        window.setTimeout(() => {
+          if (!userInteractedRef.current) setActiveLayer("03");
+        }, 660),
+        window.setTimeout(() => {
+          if (!userInteractedRef.current) setActiveLayer("04");
+        }, 940),
+      ];
+    };
+
+    const classObserver = new MutationObserver(() => {
+      if (el.classList.contains("is-arch-active")) {
+        runSweep();
+        classObserver.disconnect();
+      }
+    });
+
+    if (el.classList.contains("is-arch-active")) {
+      runSweep();
+    } else {
+      classObserver.observe(el, { attributes: true, attributeFilter: ["class"] });
+    }
+
+    return () => {
+      classObserver.disconnect();
+      for (const id of timers) window.clearTimeout(id);
+    };
+  }, [reducedMotion]);
+
+  const handleSelectLayer = (index: string) => {
+    userInteractedRef.current = true;
+    setActiveLayer(index);
+  };
 
   return (
     <section
@@ -113,9 +244,9 @@ export default function HomeArchitectureDiagram() {
                     <button
                       type="button"
                       className={`arch-layer-btn${isActive ? " is-active" : ""}`}
-                      onMouseEnter={() => setActiveLayer(layer.index)}
-                      onFocus={() => setActiveLayer(layer.index)}
-                      onClick={() => setActiveLayer(layer.index)}
+                      onMouseEnter={() => handleSelectLayer(layer.index)}
+                      onFocus={() => handleSelectLayer(layer.index)}
+                      onClick={() => handleSelectLayer(layer.index)}
                       aria-pressed={isActive}
                     >
                       <span className="swiss-mono-meta arch-layer-btn__idx">
@@ -136,7 +267,7 @@ export default function HomeArchitectureDiagram() {
           <figure className="arch-home-figure">
             <div className="arch-svg-frame">
               <svg
-                viewBox="0 0 760 456"
+                viewBox="0 0 760 468"
                 className="arch-svg"
                 role="img"
                 aria-labelledby="home-arch-svg-title home-arch-svg-desc"
@@ -158,7 +289,7 @@ export default function HomeArchitectureDiagram() {
 
                 {/* Subtle outer vertical axis ticks */}
                 <g stroke="rgba(148, 163, 212, 0.16)" strokeWidth="0.75" strokeDasharray="3 4">
-                  <line x1={SLAB_CX} y1={52} x2={SLAB_CX} y2={428} />
+                  <line x1={SLAB_CX} y1={52} x2={SLAB_CX} y2={436} />
                 </g>
 
                 {/* Connectors beneath & between slabs */}
@@ -167,11 +298,11 @@ export default function HomeArchitectureDiagram() {
                     id="home-conn-left"
                     d={`M ${SLAB_CX - 68} ${342 - 12} L ${SLAB_CX - 68} ${274 - 12} L ${SLAB_CX - 68} ${206 - 12} L ${SLAB_CX - 68} ${138 - 12}`}
                     stroke="url(#home-arch-conn)"
-                    strokeWidth={1.15}
-                    delayMs={320}
+                    strokeWidth={1.2}
+                    delayMs={240}
                     particle
                     particleDur="4.2s"
-                    particleBegin="1s"
+                    particleBegin="1.1s"
                     reducedMotion={reducedMotion}
                     highlighted={activeLayer === "02" || activeLayer === "03"}
                   />
@@ -179,11 +310,11 @@ export default function HomeArchitectureDiagram() {
                     id="home-conn-center"
                     d={`M ${SLAB_CX} ${342} L ${SLAB_CX} ${138}`}
                     stroke="url(#home-arch-conn)"
-                    strokeWidth={1.35}
-                    delayMs={420}
+                    strokeWidth={1.4}
+                    delayMs={360}
                     particle
                     particleDur="3.4s"
-                    particleBegin="1.5s"
+                    particleBegin="1.6s"
                     reducedMotion={reducedMotion}
                     highlighted={activeLayer === "04"}
                   />
@@ -191,76 +322,81 @@ export default function HomeArchitectureDiagram() {
                     id="home-conn-right"
                     d={`M ${SLAB_CX + 68} ${342 - 12} L ${SLAB_CX + 68} ${274 - 12} L ${SLAB_CX + 68} ${206 - 12} L ${SLAB_CX + 68} ${138 - 12}`}
                     stroke="url(#home-arch-conn)"
-                    strokeWidth={1.15}
-                    delayMs={500}
+                    strokeWidth={1.2}
+                    delayMs={480}
                     particle
                     particleDur="4.8s"
-                    particleBegin="2s"
+                    particleBegin="2.1s"
                     reducedMotion={reducedMotion}
                     highlighted={activeLayer === "01"}
                   />
                 </g>
 
-                {/* Four Stacked Isometric Slabs (rendered bottom → top) */}
-                {LAYERS.map((layer) => {
+                {/* Four Stacked Isometric Slabs (scroll-spread wrapper + staggered entrance) */}
+                {LAYERS.map((layer, idx) => {
                   const isHighlighted = activeLayer === layer.index;
+                  const scrollStyle = {
+                    "--slab-depth": String(layer.scrollDepth),
+                    "--entry-y": `${layer.entryOffset}px`,
+                  } as CSSProperties;
                   return (
                     <g
                       key={layer.index}
-                      className={`arch-slab-group${isHighlighted ? " is-highlighted" : ""}`}
-                      style={{ transitionDelay: `${layer.delayMs}ms` }}
-                      onMouseEnter={() => setActiveLayer(layer.index)}
+                      className="arch-slab-scroll"
+                      style={scrollStyle}
                     >
-                      <IsometricSlab
-                        cx={SLAB_CX}
-                        cy={layer.cy}
-                        rx={SLAB_RX}
-                        ry={SLAB_RY}
-                        depth={layer.depth}
-                        topFill={layer.topFill}
-                        leftFill={layer.leftFill}
-                        rightFill={layer.rightFill}
+                      <g
+                        className={`arch-slab-group arch-slab-group--home${isHighlighted ? " is-highlighted" : ""}`}
+                        style={{ transitionDelay: `${layer.delayMs}ms` }}
+                        onMouseEnter={() => handleSelectLayer(layer.index)}
+                      >
+                        <IsometricSlab
+                          cx={SLAB_CX}
+                          cy={layer.cy}
+                          rx={SLAB_RX}
+                          ry={SLAB_RY}
+                          depth={layer.depth}
+                          topFill={layer.topFill}
+                          leftFill={layer.leftFill}
+                          rightFill={layer.rightFill}
+                          highlighted={isHighlighted}
+                          showGrid={layer.showGrid}
+                        />
+                        <circle
+                          cx={SLAB_CX - 68}
+                          cy={layer.cy - 12}
+                          r={isHighlighted ? 3.2 : 2}
+                          fill={isHighlighted ? "#E5EAFF" : "#97AAFF"}
+                        />
+                        <circle
+                          cx={SLAB_CX}
+                          cy={layer.cy}
+                          r={isHighlighted ? 3.8 : 2.3}
+                          fill={isHighlighted ? "#FFFFFF" : "#C3CEFF"}
+                        />
+                        <circle
+                          cx={SLAB_CX + 68}
+                          cy={layer.cy - 12}
+                          r={isHighlighted ? 3.2 : 2}
+                          fill={isHighlighted ? "#E5EAFF" : "#97AAFF"}
+                        />
+                      </g>
+
+                      {/* Right-aligned hairline leader label travels with its slab's scroll depth */}
+                      <TechnicalLabel
+                        x1={SLAB_CX + SLAB_RX - 2}
+                        y1={layer.cy}
+                        x2={456}
+                        y2={layer.cy}
+                        index={layer.index}
+                        title={layer.label}
+                        subtitle={layer.detail}
+                        delayMs={180 + idx * 140}
                         highlighted={isHighlighted}
-                        showGrid={layer.showGrid}
-                      />
-                      {/* Small corner anchor points */}
-                      <circle
-                        cx={SLAB_CX - 68}
-                        cy={layer.cy - 12}
-                        r={isHighlighted ? 3 : 2}
-                        fill={isHighlighted ? "#E5EAFF" : "#97AAFF"}
-                      />
-                      <circle
-                        cx={SLAB_CX}
-                        cy={layer.cy}
-                        r={isHighlighted ? 3.5 : 2.3}
-                        fill={isHighlighted ? "#FFFFFF" : "#C3CEFF"}
-                      />
-                      <circle
-                        cx={SLAB_CX + 68}
-                        cy={layer.cy - 12}
-                        r={isHighlighted ? 3 : 2}
-                        fill={isHighlighted ? "#E5EAFF" : "#97AAFF"}
                       />
                     </g>
                   );
                 })}
-
-                {/* Right-aligned hairline leader labels */}
-                {LAYERS.map((layer, idx) => (
-                  <TechnicalLabel
-                    key={`label-${layer.index}`}
-                    x1={SLAB_CX + SLAB_RX - 2}
-                    y1={layer.cy}
-                    x2={456}
-                    y2={layer.cy}
-                    index={layer.index}
-                    title={layer.label}
-                    subtitle={layer.detail}
-                    delayMs={460 + idx * 80}
-                    highlighted={activeLayer === layer.index}
-                  />
-                ))}
               </svg>
             </div>
             <figcaption className="arch-figure-caption swiss-mono-micro">

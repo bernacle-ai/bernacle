@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 
 const MAX_SHIFT_PCT = 32;
 const VERTICAL_DRIFT_RANGE = 36;
@@ -11,26 +11,39 @@ const LERP_FACTOR = 0.11;
 const SETTLE_EPSILON = 0.04;
 
 /**
- * Global scroll-reactive atmospheric gradient overlay.
+ * Scroll-reactive ambient gradient controller.
  *
- * - Mounted once in RootLayout so it spans all seven routes.
- * - Uses passive scroll listening + requestAnimationFrame writing directly to
- *   CSS custom properties (--ambient-x, --ambient-y, --ambient-progress) to
- *   avoid React re-renders on every scroll tick.
- * - Scrolling down drives lighting gently upward (-y); scrolling up drives it
- *   downward (+y); once scrolling stops it smoothly eases back toward its calm
- *   baseline offset.
+ * - Writes `--ambient-x`, `--ambient-y`, `--ambient-progress`, and
+ *   `--ambient-scale` directly onto `document.documentElement` so dark
+ *   Obsidian sections consume them in their own `background-image` — with zero
+ *   fixed overlay and zero bleed onto Warm Paper / light sections.
+ * - Uses passive scroll listening + requestAnimationFrame (zero React
+ *   re-renders during scroll).
  * - Completely inert under `prefers-reduced-motion: reduce`.
  */
 export default function ScrollAmbientGradient() {
-  const layerRef = useRef<HTMLDivElement>(null);
-
   useEffect(() => {
-    const el = layerRef.current;
-    if (!el || typeof window === "undefined") return;
+    if (typeof window === "undefined") return;
 
+    const root = document.documentElement;
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (motionQuery.matches) return;
+
+    const applyVars = (
+      yPct: number,
+      xPct: number,
+      progress: number,
+      scale: number,
+    ) => {
+      root.style.setProperty("--ambient-y", `${yPct.toFixed(3)}%`);
+      root.style.setProperty("--ambient-x", `${xPct.toFixed(3)}%`);
+      root.style.setProperty("--ambient-progress", progress.toFixed(4));
+      root.style.setProperty("--ambient-scale", scale.toFixed(4));
+    };
+
+    if (motionQuery.matches) {
+      applyVars(0, 0, 0, 1);
+      return;
+    }
 
     let lastScrollY = window.scrollY;
     let currentY = 0;
@@ -39,18 +52,6 @@ export default function ScrollAmbientGradient() {
     let currentX = 0;
     let currentScale = 1;
     let rafId: number | null = null;
-
-    const applyVars = (
-      yPct: number,
-      xPct: number,
-      progress: number,
-      scale: number,
-    ) => {
-      el.style.setProperty("--ambient-y", `${yPct.toFixed(3)}%`);
-      el.style.setProperty("--ambient-x", `${xPct.toFixed(3)}%`);
-      el.style.setProperty("--ambient-progress", progress.toFixed(4));
-      el.style.setProperty("--ambient-scale", scale.toFixed(4));
-    };
 
     const tick = () => {
       const maxScroll = Math.max(
@@ -129,7 +130,6 @@ export default function ScrollAmbientGradient() {
       }
     };
 
-    // Initial calm render
     schedule();
 
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -150,10 +150,5 @@ export default function ScrollAmbientGradient() {
     };
   }, []);
 
-  return (
-    <div ref={layerRef} className="ambient-gradient" aria-hidden="true">
-      <div className="ambient-gradient__dark-wash" />
-      <div className="ambient-gradient__paper-wash" />
-    </div>
-  );
+  return null;
 }

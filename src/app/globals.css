@@ -4697,85 +4697,68 @@ main > section.is-revealed {
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   STEP 11B — GLOBAL SCROLL-REACTIVE GRADIENT &
-              ENGINEERING ARCHITECTURE ANIMATIONS
+   STEP 11B / 11D — DARK-ONLY SCROLL-REACTIVE GRADIENT &
+                    ENGINEERING ARCHITECTURE ANIMATIONS
    ═══════════════════════════════════════════════════════════════ */
 
-/* ── Global Scroll-Reactive Atmospheric Gradient (All 7 Routes) ── */
-.ambient-gradient {
+/* Root CSS custom properties updated by ScrollAmbientGradient (no overlay!) */
+:root {
   --ambient-x: 0%;
   --ambient-y: 0%;
   --ambient-progress: 0;
   --ambient-scale: 1;
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  pointer-events: none;
-  overflow: hidden;
 }
 
-.ambient-gradient__dark-wash {
-  position: absolute;
-  inset: -22%;
-  mix-blend-mode: screen;
-  opacity: 0.46;
-  transform: scale(var(--ambient-scale));
-  transform-origin: 50% 50%;
+/* Pure neutral Warm Paper / light sections — ZERO gradient tint */
+.chapter--paper {
+  background: var(--color-paper);
+  background-image: none;
+}
+
+/* Dark Obsidian sections ONLY — scroll-reactive blue/indigo/slate atmospheric wash */
+.hero-split,
+.subpage-hero,
+.chapter--obsidian,
+.site-footer {
+  background-color: var(--color-obsidian);
   background-image:
     radial-gradient(
-      46% 42% at calc(24% + var(--ambient-x)) calc(34% + var(--ambient-y)),
-      rgba(74, 92, 186, 0.62) 0%,
-      rgba(49, 60, 128, 0.3) 40%,
-      rgba(8, 8, 8, 0) 74%
-    ),
-    radial-gradient(
-      44% 40% at calc(80% - var(--ambient-x) * 1.15) calc(66% + var(--ambient-y) * 1.2),
-      rgba(64, 82, 152, 0.5) 0%,
-      rgba(44, 53, 98, 0.24) 45%,
+      52% 48% at calc(20% + var(--ambient-x)) calc(28% + var(--ambient-y)),
+      rgba(68, 86, 178, 0.28) 0%,
+      rgba(44, 56, 118, 0.14) 42%,
       rgba(8, 8, 8, 0) 76%
     ),
     radial-gradient(
-      56% 36% at calc(50% + var(--ambient-x) * 0.6) calc(50% + var(--ambient-y) * 0.75),
-      rgba(71, 85, 105, 0.24) 0%,
-      rgba(8, 8, 8, 0) 72%
-    );
-  will-change: transform;
-}
-
-.ambient-gradient__paper-wash {
-  position: absolute;
-  inset: -18%;
-  mix-blend-mode: multiply;
-  opacity: 0.05;
-  transform: scale(var(--ambient-scale));
-  transform-origin: 50% 50%;
-  background-image:
-    radial-gradient(
-      50% 44% at calc(20% + var(--ambient-x)) calc(34% + var(--ambient-y)),
-      rgba(68, 84, 154, 0.9) 0%,
-      rgba(96, 112, 168, 0.35) 42%,
-      rgba(255, 255, 255, 0) 72%
+      46% 44% at calc(82% - var(--ambient-x) * 1.1) calc(68% + var(--ambient-y) * 1.15),
+      rgba(58, 76, 148, 0.22) 0%,
+      rgba(38, 48, 92, 0.11) 46%,
+      rgba(8, 8, 8, 0) 78%
     ),
     radial-gradient(
-      44% 40% at calc(82% - var(--ambient-x)) calc(64% + var(--ambient-y) * 1.1),
-      rgba(71, 85, 105, 0.76) 0%,
-      rgba(255, 255, 255, 0) 70%
+      62% 40% at calc(50% + var(--ambient-x) * 0.5) calc(52% + var(--ambient-y) * 0.7),
+      rgba(71, 85, 105, 0.12) 0%,
+      rgba(8, 8, 8, 0) 72%
     );
-  will-change: transform;
 }
 
 /* ── Shared Architecture Section Styles ── */
 .arch-section {
   position: relative;
   overflow: hidden;
-  background:
+  --arch-spread: 0px;
+  background-color: var(--color-obsidian);
+  background-image:
     radial-gradient(
-      65% 60% at 72% 48%,
-      rgba(62, 76, 148, 0.22) 0%,
-      rgba(28, 34, 68, 0.14) 44%,
+      60% 58% at calc(72% - var(--ambient-x) * 0.6) calc(48% + var(--ambient-y) * 0.8),
+      rgba(66, 82, 166, 0.28) 0%,
+      rgba(32, 40, 82, 0.15) 45%,
       rgba(8, 8, 8, 0) 78%
     ),
-    var(--color-obsidian);
+    radial-gradient(
+      46% 42% at calc(18% + var(--ambient-x)) calc(26% + var(--ambient-y)),
+      rgba(58, 74, 148, 0.2) 0%,
+      rgba(8, 8, 8, 0) 74%
+    );
 }
 
 .arch-svg-frame {
@@ -4796,27 +4779,33 @@ main > section.is-revealed {
   overflow: visible;
 }
 
+/* Scroll-linked vertical layer separation (compositor transform, zero conflict) */
+.arch-slab-scroll {
+  transform: translateY(calc(var(--arch-spread, 0px) * var(--slab-depth, 0)));
+  will-change: transform;
+}
+
 /* Progressive reveal defaults — 100% visible without JS */
 .arch-slab-group {
   opacity: 1;
   transform: translateY(0);
-  transition: opacity 520ms var(--ease-editorial),
-    transform 560ms var(--ease-editorial);
+  transition: opacity 640ms var(--ease-editorial),
+    transform 740ms var(--ease-editorial);
 }
 
 .arch-connector-path {
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
-  transition: stroke-dashoffset 680ms var(--ease-editorial),
+  transition: stroke-dashoffset 780ms var(--ease-editorial),
     stroke-width 220ms var(--ease-utility),
-    opacity 420ms var(--ease-editorial);
+    opacity 460ms var(--ease-editorial);
 }
 
 .arch-label {
   opacity: 1;
   transform: translateX(0);
-  transition: opacity 420ms var(--ease-editorial),
-    transform 460ms var(--ease-editorial);
+  transition: opacity 560ms var(--ease-editorial),
+    transform 640ms var(--ease-editorial);
 }
 
 .arch-label__idx {
@@ -4853,7 +4842,7 @@ main > section.is-revealed {
 /* Pending state applied ONLY when JS + IntersectionObserver + !reducedMotion */
 .arch-section.is-arch-pending .arch-slab-group {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(var(--entry-y, 44px));
 }
 
 .arch-section.is-arch-pending .arch-connector-path {
@@ -4863,7 +4852,7 @@ main > section.is-revealed {
 
 .arch-section.is-arch-pending .arch-label {
   opacity: 0;
-  transform: translateX(-8px);
+  transform: translateX(36px);
 }
 
 .arch-section.is-arch-pending .arch-particle {
@@ -5102,12 +5091,9 @@ main > section.is-revealed {
   }
 }
 
-/* Explicit reduced-motion overrides for Step 11b */
+/* Explicit reduced-motion overrides for Step 11b / 11d */
 @media (prefers-reduced-motion: reduce) {
-  .ambient-gradient__dark-wash,
-  .ambient-gradient__paper-wash {
-    will-change: auto;
-  }
+  .arch-slab-scroll,
   .arch-section.is-arch-pending .arch-slab-group,
   .arch-slab-group,
   .arch-section.is-arch-pending .arch-label,
@@ -5115,6 +5101,7 @@ main > section.is-revealed {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+    will-change: auto !important;
   }
   .arch-section.is-arch-pending .arch-connector-path,
   .arch-connector-path {
