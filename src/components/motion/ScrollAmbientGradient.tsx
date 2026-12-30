@@ -2,10 +2,12 @@
 
 import { useEffect, useRef } from "react";
 
-const MAX_SHIFT_PCT = 14;
-const VELOCITY_IMPULSE = 0.22;
-const VELOCITY_DECAY = 0.9;
-const LERP_FACTOR = 0.085;
+const MAX_SHIFT_PCT = 32;
+const VERTICAL_DRIFT_RANGE = 36;
+const HORIZONTAL_DRIFT_RANGE = 18;
+const VELOCITY_IMPULSE = 0.48;
+const VELOCITY_DECAY = 0.88;
+const LERP_FACTOR = 0.11;
 const SETTLE_EPSILON = 0.04;
 
 /**
@@ -35,12 +37,19 @@ export default function ScrollAmbientGradient() {
     let targetY = 0;
     let velocity = 0;
     let currentX = 0;
+    let currentScale = 1;
     let rafId: number | null = null;
 
-    const applyVars = (yPct: number, xPct: number, progress: number) => {
+    const applyVars = (
+      yPct: number,
+      xPct: number,
+      progress: number,
+      scale: number,
+    ) => {
       el.style.setProperty("--ambient-y", `${yPct.toFixed(3)}%`);
       el.style.setProperty("--ambient-x", `${xPct.toFixed(3)}%`);
       el.style.setProperty("--ambient-progress", progress.toFixed(4));
+      el.style.setProperty("--ambient-scale", scale.toFixed(4));
     };
 
     const tick = () => {
@@ -50,28 +59,35 @@ export default function ScrollAmbientGradient() {
       );
       const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
 
-      // Combine gentle scroll-position drift with directional impulse.
+      // Combine pronounced scroll-position drift with directional impulse.
       velocity *= VELOCITY_DECAY;
       targetY = Math.max(
         -MAX_SHIFT_PCT,
-        Math.min(MAX_SHIFT_PCT, (progress - 0.5) * -8 + velocity),
+        Math.min(
+          MAX_SHIFT_PCT,
+          (progress - 0.5) * -VERTICAL_DRIFT_RANGE + velocity,
+        ),
       );
-      const targetX = (progress - 0.5) * 6;
+      const targetX = (progress - 0.5) * HORIZONTAL_DRIFT_RANGE;
+      const targetScale = 1 + Math.sin(progress * Math.PI) * 0.08;
 
       currentY += (targetY - currentY) * LERP_FACTOR;
       currentX += (targetX - currentX) * LERP_FACTOR;
+      currentScale += (targetScale - currentScale) * LERP_FACTOR;
 
-      applyVars(currentY, currentX, progress);
+      applyVars(currentY, currentX, progress, currentScale);
 
       const settled =
         Math.abs(targetY - currentY) < SETTLE_EPSILON &&
         Math.abs(targetX - currentX) < SETTLE_EPSILON &&
+        Math.abs(targetScale - currentScale) < 0.001 &&
         Math.abs(velocity) < SETTLE_EPSILON;
 
       if (settled) {
         currentY = targetY;
         currentX = targetX;
-        applyVars(currentY, currentX, progress);
+        currentScale = targetScale;
+        applyVars(currentY, currentX, progress, currentScale);
         rafId = null;
         return;
       }
@@ -106,7 +122,7 @@ export default function ScrollAmbientGradient() {
           cancelAnimationFrame(rafId);
           rafId = null;
         }
-        applyVars(0, 0, 0);
+        applyVars(0, 0, 0, 1);
       } else {
         lastScrollY = window.scrollY;
         schedule();

@@ -4706,6 +4706,7 @@ main > section.is-revealed {
   --ambient-x: 0%;
   --ambient-y: 0%;
   --ambient-progress: 0;
+  --ambient-scale: 1;
   position: fixed;
   inset: 0;
   z-index: 40;
@@ -4715,47 +4716,52 @@ main > section.is-revealed {
 
 .ambient-gradient__dark-wash {
   position: absolute;
-  inset: -18%;
+  inset: -22%;
   mix-blend-mode: screen;
-  opacity: 0.42;
+  opacity: 0.46;
+  transform: scale(var(--ambient-scale));
+  transform-origin: 50% 50%;
   background-image:
     radial-gradient(
-      52% 46% at calc(22% + var(--ambient-x)) calc(26% + var(--ambient-y)),
-      rgba(74, 92, 186, 0.56) 0%,
-      rgba(49, 60, 128, 0.28) 42%,
+      46% 42% at calc(24% + var(--ambient-x)) calc(34% + var(--ambient-y)),
+      rgba(74, 92, 186, 0.62) 0%,
+      rgba(49, 60, 128, 0.3) 40%,
+      rgba(8, 8, 8, 0) 74%
+    ),
+    radial-gradient(
+      44% 40% at calc(80% - var(--ambient-x) * 1.15) calc(66% + var(--ambient-y) * 1.2),
+      rgba(64, 82, 152, 0.5) 0%,
+      rgba(44, 53, 98, 0.24) 45%,
       rgba(8, 8, 8, 0) 76%
     ),
     radial-gradient(
-      48% 44% at calc(82% - var(--ambient-x)) calc(74% + var(--ambient-y) * 1.15),
-      rgba(64, 82, 152, 0.44) 0%,
-      rgba(44, 53, 98, 0.22) 48%,
-      rgba(8, 8, 8, 0) 78%
-    ),
-    radial-gradient(
-      62% 38% at 50% calc(52% + var(--ambient-y) * 0.65),
-      rgba(71, 85, 105, 0.2) 0%,
-      rgba(8, 8, 8, 0) 74%
+      56% 36% at calc(50% + var(--ambient-x) * 0.6) calc(50% + var(--ambient-y) * 0.75),
+      rgba(71, 85, 105, 0.24) 0%,
+      rgba(8, 8, 8, 0) 72%
     );
-  will-change: background-position;
+  will-change: transform;
 }
 
 .ambient-gradient__paper-wash {
   position: absolute;
-  inset: -14%;
+  inset: -18%;
   mix-blend-mode: multiply;
-  opacity: 0.042;
+  opacity: 0.05;
+  transform: scale(var(--ambient-scale));
+  transform-origin: 50% 50%;
   background-image:
     radial-gradient(
-      55% 48% at calc(18% + var(--ambient-x)) calc(30% + var(--ambient-y)),
+      50% 44% at calc(20% + var(--ambient-x)) calc(34% + var(--ambient-y)),
       rgba(68, 84, 154, 0.9) 0%,
-      rgba(96, 112, 168, 0.35) 45%,
-      rgba(255, 255, 255, 0) 75%
+      rgba(96, 112, 168, 0.35) 42%,
+      rgba(255, 255, 255, 0) 72%
     ),
     radial-gradient(
-      46% 42% at calc(84% - var(--ambient-x)) calc(68% + var(--ambient-y)),
-      rgba(71, 85, 105, 0.72) 0%,
-      rgba(255, 255, 255, 0) 72%
+      44% 40% at calc(82% - var(--ambient-x)) calc(64% + var(--ambient-y) * 1.1),
+      rgba(71, 85, 105, 0.76) 0%,
+      rgba(255, 255, 255, 0) 70%
     );
+  will-change: transform;
 }
 
 /* ── Shared Architecture Section Styles ── */
