@@ -21,6 +21,9 @@ export default function SiteFooter() {
             <h2 className="site-footer__heading">Index</h2>
             <ul>
               <li>
+                <Link href="/">Home</Link>
+              </li>
+              <li>
                 <Link href="/services">Services</Link>
               </li>
               <li>
@@ -59,7 +62,9 @@ export default function SiteFooter() {
               Start a Project <span aria-hidden="true">→</span>
             </Link>
             <p className="site-footer__pending">
-              Direct email, phone, location &amp; social links pending verification.
+              <a href="mailto:sales@bernacle.com">sales@bernacle.com</a>
+              <br />
+              Coimbatore, Tamil Nadu, India
             </p>
           </div>
         </div>

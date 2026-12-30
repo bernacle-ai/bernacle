@@ -149,8 +149,9 @@ export default function AboutPage() {
             >
               <span className="swiss-mono-micro">STUDIO PROFILE</span>
               <p>
-                Founding year, office location, team roster, and direct contact
-                channels are withheld here until verified for publication.
+                Coimbatore, Tamil Nadu, India · sales@bernacle.com. Founding
+                year, legal entity details, team roster, and social links are
+                withheld until verified for publication.
               </p>
             </aside>
           </div>
@@ -312,9 +313,10 @@ export default function AboutPage() {
               [04 / TEAM &amp; DETAILS]
             </span>
             <p className="abt-studio-note__text">
-              Founding year, office location, team roster, portraits, and
-              external profile links are intentionally omitted until verified
-              for public release.
+              Based in Coimbatore, Tamil Nadu, India (sales@bernacle.com).
+              Founding year, phone number, legal entity details, team roster,
+              portraits, and external profile links are intentionally omitted
+              until verified for public release.
             </p>
           </div>
         </div>

@@ -16,7 +16,7 @@ const CONTACT_BREADCRUMB = {
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Discuss an applied AI, RAG, intelligent agent, data infrastructure, private or air-gapped AI deployment, or custom software problem with BERNACLE. Online email submission is pending backend integration.",
+    "Discuss an applied AI, RAG, intelligent agent, data infrastructure, private or air-gapped AI deployment, or custom software problem with BERNACLE (sales@bernacle.com · Coimbatore, Tamil Nadu, India).",
   alternates: {
     canonical: "/contact",
   },
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Contact — BERNACLE",
     description:
-      "Discuss an engineering problem with BERNACLE. Frontend validation active; email delivery pending integration.",
+      "Discuss an engineering problem with BERNACLE — sales@bernacle.com · Coimbatore, Tamil Nadu, India.",
   },
 };
 
@@ -85,12 +85,18 @@ export default function ContactPage() {
 
             <aside
               className="subpage-hero__note"
-              aria-label="Submission delivery status"
+              aria-label="Direct contact details"
             >
-              <span className="swiss-mono-micro">DELIVERY STATUS</span>
+              <span className="swiss-mono-micro">DIRECT INQUIRY</span>
               <p>
-                Online email submission is not connected yet. The form validates
-                locally in your browser without sending or storing data.
+                <a
+                  href="mailto:sales@bernacle.com"
+                  className="ct-direct-email"
+                >
+                  sales@bernacle.com
+                </a>
+                <br />
+                Coimbatore, Tamil Nadu, India
               </p>
             </aside>
           </div>
@@ -105,7 +111,7 @@ export default function ContactPage() {
         <div className="swiss-container">
           <div className="section-meta-bar">
             <span className="swiss-mono-meta">[01 / INQUIRY BRIEF]</span>
-            <span className="swiss-mono-micro">FRONTEND VALIDATION ONLY</span>
+            <span className="swiss-mono-micro">EMAILJS INQUIRY INTAKE</span>
           </div>
 
           <div className="ct-layout">
@@ -133,15 +139,18 @@ export default function ContactPage() {
                   PRIVACY &amp; SUBMISSION EXPECTATIONS
                 </span>
                 <p>
-                  This page currently operates as a frontend-only inquiry form.
-                  No email service, database, or tracking endpoint receives what
-                  you enter here, and no message is stored after you close the
-                  tab.
+                  When EmailJS configuration is active, submitted inquiries are
+                  routed via EmailJS to{" "}
+                  <a href="mailto:sales@bernacle.com" className="ct-inline-link">
+                    sales@bernacle.com
+                  </a>
+                  . If EmailJS is not configured in this environment, the form
+                  validates locally without sending or storing data.
                 </p>
                 <p>
-                  Direct email, phone number, office location, and confirmed
-                  response-time commitments are intentionally omitted until
-                  verified for publication.
+                  Phone number, legal entity details, and response-time
+                  commitments are intentionally omitted until verified for
+                  publication.
                 </p>
               </div>
             </aside>
@@ -171,7 +180,7 @@ export default function ContactPage() {
           <div className="closing-cta__copy">
             <span className="swiss-mono-meta">[EXPLORE]</span>
             <h2 id="contact-next-heading">
-              Review capabilities while online delivery is prepared.
+              Review capabilities before starting a technical scope.
             </h2>
             <p>
               Inspect how we structure technical scopes, engineering disciplines,

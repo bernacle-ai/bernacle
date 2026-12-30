@@ -19,6 +19,13 @@ const HOME_STRUCTURED_DATA = [
     name: "BERNACLE",
     url: "https://bernacle.com",
     logo: "https://bernacle.com/brand/bernacle-mark.svg",
+    email: "sales@bernacle.com",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Coimbatore",
+      addressRegion: "Tamil Nadu",
+      addressCountry: "IN",
+    },
     description:
       "AI engineering and technology studio building intelligent software systems that turn fragmented data, complex documents, and repetitive business workflows into reliable, usable technology.",
   },
@@ -43,7 +50,7 @@ export const metadata: Metadata = {
     title: "BERNACLE — AI Engineering & Technology Studio",
     description:
       "From fragmented data and complex documents to intelligent agents and private AI infrastructure, Bernacle engineers practical systems that make complex work more manageable.",
-    url: "https://bernacle.com/",
+    url: "https://bernacle.com",
     type: "website",
     siteName: "BERNACLE",
   },
@@ -252,7 +259,7 @@ export default function Home() {
               <span className="swiss-mono-micro">AI ENGINEERING &amp; SOFTWARE</span>
             </div>
             <div className="hero-datum__center swiss-mono-micro">
-              OPERATING DETAILS PENDING VERIFICATION
+              COIMBATORE, TAMIL NADU, INDIA
             </div>
             <a href="#thesis" className="hero-datum__scroll swiss-mono-micro">
               SCROLL <span aria-hidden="true">↓</span>
@@ -311,8 +318,8 @@ export default function Home() {
               <p>Written scope before engineering begins</p>
             </div>
             <div className="datum-strip__item">
-              <span className="swiss-mono-micro">COMPANY DETAILS</span>
-              <p>Founding year &amp; location pending confirmation</p>
+              <span className="swiss-mono-micro">LOCATION</span>
+              <p>Coimbatore, Tamil Nadu, India</p>
             </div>
           </div>
         </div>
@@ -480,9 +487,8 @@ export default function Home() {
               Have a real problem worth engineering?
             </h2>
             <p>
-              Start with a clear problem statement. Online email delivery is
-              pending backend integration; the contact page provides validated
-              frontend inquiry intake.
+              Start with a clear problem statement via the inquiry form or write
+              to sales@bernacle.com.
             </p>
             <div className="closing-cta__actions">
               <Link href="/contact" className="swiss-btn swiss-btn--invert">

@@ -6,10 +6,11 @@ import { useEffect, useRef, useState } from "react";
 import BernacleMark from "@/components/brand/BernacleMark";
 
 const NAV_ITEMS = [
-  { href: "/services", label: "Services", index: "01" },
-  { href: "/portfolio", label: "Work", index: "02" },
-  { href: "/plans", label: "Process", index: "03" },
-  { href: "/about", label: "About", index: "04" },
+  { href: "/", label: "Home", index: "01" },
+  { href: "/services", label: "Services", index: "02" },
+  { href: "/portfolio", label: "Work", index: "03" },
+  { href: "/plans", label: "Process", index: "04" },
+  { href: "/about", label: "About", index: "05" },
 ];
 
 export default function SiteHeader() {
@@ -181,7 +182,7 @@ export default function SiteHeader() {
               aria-current={isActive("/contact") ? "page" : undefined}
               onClick={() => setOpen(false)}
             >
-              <span className="site-drawer__index">05</span>
+              <span className="site-drawer__index">06</span>
               <span>Start a Project</span>
               <span className="site-drawer__arrow" aria-hidden="true">
                 →
@@ -194,7 +195,7 @@ export default function SiteHeader() {
               AI ENGINEERING &amp; TECHNOLOGY STUDIO
             </span>
             <span className="site-drawer__note">
-              Direct contact details pending verification.
+              sales@bernacle.com · Coimbatore, Tamil Nadu, India
             </span>
           </div>
         </div>

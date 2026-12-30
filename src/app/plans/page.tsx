@@ -153,7 +153,7 @@ const FAQS = [
   },
   {
     q: "How do we start a conversation?",
-    a: "Use the project inquiry form on the contact page to share context on your challenge. Please note that online email submission is currently pending backend integration.",
+    a: "Use the project inquiry form on the contact page or write to sales@bernacle.com to share context on your challenge.",
   },
 ];
 

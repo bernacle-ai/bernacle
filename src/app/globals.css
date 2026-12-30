@@ -1349,6 +1349,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  white-space: nowrap;
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 500;
@@ -1361,6 +1362,20 @@
   transition: background-color var(--dur-micro) var(--ease-editorial),
     color var(--dur-micro) var(--ease-editorial),
     border-color var(--dur-micro) var(--ease-editorial);
+}
+
+@media (max-width: 1023px) {
+  .site-header__inner {
+    gap: 16px;
+  }
+  .site-header__nav {
+    gap: 20px;
+  }
+  .site-header__cta {
+    font-size: 11px;
+    padding: 8px 12px;
+    gap: 6px;
+  }
 }
 
 .site-header__cta:hover,
@@ -4321,6 +4336,39 @@ a.pf-ledger__row:focus-visible {
 .ct-submit-btn {
   cursor: pointer;
   min-height: 48px;
+}
+
+.ct-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ct-direct-email {
+  color: var(--color-chalk);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.ct-error-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ct-error-banner__text {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--color-ink);
+}
+
+.ct-error-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ct-notice-panel--sent .ct-notice-panel__meta > span:last-child {
+  border-style: solid;
 }
 
 .ct-submit-note {
