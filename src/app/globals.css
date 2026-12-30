@@ -4393,3 +4393,229 @@ a.pf-ledger__row:focus-visible {
     padding: 24px 20px;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   STEP 10 — RESTRAINED EDITORIAL MOTION & INTERACTION REFINEMENT
+   (CSS transitions + progressive IntersectionObserver; zero deps)
+   ═══════════════════════════════════════════════════════════════ */
+
+/* A. Subtle page-entry motion on opening band (no overlay, never hides text) */
+@keyframes bernaclePageEnter {
+  from {
+    opacity: 0.94;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bernacleNoticeReveal {
+  from {
+    opacity: 0.9;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+main > section:first-child {
+  animation: bernaclePageEnter 300ms var(--ease-editorial) backwards;
+}
+
+/* B. Progressive-enhancement section reveal (below-the-fold only via JS) */
+main > section.is-reveal-pending {
+  opacity: 0;
+  transform: translateY(16px);
+  will-change: opacity, transform;
+}
+
+main > section.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 420ms var(--ease-editorial),
+    transform 420ms var(--ease-editorial);
+}
+
+/* C. Navigation underline & quiet drawer link entrance */
+.site-header__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--color-chalk);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms var(--ease-editorial);
+}
+
+.site-header__link:hover::after,
+.site-header__link:focus-visible::after,
+.site-header__link.is-active::after {
+  transform: scaleX(1);
+}
+
+.site-header__cta span[aria-hidden="true"] {
+  display: inline-block;
+  transition: transform var(--dur-micro) var(--ease-editorial);
+}
+
+.site-header__cta:hover span[aria-hidden="true"],
+.site-header__cta:focus-visible span[aria-hidden="true"] {
+  transform: translateX(3px);
+}
+
+.site-drawer__link {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 260ms var(--ease-editorial),
+    transform 260ms var(--ease-editorial),
+    color var(--dur-micro) var(--ease-utility);
+}
+
+.site-drawer.is-open .site-drawer__link {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.site-drawer.is-open .site-drawer__link:nth-child(2) { transition-delay: 30ms; }
+.site-drawer.is-open .site-drawer__link:nth-child(3) { transition-delay: 60ms; }
+.site-drawer.is-open .site-drawer__link:nth-child(4) { transition-delay: 90ms; }
+.site-drawer.is-open .site-drawer__link:nth-child(5) { transition-delay: 120ms; }
+
+.site-drawer__arrow {
+  display: inline-block;
+  transition: transform var(--dur-micro) var(--ease-editorial),
+    color var(--dur-micro) var(--ease-utility);
+}
+
+.site-drawer__link:hover .site-drawer__arrow,
+.site-drawer__link:focus-visible .site-drawer__arrow {
+  transform: translateX(4px);
+  color: var(--color-chalk);
+}
+
+/* D. Buttons, directional links & footer arrow refinement (zero layout shift) */
+.swiss-btn > span[aria-hidden="true"] {
+  display: inline-block;
+  transition: transform var(--dur-micro) var(--ease-editorial);
+}
+
+.swiss-btn:hover > span[aria-hidden="true"],
+.swiss-btn:focus-visible > span[aria-hidden="true"] {
+  transform: translateX(3px);
+}
+
+.swiss-action-link {
+  transition: color var(--dur-micro) var(--ease-utility),
+    border-color var(--dur-micro) var(--ease-utility);
+}
+
+.swiss-action-link:hover,
+.swiss-action-link:focus-visible {
+  gap: 8px;
+}
+
+.swiss-action-link > span[aria-hidden="true"] {
+  display: inline-block;
+  transition: transform var(--dur-micro) var(--ease-editorial);
+}
+
+.swiss-action-link:hover > span[aria-hidden="true"],
+.swiss-action-link:focus-visible > span[aria-hidden="true"] {
+  transform: translateX(4px);
+}
+
+.site-footer__cta span[aria-hidden="true"],
+.abt-disc-row > span[aria-hidden="true"] {
+  display: inline-block;
+  transition: transform var(--dur-micro) var(--ease-editorial);
+}
+
+.site-footer__cta:hover span[aria-hidden="true"],
+.site-footer__cta:focus-visible span[aria-hidden="true"] {
+  transform: translateX(3px);
+}
+
+.abt-disc-row:hover > span[aria-hidden="true"],
+.abt-disc-row:focus-visible > span[aria-hidden="true"] {
+  transform: translate(2px, -2px);
+}
+
+/* E. Restrained architectural media frame hover states (no parallax/zoom) */
+.hero-media-frame,
+.media-slot {
+  transition: border-color 320ms var(--ease-editorial);
+}
+
+.media-slot__corner {
+  transition: opacity 320ms var(--ease-editorial),
+    color 320ms var(--ease-editorial);
+}
+
+.hero-media-frame:hover {
+  border-color: var(--color-rule-dark-strong);
+}
+
+.hero-media-frame:hover .media-slot__corner {
+  color: rgba(245, 245, 243, 0.72);
+}
+
+.capabilities-preview:hover .media-slot__corner,
+.pf-monograph__media:hover .media-slot__corner,
+.abt-media-slot:hover .media-slot__corner,
+.work-plate__media:hover .media-slot__corner {
+  opacity: 0.85;
+}
+
+/* F. Quiet arrival for validated /contact pending-delivery panel */
+.ct-notice-panel {
+  animation: bernacleNoticeReveal 260ms var(--ease-editorial) backwards;
+}
+
+/* Explicit reduced-motion & print overrides */
+@media (prefers-reduced-motion: reduce) {
+  main > section:first-child,
+  .ct-notice-panel {
+    animation: none !important;
+  }
+
+  main > section.is-reveal-pending,
+  main > section.is-revealed,
+  .site-drawer__link {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+
+  .site-header__link::after,
+  .site-header__cta span[aria-hidden="true"],
+  .site-drawer__arrow,
+  .swiss-btn > span[aria-hidden="true"],
+  .swiss-action-link > span[aria-hidden="true"],
+  .site-footer__cta span[aria-hidden="true"],
+  .abt-disc-row > span[aria-hidden="true"],
+  .hero-media-frame,
+  .media-slot,
+  .media-slot__corner {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .site-header__link.is-active::after {
+    transform: scaleX(1) !important;
+  }
+}
+
+@media print {
+  main > section.is-reveal-pending {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
