@@ -25,9 +25,9 @@ interface ServiceNode {
 const SERVICE_NODES: ServiceNode[] = [
   {
     index: "01",
-    shortLabel: "AI Systems & Automation",
-    title: "AI Systems & Automation",
-    stage: "INPUT & ORCHESTRATION",
+    shortLabel: "Applied AI & Agents",
+    title: "Applied AI & Agents",
+    stage: "RAG, DOCS & AUTOMATION",
     href: "#ai",
     cx: 155,
     cy: 318,
@@ -37,9 +37,9 @@ const SERVICE_NODES: ServiceNode[] = [
   },
   {
     index: "02",
-    shortLabel: "Data Pipelines & Intelligence",
-    title: "Data Pipelines & Intelligence",
-    stage: "PROCESSING & VISIBILITY",
+    shortLabel: "Data & Knowledge",
+    title: "Data & Knowledge Infrastructure",
+    stage: "EXTRACTION & INDEXING",
     href: "#data",
     cx: 418,
     cy: 256,
@@ -49,9 +49,9 @@ const SERVICE_NODES: ServiceNode[] = [
   },
   {
     index: "03",
-    shortLabel: "Custom Software & Operations",
-    title: "Custom Software & Operations",
-    stage: "OPERATIONAL CORE",
+    shortLabel: "Private AI & Engineering",
+    title: "Private AI & Custom Engineering",
+    stage: "ON-PREM & AIR-GAPPED",
     href: "#inventory",
     cx: 694,
     cy: 194,
@@ -61,9 +61,9 @@ const SERVICE_NODES: ServiceNode[] = [
   },
   {
     index: "04",
-    shortLabel: "Web Engineering & Technical SEO",
-    title: "Web Engineering & Technical SEO",
-    stage: "OUTPUT & INTERFACE",
+    shortLabel: "Digital Product & Web",
+    title: "Digital Product & Web Engineering",
+    stage: "SUPPORTING INTERFACES",
     href: "#websites",
     cx: 964,
     cy: 132,
@@ -113,10 +113,10 @@ export default function ServicesWorkflowDiagram() {
                 capabilities
               </title>
               <desc id="svc-arch-svg-desc">
-                Diagonal stepped isometric platforms linking 01 AI Systems and
-                Automation, 02 Data Pipelines and Intelligence, 03 Custom
-                Software and Operations, and 04 Web Engineering and Technical
-                SEO from inputs to structured outputs.
+                Diagonal stepped isometric platforms linking 01 Applied AI and
+                Agents, 02 Data and Knowledge Infrastructure, 03 Private AI and
+                Custom Engineering, and 04 Digital Product and Web Engineering
+                from inputs to structured outputs.
               </desc>
 
               <ArchitectureDefs idPrefix="svc-arch" />
@@ -210,7 +210,7 @@ export default function ServicesWorkflowDiagram() {
                     rightFill="url(#svc-arch-cube-right)"
                   />
                   <text x="155" y="370" textAnchor="middle" className="arch-node-label__idx" fill="#8EA2FF">
-                    01 · AI SYSTEMS
+                    01 · APPLIED AI
                   </text>
                 </g>
               </a>
@@ -262,7 +262,7 @@ export default function ServicesWorkflowDiagram() {
                     rightFill="url(#svc-arch-cube-right)"
                   />
                   <text x="418" y="310" textAnchor="middle" className="arch-node-label__idx" fill="#8EA2FF">
-                    02 · DATA PIPELINES
+                    02 · DATA INFRA
                   </text>
                 </g>
               </a>
@@ -314,7 +314,7 @@ export default function ServicesWorkflowDiagram() {
                     rightFill="url(#svc-arch-cube-right)"
                   />
                   <text x="694" y="250" textAnchor="middle" className="arch-node-label__idx" fill="#8EA2FF">
-                    03 · OPERATIONS SOFTWARE
+                    03 · PRIVATE AI
                   </text>
                 </g>
               </a>
@@ -323,7 +323,7 @@ export default function ServicesWorkflowDiagram() {
               <a
                 href="#websites"
                 className="arch-node-link"
-                aria-label="Jump to 04 Web Engineering and Technical SEO"
+                aria-label="Jump to 04 Digital Product and Web Engineering"
                 onMouseEnter={() => setActiveNode("04")}
                 onMouseLeave={() => setActiveNode(null)}
                 onFocus={() => setActiveNode("04")}
@@ -356,7 +356,7 @@ export default function ServicesWorkflowDiagram() {
                     rightFill="url(#svc-arch-cube-right)"
                   />
                   <text x="964" y="188" textAnchor="middle" className="arch-node-label__idx" fill="#8EA2FF">
-                    04 · WEB &amp; SEO
+                    04 · WEB &amp; PRODUCT
                   </text>
                 </g>
               </a>

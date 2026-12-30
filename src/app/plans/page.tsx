@@ -14,14 +14,14 @@ const PLANS_BREADCRUMB = {
 export const metadata: Metadata = {
   title: "Engagement Models",
   description:
-    "How BERNACLE approaches project-based engineering, defined-scope engagements, and ongoing technical collaboration. Commercial terms are confirmed per written scope.",
+    "Flexible engineering engagement models for AI proof of concepts, rapid prototypes, custom AI systems, intelligent agents, data infrastructure, private and air-gapped deployments, and custom software.",
   alternates: {
     canonical: "/plans",
   },
   openGraph: {
     title: "Engagement Models — BERNACLE",
     description:
-      "How BERNACLE approaches project-based engineering, defined-scope engagements, and ongoing technical collaboration. Commercial terms are confirmed per written scope.",
+      "Flexible engagement models for AI proof of concepts, rapid prototypes, custom AI systems, agents, data engineering, and private AI deployments.",
     url: "https://bernacle.com/plans",
     type: "website",
     siteName: "BERNACLE",
@@ -30,43 +30,43 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Engagement Models — BERNACLE",
     description:
-      "How BERNACLE approaches project-based engineering, defined-scope engagements, and ongoing technical collaboration.",
+      "Flexible engagement models scoped per project — no fixed public packages or unverified pricing.",
   },
 };
 
 const ENGAGEMENT_MODELS = [
   {
     index: "01",
-    title: "Project-Based Engineering",
-    type: "END-TO-END BUILD",
+    title: "AI Proof of Concepts & Rapid Prototypes",
+    type: "FOCUSED VALIDATION",
     summary:
-      "Structured delivery for a specific operational system, workflow automation, data pipeline, or custom web platform from discovery through handover.",
+      "Bounded engineering work to test feasibility on real documents, fragmented data, or a single workflow before committing to a full production system.",
     bestFor:
-      "Teams replacing manual processes, disconnected spreadsheets, or template-bound tools with a tailored system.",
+      "AI proof of concepts, rapid prototypes, RAG feasibility checks, and isolated agent or extraction evaluations.",
     definedFirst:
-      "Operational constraints, architecture boundaries, deliverables, acceptance criteria, and commercial terms in writing.",
-    href: "/contact",
+      "Narrow problem statement, sample data boundaries, review outputs, and a clear decision point.",
+    href: "/contact?type=ai",
   },
   {
     index: "02",
-    title: "Defined-Scope Engagements",
-    type: "FOCUSED SCOPE",
+    title: "Custom AI, Data & Software Builds",
+    type: "END-TO-END ENGINEERING",
     summary:
-      "Targeted engineering work centered on a single technical question or bounded deliverable before committing to a larger build.",
+      "Structured delivery for custom AI systems, agent and automation workflows, data engineering pipelines, private or air-gapped deployments, and custom software platforms.",
     bestFor:
-      "Evaluating automation feasibility, auditing existing workflows or data readiness, or integrating two specific systems.",
+      "Production AI applications, multi-step workflow automation, knowledge infrastructure, on-premises inference, and internal software.",
     definedFirst:
-      "Narrow problem statement, inputs required, review outputs, and clear stopping point.",
+      "Deployment environment (cloud, on-premises, or air-gapped), architecture boundaries, deliverables, and commercial terms in writing.",
     href: "/contact",
   },
   {
     index: "03",
     title: "Ongoing Engineering Collaboration",
-    type: "LONG-TERM PARTNERSHIP",
+    type: "ITERATIVE EVOLUTION",
     summary:
-      "Continued technical support and iterative improvement for systems that evolve alongside operational needs after initial delivery.",
+      "Continued engineering partnership for organizations extending AI workflows, knowledge indexes, private deployments, or internal software after initial handover.",
     bestFor:
-      "Organizations maintaining custom internal software, extending data workflows, or refining web platforms over time.",
+      "Teams evolving agent orchestration, document pipelines, controlled-data infrastructure, or web product interfaces over time.",
     definedFirst:
       "Support boundaries, communication cadence, prioritization workflow, and review terms agreed mutually.",
     href: "/contact",

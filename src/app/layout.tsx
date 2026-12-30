@@ -23,23 +23,23 @@ const ibmPlexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://bernacle.com"),
   title: {
-    default: "BERNACLE — AI, ML & Technology Engineering",
+    default: "BERNACLE — AI Engineering & Technology Studio",
     template: "%s — BERNACLE",
   },
   description:
-    "BERNACLE is an AI, machine learning, and technology engineering agency building custom software, data pipelines, and intelligent workflows.",
+    "Bernacle designs and builds intelligent software systems that turn fragmented data, complex documents, and repetitive business workflows into reliable, usable technology.",
   openGraph: {
     type: "website",
     siteName: "BERNACLE",
-    title: "BERNACLE — AI, ML & Technology Engineering",
+    title: "BERNACLE — AI Engineering & Technology Studio",
     description:
-      "BERNACLE is an AI, machine learning, and technology engineering agency building custom software, data pipelines, and intelligent workflows.",
+      "Bernacle designs and builds intelligent software systems that turn fragmented data, complex documents, and repetitive business workflows into reliable, usable technology.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "BERNACLE — AI, ML & Technology Engineering",
+    title: "BERNACLE — AI Engineering & Technology Studio",
     description:
-      "BERNACLE is an AI, machine learning, and technology engineering agency building custom software, data pipelines, and intelligent workflows.",
+      "Bernacle designs and builds intelligent software systems that turn fragmented data, complex documents, and repetitive business workflows into reliable, usable technology.",
   },
 };
 

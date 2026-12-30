@@ -16,14 +16,14 @@ const CONTACT_BREADCRUMB = {
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Discuss an AI, machine learning, data pipeline, custom software, or web engineering problem with BERNACLE. Online email submission is currently pending backend integration.",
+    "Discuss an applied AI, RAG, intelligent agent, data infrastructure, private or air-gapped AI deployment, or custom software problem with BERNACLE. Online email submission is pending backend integration.",
   alternates: {
     canonical: "/contact",
   },
   openGraph: {
     title: "Contact — BERNACLE",
     description:
-      "Discuss an AI, machine learning, data pipeline, custom software, or web engineering problem with BERNACLE.",
+      "Discuss an applied AI, intelligent agent, data infrastructure, private AI, or custom engineering problem with BERNACLE.",
     url: "https://bernacle.com/contact",
     type: "website",
     siteName: "BERNACLE",
@@ -40,17 +40,17 @@ const BRIEF_GUIDES = [
   {
     index: "01",
     title: "The operational problem",
-    body: "Describe what slows the team down today, where errors happen, or what workflow needs to scale reliably.",
+    body: "Describe what slows the team down today, which documents or workflows are involved, and where manual friction occurs.",
   },
   {
     index: "02",
     title: "Current tools & data",
-    body: "List the spreadsheets, databases, APIs, or internal tools the solution needs to connect with or replace.",
+    body: "List the documents, databases, APIs, or internal systems the solution needs to process, index, or connect with.",
   },
   {
     index: "03",
-    title: "Constraints & boundaries",
-    body: "Flag compliance requirements, hosting preferences, internal maintenance capacity, or fixed decision dates.",
+    title: "Deployment & data boundaries",
+    body: "Flag whether your environment requires on-premises, air-gapped, controlled-data, or cloud infrastructure.",
   },
   {
     index: "04",

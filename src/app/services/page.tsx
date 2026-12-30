@@ -32,10 +32,10 @@ const SERVICES_STRUCTURED_DATA = [
         position: 1,
         item: {
           "@type": "Service",
-          name: "AI Systems & Automation",
+          name: "Applied AI & Intelligent Systems",
           url: "https://bernacle.com/services#ai",
           description:
-            "Custom agents, document processing, and workflow automation integrated with existing tools and human review checkpoints.",
+            "Domain-specific AI applications, advanced RAG systems, technical and engineering document intelligence, multimodal retrieval, and internal knowledge assistants.",
           provider: {
             "@type": "Organization",
             name: "BERNACLE",
@@ -48,10 +48,10 @@ const SERVICES_STRUCTURED_DATA = [
         position: 2,
         item: {
           "@type": "Service",
-          name: "Data Pipelines & Intelligence",
-          url: "https://bernacle.com/services#data",
+          name: "Intelligent Agents & Automation",
+          url: "https://bernacle.com/services#agents",
           description:
-            "Unified data infrastructure, validation pipelines, and internal reporting systems built for operational visibility.",
+            "AI agents for business operations, agent orchestration, intelligent workflow automation, task execution and routing, and human-in-the-loop workflows.",
           provider: {
             "@type": "Organization",
             name: "BERNACLE",
@@ -64,10 +64,10 @@ const SERVICES_STRUCTURED_DATA = [
         position: 3,
         item: {
           "@type": "Service",
-          name: "Custom Software & Operations",
-          url: "https://bernacle.com/services#inventory",
+          name: "Data Engineering & Knowledge Infrastructure",
+          url: "https://bernacle.com/services#data",
           description:
-            "Internal tools, inventory tracking, and tailored software designed around real operational processes.",
+            "Messy and unstructured data processing, document extraction pipelines, data transformation and indexing, and structured retrieval infrastructure.",
           provider: {
             "@type": "Organization",
             name: "BERNACLE",
@@ -80,10 +80,26 @@ const SERVICES_STRUCTURED_DATA = [
         position: 4,
         item: {
           "@type": "Service",
-          name: "Web Engineering & Technical SEO",
+          name: "Private AI & Custom Engineering",
+          url: "https://bernacle.com/services#inventory",
+          description:
+            "On-premises and air-gapped AI deployments, private model inference, controlled-data AI systems, custom APIs, backend engineering, and infrastructure integration.",
+          provider: {
+            "@type": "Organization",
+            name: "BERNACLE",
+            url: "https://bernacle.com",
+          },
+        },
+      },
+      {
+        "@type": "ListItem",
+        position: 5,
+        item: {
+          "@type": "Service",
+          name: "Digital Product & Web Engineering",
           url: "https://bernacle.com/services#websites",
           description:
-            "Accessible web architecture, structured markup, and maintainable web systems engineered for clarity.",
+            "Supporting capability for custom websites, web applications, internal business platforms, frontend and backend engineering, and rapid MVP prototypes.",
           provider: {
             "@type": "Organization",
             name: "BERNACLE",
@@ -98,14 +114,14 @@ const SERVICES_STRUCTURED_DATA = [
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "AI systems and automation, data pipelines and intelligence, custom software and operations, and web engineering built around real operational workflows.",
+    "Applied AI and RAG systems, intelligent agents and automation, data and knowledge infrastructure, private and air-gapped AI deployments, and supporting digital product engineering.",
   alternates: {
     canonical: "/services",
   },
   openGraph: {
     title: "Services — BERNACLE",
     description:
-      "AI systems and automation, data pipelines and intelligence, custom software and operations, and web engineering built around real operational workflows.",
+      "Applied AI and RAG systems, intelligent agents and automation, data and knowledge infrastructure, private and air-gapped AI deployments, and supporting digital product engineering.",
     url: "https://bernacle.com/services",
     type: "website",
     siteName: "BERNACLE",
@@ -114,44 +130,51 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Services — BERNACLE",
     description:
-      "AI systems and automation, data pipelines and intelligence, custom software and operations, and web engineering built around real operational workflows.",
+      "Applied AI, intelligent agents, data engineering, private AI deployments, and supporting web and product engineering.",
   },
 };
 
 const JUMP_LINKS = [
-  { id: "ai", index: "01", label: "AI Systems & Automation" },
-  { id: "data", index: "02", label: "Data Pipelines & Intelligence" },
-  { id: "inventory", index: "03", label: "Custom Software & Operations" },
-  { id: "websites", index: "04", label: "Web Engineering & Technical SEO" },
+  { id: "ai", index: "01", label: "Applied AI & Intelligent Agents" },
+  { id: "data", index: "02", label: "Data & Knowledge Infrastructure" },
+  { id: "inventory", index: "03", label: "Private AI & Custom Engineering" },
+  { id: "websites", index: "04", label: "Digital Product & Web Engineering" },
 ];
 
 const MATRIX_ROWS = [
   {
     index: "01",
-    capability: "AI Systems & Automation",
-    focus: "Workflow automation, document extraction, custom agents",
-    fit: "Manual repetitive work & disconnected processes",
+    capability: "Applied AI & Intelligent Systems",
+    focus: "Domain-specific AI apps, advanced RAG, multimodal document intelligence",
+    fit: "Complex documents, technical knowledge & retrieval gaps",
     href: "#ai",
   },
   {
     index: "02",
-    capability: "Data Pipelines & Intelligence",
-    focus: "Ingestion, transformation, internal reporting systems",
-    fit: "Scattered operational data across spreadsheets & tools",
-    href: "#data",
+    capability: "Intelligent Agents & Automation",
+    focus: "Business-ops agents, orchestration, routing & human-in-the-loop flows",
+    fit: "Repetitive multi-step operational work across tools",
+    href: "#agents",
   },
   {
     index: "03",
-    capability: "Custom Software & Operations",
-    focus: "Internal tools, inventory tracking, tailored operations apps",
-    fit: "Off-the-shelf software forcing unnatural workflows",
-    href: "#inventory",
+    capability: "Data Engineering & Knowledge Infrastructure",
+    focus: "Unstructured extraction, transformation, indexing & retrieval pipelines",
+    fit: "Fragmented, messy records across documents and systems",
+    href: "#data",
   },
   {
     index: "04",
-    capability: "Web Engineering & Technical SEO",
-    focus: "Accessible web architecture, structured markup, CMS setup",
-    fit: "Outdated, slow, or template-bound web presence",
+    capability: "Private AI & Custom Engineering",
+    focus: "On-premises & air-gapped deployments, private inference, custom APIs",
+    fit: "Controlled-data, compliance-bound, or non-cloud environments",
+    href: "#inventory",
+  },
+  {
+    index: "05",
+    capability: "Digital Product & Web Engineering",
+    focus: "Web applications, internal platforms, custom sites & rapid MVPs",
+    fit: "Supporting software interfaces and product delivery",
     href: "#websites",
   },
 ];
@@ -165,19 +188,19 @@ export default function ServicesPage() {
         <div className="swiss-container">
           <div className="subpage-hero__meta">
             <span className="swiss-mono-meta">[SERVICES]</span>
-            <span className="swiss-mono-micro">04 CORE DISCIPLINES</span>
+            <span className="swiss-mono-micro">05 SERVICE AREAS</span>
           </div>
 
           <div className="subpage-hero__grid">
             <div className="subpage-hero__lead">
               <h1 id="services-heading" className="subpage-hero__title">
-                Engineering capabilities built around operational reality.
+                Engineering intelligence for complex operations.
               </h1>
               <p className="subpage-hero__intro">
-                We scope work around the problem in front of your team — not
-                rigid packages or generic templates. Each discipline focuses on
-                maintainable systems, human review, and practical operational
-                value.
+                From fragmented data and complex documents to intelligent agents
+                and private AI infrastructure, we engineer practical systems
+                scoped around your operational reality — not generic templates
+                or cloud-only assumptions.
               </p>
             </div>
 
@@ -221,64 +244,66 @@ export default function ServicesPage() {
             <div className="svc-rail">
               <span className="svc-num">01</span>
               <span className="swiss-mono-micro svc-rail__tag">
-                AI &amp; AUTOMATION
+                APPLIED AI &amp; AGENTS
               </span>
               <p className="svc-rail__problem">
-                Addresses repetitive manual coordination, fragmented approvals,
-                and error-prone data re-entry across tools.
+                Covers both Applied AI &amp; Intelligent Systems and Intelligent
+                Agents &amp; Automation — turning complex documents and
+                repetitive workflows into inspectable, usable technology.
               </p>
             </div>
 
             {/* Center Capabilities */}
             <div className="svc-center">
               <h2 id="svc-ai-heading" className="svc-title">
-                AI Systems &amp; Automation
+                Applied AI &amp; Intelligent Systems
               </h2>
               <p className="svc-lead">
-                Practical automation and applied AI systems connected to your
-                existing tools — designed with human-in-the-loop checkpoints so
-                routine work runs reliably and exceptions stay reviewable.
+                Domain-specific AI applications, advanced retrieval systems, and
+                document intelligence engineered around real operational data,
+                with human-in-the-loop review gates where accountability matters.
               </p>
 
               <div className="svc-block">
                 <h3 className="swiss-mono-micro svc-sublabel">
-                  CAPABILITIES &amp; DELIVERABLES
+                  APPLIED AI &amp; DOCUMENT INTELLIGENCE
                 </h3>
                 <ul className="svc-ledger">
                   <li>
-                    Customer-facing assistants grounded in approved product and
-                    policy knowledge
+                    Domain-specific AI applications tailored to specialized
+                    operational workflows
                   </li>
                   <li>
-                    Internal workflow automation for approvals, routing, data
-                    entry, and reporting
+                    Advanced RAG systems grounded in verified internal and
+                    technical documentation
                   </li>
                   <li>
-                    Document processing and structured extraction for invoices,
-                    forms, and contracts
+                    Technical and engineering document intelligence across long
+                    or complex records
                   </li>
                   <li>
-                    System integrations connecting tools that do not communicate
-                    natively
+                    Multimodal document understanding and structured retrieval
+                    pipelines
                   </li>
                   <li>
-                    Human-in-the-loop escalation paths and transparent execution
-                    logs
+                    Internal knowledge assistants and rapid AI prototypes
+                    through production applications
                   </li>
                 </ul>
               </div>
             </div>
 
-            {/* Right Use Cases & CTA */}
-            <div className="svc-aside">
+            {/* Right Agents & CTA */}
+            <div id="agents" className="svc-aside">
               <div className="svc-block">
                 <h3 className="swiss-mono-micro svc-sublabel">
-                  PRACTICAL USE CASES
+                  INTELLIGENT AGENTS &amp; AUTOMATION
                 </h3>
                 <ul className="svc-cases">
-                  <li>Triaging high-volume incoming enquiries and handoffs</li>
-                  <li>Extracting fields from incoming documents into internal records</li>
-                  <li>Eliminating repeated manual updates across operational apps</li>
+                  <li>AI agents designed for business operations and routing</li>
+                  <li>Agent orchestration and task execution pipelines</li>
+                  <li>Intelligent workflow automation and automation management</li>
+                  <li>Human-in-the-loop escalation paths and execution logs</li>
                 </ul>
               </div>
 
@@ -287,7 +312,7 @@ export default function ServicesPage() {
                   href="/contact?type=ai"
                   className="swiss-btn swiss-btn--dark"
                 >
-                  Enquire on AI systems <span aria-hidden="true">→</span>
+                  Enquire on applied AI &amp; agents <span aria-hidden="true">→</span>
                 </Link>
               </div>
             </div>
@@ -313,12 +338,12 @@ export default function ServicesPage() {
             </div>
             <div className="svc-wide-head__copy">
               <h2 id="svc-data-heading" className="svc-title svc-title--light">
-                Data Pipelines &amp; Intelligence
+                Data Engineering &amp; Knowledge Infrastructure
               </h2>
               <p className="svc-lead svc-lead--light">
-                Turn scattered operational records from spreadsheets and
-                separate tools into structured, reliable pipelines and focused
-                internal reporting.
+                Transform messy, unstructured documents and fragmented records
+                into clean, indexed knowledge infrastructure and dependable
+                retrieval pipelines.
               </p>
             </div>
           </div>
@@ -330,24 +355,24 @@ export default function ServicesPage() {
               </h3>
               <ul className="svc-ledger svc-ledger--dark">
                 <li>
-                  Structured data ingestion from spreadsheets, forms, databases,
-                  and external APIs
+                  Messy and unstructured data processing across PDFs,
+                  spreadsheets, and operational feeds
                 </li>
                 <li>
-                  Transformation and validation pipelines with clear failure
-                  visibility
+                  Document extraction pipelines with source provenance and
+                  validation checks
                 </li>
                 <li>
-                  Consolidated operational views tailored to actual team
-                  decisions
+                  Data transformation, normalization, chunking, and semantic
+                  indexing
                 </li>
                 <li>
-                  Data-readiness preparation for downstream machine learning and
-                  forecasting workflows
+                  Knowledge infrastructure engineered for reliable retrieval
+                  systems
                 </li>
                 <li>
-                  Documentation covering schemas, sources, and maintenance
-                  ownership
+                  Structured data pipelines with explicit schema and ownership
+                  documentation
                 </li>
               </ul>
             </div>
@@ -359,16 +384,16 @@ export default function ServicesPage() {
                 </h3>
                 <ul className="svc-cases svc-cases--dark">
                   <li>
-                    Replacing manually merged spreadsheet reports with repeatable
-                    pipelines
+                    Building repeatable extraction pipelines for high-volume
+                    technical documents
                   </li>
                   <li>
-                    Consolidating sales, inventory, and operational feeds into
-                    one view
+                    Structuring fragmented records into indexed corpora ready
+                    for retrieval
                   </li>
                   <li>
-                    Structuring historical records before introducing automated
-                    analysis
+                    Preparing operational data reliably before deploying AI
+                    applications or agents
                   </li>
                 </ul>
               </div>
@@ -378,7 +403,7 @@ export default function ServicesPage() {
                   href="/contact?type=data"
                   className="swiss-btn swiss-btn--invert"
                 >
-                  Enquire on data pipelines <span aria-hidden="true">→</span>
+                  Enquire on data infrastructure <span aria-hidden="true">→</span>
                 </Link>
               </div>
             </div>
@@ -402,24 +427,25 @@ export default function ServicesPage() {
             <div className="svc-offset__left">
               <span className="svc-num">03</span>
               <h2 id="svc-ops-heading" className="svc-title">
-                Custom Software &amp; Operations
+                Private AI &amp; Custom Engineering
               </h2>
               <p className="svc-lead">
-                Internal web applications, inventory tools, and operational
-                workflows engineered around how your business actually runs —
-                not off-the-shelf software your team works around.
+                Not every AI system belongs in a public cloud. We engineer
+                on-premises, air-gapped, and controlled-data AI deployments
+                alongside custom APIs, backends, and infrastructure
+                integrations.
               </p>
               <p className="svc-body">
-                Built for browser access across teams, shaped around your real
-                product structure, supplier relationships, and operational
-                constraints.
+                Designed around strict data boundaries, operational ownership,
+                and real integration constraints across existing internal
+                systems.
               </p>
               <div className="svc-cta-wrap">
                 <Link
                   href="/contact?type=inventory"
                   className="swiss-btn swiss-btn--dark"
                 >
-                  Enquire on custom software <span aria-hidden="true">→</span>
+                  Enquire on private AI &amp; engineering <span aria-hidden="true">→</span>
                 </Link>
               </div>
             </div>
@@ -431,23 +457,22 @@ export default function ServicesPage() {
                 </h3>
                 <ul className="svc-ledger">
                   <li>
-                    Stock and variant tracking aligned with your real catalog
-                    model
+                    On-premises AI deployments configured within organizational
+                    infrastructure
                   </li>
                   <li>
-                    Supplier order management, lead-time records, and reorder
-                    alerts
+                    Air-gapped AI environments designed for disconnected
+                    networks
                   </li>
                   <li>
-                    Internal dashboards focused on actionable operational
-                    metrics
+                    Private model inference pipelines and controlled-data AI
+                    systems
                   </li>
                   <li>
-                    Forecasting support built on verified historical sales
-                    records where data allows
+                    Custom APIs, backend services, and operational integrations
                   </li>
                   <li>
-                    Browser-based architecture with structured handover
+                    Infrastructure integration and clear operational handover
                     documentation
                   </li>
                 </ul>
@@ -459,16 +484,16 @@ export default function ServicesPage() {
                 </h3>
                 <ul className="svc-cases">
                   <li>
-                    Moving critical stock tracking off fragile shared
-                    spreadsheets
+                    Running document intelligence and retrieval without sending
+                    sensitive records to external APIs
                   </li>
                   <li>
-                    Coordinating purchase orders and inventory visibility across
-                    locations
+                    Integrating private inference services with existing
+                    databases and internal software
                   </li>
                   <li>
-                    Building focused internal portals instead of stacking
-                    disconnected SaaS subscriptions
+                    Building tailored operational backends instead of working
+                    around rigid SaaS limits
                   </li>
                 </ul>
               </div>
@@ -477,7 +502,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* ━━━ SERVICE 04 — WEB ENGINEERING & TECHNICAL SEO (Obsidian #080808) ━━━ */}
+      {/* ━━━ SERVICE 04 — DIGITAL PRODUCT & WEB ENGINEERING (SUPPORTING CAPABILITY) ━━━ */}
       <section
         id="websites"
         className="chapter chapter--obsidian svc-section"
@@ -485,7 +510,7 @@ export default function ServicesPage() {
       >
         <div className="swiss-container">
           <div className="section-meta-bar section-meta-bar--dark">
-            <span className="swiss-mono-meta">[04 / CAPABILITY]</span>
+            <span className="swiss-mono-meta">[04 / SUPPORTING CAPABILITY]</span>
             <span className="swiss-mono-micro">MEDIA SLOT: HF-05 (PENDING)</span>
           </div>
 
@@ -493,12 +518,12 @@ export default function ServicesPage() {
             <span className="svc-num svc-num--light">04</span>
             <div>
               <h2 id="svc-web-heading" className="svc-title svc-title--light">
-                Web Engineering &amp; Technical SEO
+                Digital Product &amp; Web Engineering
               </h2>
               <p className="svc-lead svc-lead--light">
-                Bespoke, responsive websites engineered with clean code,
-                semantic structure, accessibility, and technical search
-                foundations built in from day one.
+                A supporting discipline providing clean web interfaces, internal
+                business platforms, and rapid product prototypes that put AI and
+                data systems into everyday hands.
               </p>
             </div>
           </div>
@@ -510,24 +535,24 @@ export default function ServicesPage() {
               </h3>
               <ul className="svc-ledger svc-ledger--dark">
                 <li>
-                  Custom design systems and layouts tailored to your brand
-                  identity
+                  Custom websites built with semantic HTML and maintainable
+                  frontend architecture
                 </li>
                 <li>
-                  Responsive, mobile-first frontend engineering and semantic
-                  HTML
+                  Web applications tailored to operational workflows and AI
+                  interfaces
                 </li>
                 <li>
-                  Technical SEO foundations: metadata, canonical structure,
-                  indexing, and clean markup
+                  Internal business platforms for review, monitoring, and team
+                  coordination
                 </li>
                 <li>
-                  Content-management integration when teams need self-service
-                  updates
+                  Full-stack frontend and backend development integrated with
+                  APIs and databases
                 </li>
                 <li>
-                  Maintainable codebase handover with clear technical
-                  documentation
+                  Rapid MVP and prototype development to validate technical
+                  concepts early
                 </li>
               </ul>
             </div>
@@ -538,15 +563,16 @@ export default function ServicesPage() {
               </h3>
               <ul className="svc-cases svc-cases--dark">
                 <li>
-                  Replacing a slow, outdated, or template-bound company site
+                  Building clean operator interfaces over AI workflows, RAG
+                  systems, or data pipelines
                 </li>
                 <li>
-                  Structuring service and case-study pages for clear buyer
-                  navigation and search crawlability
+                  Shipping focused internal platforms or early product MVPs
+                  without bloated template stacks
                 </li>
                 <li>
-                  Launching a disciplined digital foundation aligned with brand
-                  credibility
+                  Engineering maintainable company sites aligned with technical
+                  brand credibility
                 </li>
               </ul>
 
@@ -555,7 +581,7 @@ export default function ServicesPage() {
                   href="/contact?type=website"
                   className="swiss-btn swiss-btn--invert"
                 >
-                  Enquire on web engineering <span aria-hidden="true">→</span>
+                  Enquire on product &amp; web engineering <span aria-hidden="true">→</span>
                 </Link>
               </div>
             </div>

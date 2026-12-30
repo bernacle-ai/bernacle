@@ -11,8 +11,9 @@ export default function SiteFooter() {
               <BernacleMark variant="horizontal" size="md" />
             </Link>
             <p className="site-footer__desc">
-              AI, machine learning, and technology engineering agency building
-              custom software, data pipelines, and intelligent workflows.
+              AI engineering and technology studio turning fragmented data,
+              complex documents, and repetitive workflows into reliable software
+              systems.
             </p>
           </div>
 
@@ -38,16 +39,16 @@ export default function SiteFooter() {
             <h2 className="site-footer__heading">Capabilities</h2>
             <ul>
               <li>
-                <Link href="/services#ai">AI Systems</Link>
+                <Link href="/services#ai">Applied AI &amp; Agents</Link>
               </li>
               <li>
-                <Link href="/services#data">Data &amp; BI</Link>
+                <Link href="/services#data">Data &amp; Knowledge</Link>
               </li>
               <li>
-                <Link href="/services#inventory">Operations Software</Link>
+                <Link href="/services#inventory">Private AI &amp; Engineering</Link>
               </li>
               <li>
-                <Link href="/services#websites">Web &amp; Technical SEO</Link>
+                <Link href="/services#websites">Digital Product &amp; Web</Link>
               </li>
             </ul>
           </div>
@@ -67,7 +68,7 @@ export default function SiteFooter() {
           <p className="swiss-mono-micro">
             © {new Date().getFullYear()} BERNACLE. All rights reserved.
           </p>
-          <p className="swiss-mono-micro">AI, ML &amp; Technology Engineering</p>
+          <p className="swiss-mono-micro">AI Engineering &amp; Technology Studio</p>
         </div>
       </div>
     </footer>

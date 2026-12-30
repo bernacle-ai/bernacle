@@ -16,7 +16,7 @@ const HOME_STRUCTURED_DATA = [
     url: "https://bernacle.com",
     logo: "https://bernacle.com/brand/bernacle-mark.svg",
     description:
-      "AI, machine learning, and technology engineering agency building custom software, data pipelines, and intelligent workflows.",
+      "AI engineering and technology studio building intelligent software systems that turn fragmented data, complex documents, and repetitive business workflows into reliable, usable technology.",
   },
   {
     "@context": "https://schema.org",
@@ -28,71 +28,71 @@ const HOME_STRUCTURED_DATA = [
 
 export const metadata: Metadata = {
   title: {
-    absolute: "BERNACLE — AI, ML & Technology Engineering",
+    absolute: "BERNACLE — AI Engineering & Technology Studio",
   },
   description:
-    "Custom AI systems, machine learning workflows, data pipelines, and software engineered around how your business actually operates.",
+    "From fragmented data and complex documents to intelligent agents and private AI infrastructure, Bernacle engineers practical systems that make complex work more manageable.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "BERNACLE — AI, ML & Technology Engineering",
+    title: "BERNACLE — AI Engineering & Technology Studio",
     description:
-      "Custom AI systems, machine learning workflows, data pipelines, and software engineered around how your business actually operates.",
+      "From fragmented data and complex documents to intelligent agents and private AI infrastructure, Bernacle engineers practical systems that make complex work more manageable.",
     url: "https://bernacle.com/",
     type: "website",
     siteName: "BERNACLE",
   },
   twitter: {
     card: "summary_large_image",
-    title: "BERNACLE — AI, ML & Technology Engineering",
+    title: "BERNACLE — AI Engineering & Technology Studio",
     description:
-      "Custom AI systems, machine learning workflows, data pipelines, and software engineered around how your business actually operates.",
+      "From fragmented data and complex documents to intelligent agents and private AI infrastructure, Bernacle engineers practical systems that make complex work more manageable.",
   },
 };
 
 const CAPABILITIES: CapabilityItem[] = [
   {
     index: "01",
-    title: "AI Systems & Automation",
+    title: "Applied AI & Intelligent Agents",
     summary:
-      "Custom agents, document processing, and workflow automation integrated with your tools.",
+      "Domain-specific AI applications, advanced RAG, document intelligence, autonomous agents, and human-in-the-loop automation.",
     href: "/services#ai",
     slot: "HF-02",
-    studyTitle: "AI Systems & Automation",
+    studyTitle: "Applied AI & Intelligent Agents",
     studyBrief:
       "Planned macro monochrome study of stacked optical glass and dark machined metal.",
   },
   {
     index: "02",
-    title: "Data Pipelines & Intelligence",
+    title: "Data Engineering & Knowledge Infrastructure",
     summary:
-      "Unified data infrastructure and internal reporting built for operational visibility.",
+      "Unstructured document extraction, transformation, indexing, retrieval systems, and structured data pipelines.",
     href: "/services#data",
     slot: "HF-03",
-    studyTitle: "Data Pipelines & Intelligence",
+    studyTitle: "Data Engineering & Knowledge Infrastructure",
     studyBrief:
       "Planned architectural study of repeating structural louvers under soft daylight.",
   },
   {
     index: "03",
-    title: "Custom Software & Operations",
+    title: "Private AI & Custom Engineering",
     summary:
-      "Internal tools, ERP workflows, and tailored platforms designed around real processes.",
+      "On-premises and air-gapped AI deployments, private inference, controlled-data systems, custom APIs, and backend engineering.",
     href: "/services#inventory",
     slot: "HF-04",
-    studyTitle: "Custom Software & Operations",
+    studyTitle: "Private AI & Custom Engineering",
     studyBrief:
       "Planned monochrome composition of modular steel bays and quiet concrete geometry.",
   },
   {
     index: "04",
-    title: "Web Engineering & Technical SEO",
+    title: "Digital Product & Web Engineering",
     summary:
-      "Fast, accessible web systems engineered for clarity, maintainability, and search structure.",
+      "Supporting capability covering custom websites, web applications, internal platforms, and rapid MVP prototypes.",
     href: "/services#websites",
     slot: "HF-05",
-    studyTitle: "Web Engineering & Technical SEO",
+    studyTitle: "Digital Product & Web Engineering",
     studyBrief:
       "Planned raking-light study of crisp folded architectural paper grid planes.",
   },
@@ -178,14 +178,15 @@ export default function Home() {
             {/* Left Columns 1–7: Independent High-Contrast Typography on Solid #080808 */}
             <div className="hero-split__content">
               <p className="swiss-mono-meta hero-split__eyebrow">
-                AI, ML &amp; TECHNOLOGY ENGINEERING
+                AI ENGINEERING &amp; TECHNOLOGY STUDIO
               </p>
               <h1 id="hero-heading" className="hero-split__title">
-                Intelligent systems, engineered around how you work.
+                Engineering intelligence for complex operations.
               </h1>
               <p className="hero-split__lead">
-                Custom AI workflows, data pipelines, and software designed for
-                real operational clarity.
+                From fragmented data and complex documents to intelligent agents
+                and private AI infrastructure, we engineer practical systems
+                that make complex work more manageable.
               </p>
               <div className="hero-split__actions">
                 <Link href="/contact" className="swiss-btn swiss-btn--invert">
@@ -227,7 +228,7 @@ export default function Home() {
               <span className="swiss-mono-micro hero-datum__sep" aria-hidden="true">
                 /
               </span>
-              <span className="swiss-mono-micro">AI, ML &amp; SOFTWARE</span>
+              <span className="swiss-mono-micro">AI ENGINEERING &amp; SOFTWARE</span>
             </div>
             <div className="hero-datum__center swiss-mono-micro">
               OPERATING DETAILS PENDING VERIFICATION
@@ -256,10 +257,10 @@ export default function Home() {
             </div>
             <div className="thesis-grid__body">
               <p>
-                We design and build custom AI, machine learning, and software
-                systems from the ground up — starting from actual operational
-                friction, human review checkpoints, and maintainable
-                architecture.
+                We design and build intelligent software systems that turn
+                fragmented data, complex documents, and repetitive business
+                workflows into reliable, usable technology — whether deployed in
+                private, on-premises, air-gapped, or controlled environments.
               </p>
               <ul className="thesis-tenets">
                 {THESIS_TENETS.map((tenet) => (
@@ -282,7 +283,7 @@ export default function Home() {
           <div className="datum-strip">
             <div className="datum-strip__item">
               <span className="swiss-mono-micro">DISCIPLINE</span>
-              <p>AI, ML, Data &amp; Custom Software</p>
+              <p>Applied AI, Agents, Data &amp; Private AI</p>
             </div>
             <div className="datum-strip__item">
               <span className="swiss-mono-micro">ENGAGEMENT</span>

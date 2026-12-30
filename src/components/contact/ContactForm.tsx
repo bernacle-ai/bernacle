@@ -12,10 +12,10 @@ interface ServiceOption {
 }
 
 const SERVICE_OPTIONS: ServiceOption[] = [
-  { value: "ai", label: "AI Systems & Automation" },
-  { value: "data", label: "Data Pipelines & Intelligence" },
-  { value: "inventory", label: "Custom Software & Operations" },
-  { value: "website", label: "Web Engineering & Technical SEO" },
+  { value: "ai", label: "Applied AI, RAG & Intelligent Agents" },
+  { value: "data", label: "Data Engineering & Knowledge Infrastructure" },
+  { value: "inventory", label: "Private AI & Custom Engineering" },
+  { value: "website", label: "Digital Product & Web Engineering" },
 ];
 
 const SERVICE_PARAM_MAP = new Map<string, Exclude<ServiceValue, "">>([

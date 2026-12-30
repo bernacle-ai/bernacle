@@ -15,14 +15,14 @@ const ABOUT_BREADCRUMB = {
 export const metadata: Metadata = {
   title: "About",
   description:
-    "BERNACLE is an AI, machine learning, and technology engineering agency building custom software, data pipelines, and intelligent workflows around real operational requirements.",
+    "Bernacle is an AI engineering and technology studio building intelligent software systems that turn fragmented data, complex documents, and repetitive workflows into reliable technology.",
   alternates: {
     canonical: "/about",
   },
   openGraph: {
     title: "About — BERNACLE",
     description:
-      "BERNACLE is an AI, machine learning, and technology engineering agency building custom software, data pipelines, and intelligent workflows.",
+      "Bernacle is an AI engineering and technology studio turning fragmented data, complex documents, and repetitive business workflows into reliable, usable technology.",
     url: "https://bernacle.com/about",
     type: "website",
     siteName: "BERNACLE",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "About — BERNACLE",
     description:
-      "AI, machine learning, and technology engineering agency focused on custom software around real operations.",
+      "AI engineering and technology studio focused on practical systems for complex operations.",
   },
 };
 
@@ -71,22 +71,22 @@ const APPROACH_PRINCIPLES = [
 const DISCIPLINE_LINKS = [
   {
     index: "01",
-    label: "AI Systems & Automation",
+    label: "Applied AI & Intelligent Agents",
     href: "/services#ai",
   },
   {
     index: "02",
-    label: "Data Pipelines & Intelligence",
+    label: "Data & Knowledge Infrastructure",
     href: "/services#data",
   },
   {
     index: "03",
-    label: "Custom Software & Operations",
+    label: "Private AI & Custom Engineering",
     href: "/services#inventory",
   },
   {
     index: "04",
-    label: "Web Engineering & Technical SEO",
+    label: "Digital Product & Web Engineering",
     href: "/services#websites",
   },
 ];
@@ -124,19 +124,21 @@ export default function AboutPage() {
           <div className="subpage-hero__meta">
             <span className="swiss-mono-meta">[ABOUT]</span>
             <span className="swiss-mono-micro">
-              AI, ML &amp; TECHNOLOGY ENGINEERING
+              AI ENGINEERING &amp; TECHNOLOGY STUDIO
             </span>
           </div>
 
           <div className="subpage-hero__grid">
             <div className="subpage-hero__lead">
               <h1 id="about-heading" className="subpage-hero__title">
-                Engineering software around how operations actually work.
+                Engineering intelligence for complex operations.
               </h1>
               <p className="subpage-hero__intro">
-                BERNACLE is an AI, machine learning, and technology engineering
-                agency focused on custom software, data pipelines, and
-                intelligent workflows built for real operational requirements.
+                Bernacle is an AI engineering and technology studio building
+                intelligent software systems that turn fragmented data, complex
+                documents, and repetitive business workflows into reliable,
+                usable technology — across cloud, on-premises, and air-gapped
+                environments.
               </p>
             </div>
 

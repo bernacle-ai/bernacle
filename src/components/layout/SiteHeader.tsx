@@ -191,7 +191,7 @@ export default function SiteHeader() {
 
           <div className="site-drawer__meta">
             <span className="swiss-mono-meta">
-              AI, ML &amp; TECHNOLOGY ENGINEERING
+              AI ENGINEERING &amp; TECHNOLOGY STUDIO
             </span>
             <span className="site-drawer__note">
               Direct contact details pending verification.
