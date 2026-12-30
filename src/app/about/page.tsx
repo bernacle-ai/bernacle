@@ -1,6 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import BernacleMark from "@/components/brand/BernacleMark";
+import JsonLd from "@/components/seo/JsonLd";
+
+const ABOUT_BREADCRUMB = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://bernacle.com/" },
+    { "@type": "ListItem", position: 2, name: "About", item: "https://bernacle.com/about" },
+  ],
+};
 
 export const metadata: Metadata = {
   title: "About",
@@ -8,6 +18,20 @@ export const metadata: Metadata = {
     "BERNACLE is an AI, machine learning, and technology engineering agency building custom software, data pipelines, and intelligent workflows around real operational requirements.",
   alternates: {
     canonical: "/about",
+  },
+  openGraph: {
+    title: "About — BERNACLE",
+    description:
+      "BERNACLE is an AI, machine learning, and technology engineering agency building custom software, data pipelines, and intelligent workflows.",
+    url: "https://bernacle.com/about",
+    type: "website",
+    siteName: "BERNACLE",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About — BERNACLE",
+    description:
+      "AI, machine learning, and technology engineering agency focused on custom software around real operations.",
   },
 };
 
@@ -93,6 +117,7 @@ const DELIVERY_PRINCIPLES = [
 export default function AboutPage() {
   return (
     <main className="about-editorial">
+      <JsonLd data={ABOUT_BREADCRUMB} />
       {/* ━━━ BAND 01 — EDITORIAL OPENING (Obsidian #080808) ━━━ */}
       <section className="subpage-hero" aria-labelledby="about-heading">
         <div className="swiss-container">

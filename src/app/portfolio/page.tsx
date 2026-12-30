@@ -1,5 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import JsonLd from "@/components/seo/JsonLd";
+
+const PORTFOLIO_BREADCRUMB = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://bernacle.com/" },
+    { "@type": "ListItem", position: 2, name: "Portfolio", item: "https://bernacle.com/portfolio" },
+  ],
+};
 
 export const metadata: Metadata = {
   title: "Portfolio",
@@ -7,6 +17,20 @@ export const metadata: Metadata = {
     "Editorial archive of BERNACLE engineering studies. Verified client case studies are withheld pending written attribution and permission; conceptual architecture studies are clearly labelled.",
   alternates: {
     canonical: "/portfolio",
+  },
+  openGraph: {
+    title: "Portfolio — BERNACLE",
+    description:
+      "Editorial archive of BERNACLE engineering studies. Verified client case studies are withheld pending permission; conceptual architecture studies are clearly labelled.",
+    url: "https://bernacle.com/portfolio",
+    type: "website",
+    siteName: "BERNACLE",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Portfolio — BERNACLE",
+    description:
+      "Editorial archive of BERNACLE conceptual engineering architecture studies.",
   },
 };
 
@@ -73,6 +97,7 @@ const CONCEPT_STUDIES = [
 export default function PortfolioPage() {
   return (
     <main className="portfolio-editorial">
+      <JsonLd data={PORTFOLIO_BREADCRUMB} />
       {/* ━━━ BAND 01 — EDITORIAL OPENING (Obsidian #080808) ━━━ */}
       <section className="subpage-hero" aria-labelledby="portfolio-heading">
         <div className="swiss-container">

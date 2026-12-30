@@ -1,5 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import JsonLd from "@/components/seo/JsonLd";
+
+const PLANS_BREADCRUMB = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://bernacle.com/" },
+    { "@type": "ListItem", position: 2, name: "Engagement Models", item: "https://bernacle.com/plans" },
+  ],
+};
 
 export const metadata: Metadata = {
   title: "Engagement Models",
@@ -7,6 +17,20 @@ export const metadata: Metadata = {
     "How BERNACLE approaches project-based engineering, defined-scope engagements, and ongoing technical collaboration. Commercial terms are confirmed per written scope.",
   alternates: {
     canonical: "/plans",
+  },
+  openGraph: {
+    title: "Engagement Models — BERNACLE",
+    description:
+      "How BERNACLE approaches project-based engineering, defined-scope engagements, and ongoing technical collaboration. Commercial terms are confirmed per written scope.",
+    url: "https://bernacle.com/plans",
+    type: "website",
+    siteName: "BERNACLE",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Engagement Models — BERNACLE",
+    description:
+      "How BERNACLE approaches project-based engineering, defined-scope engagements, and ongoing technical collaboration.",
   },
 };
 
@@ -136,6 +160,7 @@ const FAQS = [
 export default function PlansPage() {
   return (
     <main className="plans-editorial">
+      <JsonLd data={PLANS_BREADCRUMB} />
       {/* ━━━ BAND 01 — EDITORIAL OPENING (Obsidian #080808) ━━━ */}
       <section className="subpage-hero" aria-labelledby="plans-heading">
         <div className="swiss-container">

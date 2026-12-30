@@ -2,8 +2,16 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Blog - Bernacle",
-  description: "Insights, engineering updates, and company news from Bernacle.",
+  title: "Blog",
+  description:
+    "Legacy BERNACLE blog archive withheld from search indexing pending content verification and redesign.",
+  alternates: {
+    canonical: "/blog",
+  },
+  robots: {
+    index: false,
+    follow: true,
+  },
 };
 
 export default function Blog() {
@@ -107,7 +115,12 @@ export default function Blog() {
             </div>
             <div className="cta-band-actions blog-newsletter-wrap">
               <div className="blog-newsletter-form">
-                <input type="email" placeholder="Enter your email" className="blog-newsletter-input" />
+                <input
+                  type="email"
+                  aria-label="Email address"
+                  placeholder="Enter your email"
+                  className="blog-newsletter-input"
+                />
                 <button className="btn btn-primary">Subscribe</button>
               </div>
             </div>

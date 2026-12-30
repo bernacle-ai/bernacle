@@ -2,6 +2,16 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import ContactForm from "@/components/contact/ContactForm";
+import JsonLd from "@/components/seo/JsonLd";
+
+const CONTACT_BREADCRUMB = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://bernacle.com/" },
+    { "@type": "ListItem", position: 2, name: "Contact", item: "https://bernacle.com/contact" },
+  ],
+};
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -9,6 +19,20 @@ export const metadata: Metadata = {
     "Discuss an AI, machine learning, data pipeline, custom software, or web engineering problem with BERNACLE. Online email submission is currently pending backend integration.",
   alternates: {
     canonical: "/contact",
+  },
+  openGraph: {
+    title: "Contact — BERNACLE",
+    description:
+      "Discuss an AI, machine learning, data pipeline, custom software, or web engineering problem with BERNACLE.",
+    url: "https://bernacle.com/contact",
+    type: "website",
+    siteName: "BERNACLE",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact — BERNACLE",
+    description:
+      "Discuss an engineering problem with BERNACLE. Frontend validation active; email delivery pending integration.",
   },
 };
 
@@ -38,6 +62,7 @@ const BRIEF_GUIDES = [
 export default function ContactPage() {
   return (
     <main className="contact-editorial">
+      <JsonLd data={CONTACT_BREADCRUMB} />
       {/* ━━━ BAND 01 — EDITORIAL OPENING (Obsidian #080808) ━━━ */}
       <section className="subpage-hero" aria-labelledby="contact-heading">
         <div className="swiss-container">

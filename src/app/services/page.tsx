@@ -1,6 +1,99 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ServicesWorkflowDiagram from "@/components/architecture/ServicesWorkflowDiagram";
+import JsonLd from "@/components/seo/JsonLd";
+
+const SERVICES_STRUCTURED_DATA = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: "https://bernacle.com/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Services",
+        item: "https://bernacle.com/services",
+      },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "BERNACLE Engineering Services",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        item: {
+          "@type": "Service",
+          name: "AI Systems & Automation",
+          url: "https://bernacle.com/services#ai",
+          description:
+            "Custom agents, document processing, and workflow automation integrated with existing tools and human review checkpoints.",
+          provider: {
+            "@type": "Organization",
+            name: "BERNACLE",
+            url: "https://bernacle.com",
+          },
+        },
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        item: {
+          "@type": "Service",
+          name: "Data Pipelines & Intelligence",
+          url: "https://bernacle.com/services#data",
+          description:
+            "Unified data infrastructure, validation pipelines, and internal reporting systems built for operational visibility.",
+          provider: {
+            "@type": "Organization",
+            name: "BERNACLE",
+            url: "https://bernacle.com",
+          },
+        },
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        item: {
+          "@type": "Service",
+          name: "Custom Software & Operations",
+          url: "https://bernacle.com/services#inventory",
+          description:
+            "Internal tools, inventory tracking, and tailored software designed around real operational processes.",
+          provider: {
+            "@type": "Organization",
+            name: "BERNACLE",
+            url: "https://bernacle.com",
+          },
+        },
+      },
+      {
+        "@type": "ListItem",
+        position: 4,
+        item: {
+          "@type": "Service",
+          name: "Web Engineering & Technical SEO",
+          url: "https://bernacle.com/services#websites",
+          description:
+            "Accessible web architecture, structured markup, and maintainable web systems engineered for clarity.",
+          provider: {
+            "@type": "Organization",
+            name: "BERNACLE",
+            url: "https://bernacle.com",
+          },
+        },
+      },
+    ],
+  },
+];
 
 export const metadata: Metadata = {
   title: "Services",
@@ -8,6 +101,20 @@ export const metadata: Metadata = {
     "AI systems and automation, data pipelines and intelligence, custom software and operations, and web engineering built around real operational workflows.",
   alternates: {
     canonical: "/services",
+  },
+  openGraph: {
+    title: "Services — BERNACLE",
+    description:
+      "AI systems and automation, data pipelines and intelligence, custom software and operations, and web engineering built around real operational workflows.",
+    url: "https://bernacle.com/services",
+    type: "website",
+    siteName: "BERNACLE",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Services — BERNACLE",
+    description:
+      "AI systems and automation, data pipelines and intelligence, custom software and operations, and web engineering built around real operational workflows.",
   },
 };
 
@@ -52,6 +159,7 @@ const MATRIX_ROWS = [
 export default function ServicesPage() {
   return (
     <main className="services-editorial">
+      <JsonLd data={SERVICES_STRUCTURED_DATA} />
       {/* ━━━ BAND 01 — EDITORIAL OPENING (Obsidian #080808) ━━━ */}
       <section className="subpage-hero" aria-labelledby="services-heading">
         <div className="swiss-container">

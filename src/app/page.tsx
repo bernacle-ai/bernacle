@@ -6,6 +6,25 @@ import CapabilitiesIndex, {
   type CapabilityItem,
 } from "@/components/editorial/CapabilitiesIndex";
 import HomeArchitectureDiagram from "@/components/architecture/HomeArchitectureDiagram";
+import JsonLd from "@/components/seo/JsonLd";
+
+const HOME_STRUCTURED_DATA = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "BERNACLE",
+    url: "https://bernacle.com",
+    logo: "https://bernacle.com/brand/bernacle-mark.svg",
+    description:
+      "AI, machine learning, and technology engineering agency building custom software, data pipelines, and intelligent workflows.",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "BERNACLE",
+    url: "https://bernacle.com",
+  },
+];
 
 export const metadata: Metadata = {
   title: {
@@ -15,6 +34,20 @@ export const metadata: Metadata = {
     "Custom AI systems, machine learning workflows, data pipelines, and software engineered around how your business actually operates.",
   alternates: {
     canonical: "/",
+  },
+  openGraph: {
+    title: "BERNACLE — AI, ML & Technology Engineering",
+    description:
+      "Custom AI systems, machine learning workflows, data pipelines, and software engineered around how your business actually operates.",
+    url: "https://bernacle.com/",
+    type: "website",
+    siteName: "BERNACLE",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "BERNACLE — AI, ML & Technology Engineering",
+    description:
+      "Custom AI systems, machine learning workflows, data pipelines, and software engineered around how your business actually operates.",
   },
 };
 
@@ -137,6 +170,7 @@ const PROCESS_STEPS = [
 export default function Home() {
   return (
     <main className="home-editorial">
+      <JsonLd data={HOME_STRUCTURED_DATA} />
       {/* ━━━ BAND 01 — HERO (Concept A Asymmetric Split + Concept B Datum Bar) ━━━ */}
       <section className="hero-split" aria-labelledby="hero-heading">
         <div className="swiss-container hero-split__frame">
