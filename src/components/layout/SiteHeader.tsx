@@ -17,6 +17,7 @@ export default function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
   const drawerFirstLinkRef = useRef<HTMLAnchorElement>(null);
   const wasOpenRef = useRef(false);
 
@@ -39,15 +40,46 @@ export default function SiteHeader() {
 
     wasOpenRef.current = true;
     document.body.style.overflow = "hidden";
-    drawerFirstLinkRef.current?.focus();
+
+    // Wait one animation frame so visibility: visible is active before focus.
+    const focusFrame = requestAnimationFrame(() => {
+      drawerFirstLinkRef.current?.focus();
+    });
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpen(false);
+        return;
+      }
+
+      if (e.key === "Tab") {
+        const drawerLinks = drawerRef.current
+          ? Array.from(drawerRef.current.querySelectorAll<HTMLElement>("a[href]"))
+          : [];
+        const focusables: HTMLElement[] = [
+          ...(toggleRef.current ? [toggleRef.current] : []),
+          ...drawerLinks,
+        ];
+        if (focusables.length === 0) return;
+
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active = document.activeElement as HTMLElement | null;
+
+        if (e.shiftKey) {
+          if (!active || active === first || !focusables.includes(active)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (!active || active === last || !focusables.includes(active)) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
+      cancelAnimationFrame(focusFrame);
       window.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = "";
     };
@@ -115,6 +147,7 @@ export default function SiteHeader() {
 
       {/* Accessible Mobile Navigation Overlay */}
       <div
+        ref={drawerRef}
         id="mobile-nav-drawer"
         className={`site-drawer${open ? " is-open" : ""}`}
         aria-hidden={!open}

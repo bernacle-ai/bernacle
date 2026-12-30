@@ -1440,6 +1440,9 @@
   visibility: visible;
   pointer-events: auto;
   transform: translateY(0);
+  transition: opacity var(--dur-link) var(--ease-editorial),
+    transform var(--dur-link) var(--ease-editorial),
+    visibility 0s linear;
 }
 
 .site-drawer__inner {
@@ -1610,6 +1613,31 @@
   .site-footer__grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 40px 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .site-footer__logo {
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .site-footer__col ul {
+    gap: 0;
+  }
+  .site-footer__col a {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding-block: 8px;
+  }
+  .site-footer__cta {
+    min-width: 44px;
+    min-height: 44px;
+    padding-block: 8px;
+    margin-bottom: 12px;
   }
 }
 
@@ -4617,5 +4645,53 @@ main > section.is-revealed {
   main > section.is-reveal-pending {
     opacity: 1 !important;
     transform: none !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   STEP 11 — /BLOG RESPONSIVE FIX (NO GLOBAL OVERFLOW HIDDEN)
+   ═══════════════════════════════════════════════════════════════ */
+.blog-card--featured {
+  grid-column: span 8;
+}
+
+.blog-newsletter-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+}
+
+.blog-newsletter-input {
+  flex: 1 1 200px;
+  min-width: 0;
+  padding: 12px 16px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border-dark);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  outline: none;
+}
+
+.blog-newsletter-input:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 960px) {
+  .blog-card--featured {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 640px) {
+  .blog-card--featured {
+    grid-column: span 1;
+  }
+  .blog-newsletter-wrap {
+    width: 100%;
+  }
+  .blog-newsletter-form .btn {
+    min-height: 44px;
   }
 }

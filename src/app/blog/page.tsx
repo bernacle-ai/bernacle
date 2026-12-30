@@ -31,7 +31,7 @@ export default function Blog() {
           <div className="bento-grid" style={{ gridAutoRows: 'auto' }}>
             
             {/* Featured Post (Left) */}
-            <div className="bento-card" style={{ gridColumn: 'span 8', padding: '0', display: 'flex', flexDirection: 'column' }}>
+            <div className="bento-card blog-card--featured" style={{ padding: '0', display: 'flex', flexDirection: 'column' }}>
               <div style={{ background: 'var(--bg-dark-2)', height: '280px', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', borderBottom: '1px solid var(--border-light)' }}>
                 {/* Placeholder Image Graphic */}
                 <h2 style={{ fontSize: '48px', color: '#fff', textAlign: 'center', opacity: 0.8 }}>Bernacle <span style={{ color: 'var(--color-accent)' }}>x</span> Future</h2>
@@ -40,13 +40,13 @@ export default function Blog() {
                 </div>
               </div>
               <div style={{ padding: '32px' }}>
-                <h3 className="bento-card-title lg" style={{ marginBottom: '16px' }}>ModCon 2026: Bernacle's Developer Conference</h3>
+                <h3 className="bento-card-title lg" style={{ marginBottom: '16px' }}>ModCon 2026: Bernacle&apos;s Developer Conference</h3>
                 <p className="bento-card-desc">June 17, 2026</p>
               </div>
             </div>
 
             {/* Side Post (Right) */}
-            <div className="bento-card" style={{ gridColumn: 'span 4', padding: '0', display: 'flex', flexDirection: 'column' }}>
+            <div className="bento-card bento-card--third" style={{ padding: '0', display: 'flex', flexDirection: 'column' }}>
               <div style={{ background: 'var(--color-ink)', height: '280px', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', borderBottom: '1px solid var(--border-light)' }}>
                 <h2 style={{ fontSize: '32px', color: '#fff', opacity: 0.8 }}>v26.4</h2>
                 <div style={{ position: 'absolute', top: '24px', left: '24px', background: '#fff', color: 'var(--text-primary)', padding: '4px 12px', fontSize: '12px', fontWeight: 600, borderRadius: '4px' }}>
@@ -60,7 +60,7 @@ export default function Blog() {
             </div>
 
             {/* Standard Post 1 */}
-            <div className="bento-card" style={{ gridColumn: 'span 4', padding: '0', display: 'flex', flexDirection: 'column' }}>
+            <div className="bento-card bento-card--third" style={{ padding: '0', display: 'flex', flexDirection: 'column' }}>
               <div style={{ padding: '32px', flex: 1 }}>
                 <div style={{ marginBottom: '16px', fontSize: '12px', fontWeight: 600, color: 'var(--text-muted)' }}>
                   <span style={{ color: '#E83E8C', marginRight: '6px' }}>■</span> ENGINEERING
@@ -71,7 +71,7 @@ export default function Blog() {
             </div>
 
             {/* Standard Post 2 */}
-            <div className="bento-card" style={{ gridColumn: 'span 4', padding: '0', display: 'flex', flexDirection: 'column' }}>
+            <div className="bento-card bento-card--third" style={{ padding: '0', display: 'flex', flexDirection: 'column' }}>
               <div style={{ padding: '32px', flex: 1 }}>
                 <div style={{ marginBottom: '16px', fontSize: '12px', fontWeight: 600, color: 'var(--text-muted)' }}>
                   <span style={{ color: '#00C4B6', marginRight: '6px' }}>■</span> COMMUNITY
@@ -82,7 +82,7 @@ export default function Blog() {
             </div>
             
             {/* Standard Post 3 */}
-            <div className="bento-card" style={{ gridColumn: 'span 4', padding: '0', display: 'flex', flexDirection: 'column' }}>
+            <div className="bento-card bento-card--third" style={{ padding: '0', display: 'flex', flexDirection: 'column' }}>
               <div style={{ padding: '32px', flex: 1 }}>
                 <div style={{ marginBottom: '16px', fontSize: '12px', fontWeight: 600, color: 'var(--text-muted)' }}>
                   <span style={{ color: 'var(--color-accent)', marginRight: '6px' }}>■</span> COMPANY
@@ -105,9 +105,9 @@ export default function Blog() {
               <h2>Subscribe to our newsletter</h2>
               <p>Get the latest updates on product releases, engineering deep-dives, and company news.</p>
             </div>
-            <div className="cta-band-actions">
-              <div style={{ display: 'flex', gap: '8px' }}>
-                <input type="email" placeholder="Enter your email" style={{ padding: '12px 16px', borderRadius: 'var(--r-sm)', border: '1px solid var(--border-dark)', background: 'rgba(255,255,255,0.05)', color: '#fff', outline: 'none', minWidth: '250px' }} />
+            <div className="cta-band-actions blog-newsletter-wrap">
+              <div className="blog-newsletter-form">
+                <input type="email" placeholder="Enter your email" className="blog-newsletter-input" />
                 <button className="btn btn-primary">Subscribe</button>
               </div>
             </div>
