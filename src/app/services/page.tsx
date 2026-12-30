@@ -236,7 +236,7 @@ export default function ServicesPage() {
         <div className="swiss-container">
           <div className="section-meta-bar">
             <span className="swiss-mono-meta">[01 / CAPABILITY]</span>
-            <span className="swiss-mono-micro">MEDIA SLOT: HF-02 (PENDING)</span>
+            <span className="swiss-mono-micro">VISUAL REF: HF-02</span>
           </div>
 
           <div className="svc-layout-rail">
@@ -329,7 +329,7 @@ export default function ServicesPage() {
         <div className="swiss-container">
           <div className="section-meta-bar section-meta-bar--dark">
             <span className="swiss-mono-meta">[02 / CAPABILITY]</span>
-            <span className="swiss-mono-micro">MEDIA SLOT: HF-03 (PENDING)</span>
+            <span className="swiss-mono-micro">VISUAL REF: HF-03</span>
           </div>
 
           <div className="svc-wide-head">
@@ -420,7 +420,7 @@ export default function ServicesPage() {
         <div className="swiss-container">
           <div className="section-meta-bar">
             <span className="swiss-mono-meta">[03 / CAPABILITY]</span>
-            <span className="swiss-mono-micro">MEDIA SLOT: HF-04 (PENDING)</span>
+            <span className="swiss-mono-micro">VISUAL REF: HF-04</span>
           </div>
 
           <div className="svc-offset">
@@ -511,7 +511,7 @@ export default function ServicesPage() {
         <div className="swiss-container">
           <div className="section-meta-bar section-meta-bar--dark">
             <span className="swiss-mono-meta">[04 / SUPPORTING CAPABILITY]</span>
-            <span className="swiss-mono-micro">MEDIA SLOT: HF-05 (PENDING)</span>
+            <span className="swiss-mono-micro">VISUAL REF: HF-05</span>
           </div>
 
           <div className="svc-web-top">

@@ -1,7 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { SoftwareArchitectureSvg } from "@/components/architecture/EditorialSchematics";
 
 export type CapabilityItem = {
   index: string;
@@ -10,7 +12,9 @@ export type CapabilityItem = {
   href: string;
   slot: string;
   studyTitle: string;
-  studyBrief: string;
+  imageSrc?: string;
+  imageAlt?: string;
+  schematic?: "hf-05";
 };
 
 type CapabilitiesIndexProps = {
@@ -57,30 +61,39 @@ export default function CapabilitiesIndex({ items }: CapabilitiesIndexProps) {
       </ul>
 
       <figure className="capabilities-preview" aria-live="polite">
-        <div
-          className="media-slot media-slot--paper media-slot--four-three capabilities-plate"
-          role="img"
-          aria-label={`Media placeholder for ${active.slot}: ${active.studyTitle}`}
-        >
+        <div className="media-slot media-slot--paper media-slot--four-three media-slot--filled capabilities-plate capabilities-plate--media">
+          {items.map((cap, idx) => {
+            const isActive = idx === activeIndex;
+            return (
+              <div
+                key={cap.slot}
+                className={`capabilities-plate__layer${isActive ? " is-active" : ""}`}
+                aria-hidden={!isActive}
+              >
+                {cap.schematic === "hf-05" ? (
+                  <SoftwareArchitectureSvg theme="dark" />
+                ) : cap.imageSrc ? (
+                  <Image
+                    src={cap.imageSrc}
+                    alt={isActive ? cap.imageAlt ?? cap.studyTitle : ""}
+                    fill
+                    loading="lazy"
+                    sizes="(max-width: 1023px) calc(100vw - 32px), 540px"
+                    quality={85}
+                    className="media-plate__img"
+                  />
+                ) : null}
+              </div>
+            );
+          })}
           <span className="media-slot__corner media-slot__corner--tl" aria-hidden="true" />
           <span className="media-slot__corner media-slot__corner--tr" aria-hidden="true" />
           <span className="media-slot__corner media-slot__corner--bl" aria-hidden="true" />
           <span className="media-slot__corner media-slot__corner--br" aria-hidden="true" />
-
-          <div key={active.slot} className="capabilities-plate__inner">
-            <span className="swiss-mono-meta capabilities-plate__slot">
-              {active.slot} / 4:3 PLATE
-            </span>
-            <p className="capabilities-plate__title">{active.studyTitle}</p>
-            <p className="capabilities-plate__brief">{active.studyBrief}</p>
-            <span className="swiss-mono-micro capabilities-plate__status">
-              Asset awaiting separate approval
-            </span>
-          </div>
         </div>
         <figcaption className="capabilities-preview__caption">
           <span className="swiss-mono-micro">
-            FIG. {active.index} — {active.slot}
+            FIG. {active.index} — {active.slot} · {active.studyTitle.toUpperCase()}
           </span>
           <span className="swiss-mono-micro capabilities-preview__counter">
             {active.index} / 0{items.length}

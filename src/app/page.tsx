@@ -6,6 +6,10 @@ import CapabilitiesIndex, {
   type CapabilityItem,
 } from "@/components/editorial/CapabilitiesIndex";
 import HomeArchitectureDiagram from "@/components/architecture/HomeArchitectureDiagram";
+import {
+  DataPipelineSvg,
+  RagRetrievalSvg,
+} from "@/components/architecture/EditorialSchematics";
 import JsonLd from "@/components/seo/JsonLd";
 
 const HOME_STRUCTURED_DATA = [
@@ -59,9 +63,10 @@ const CAPABILITIES: CapabilityItem[] = [
       "Domain-specific AI applications, advanced RAG, document intelligence, autonomous agents, and human-in-the-loop automation.",
     href: "/services#ai",
     slot: "HF-02",
-    studyTitle: "Applied AI & Intelligent Agents",
-    studyBrief:
-      "Planned macro monochrome study of stacked optical glass and dark machined metal.",
+    studyTitle: "Applied AI & Document Intelligence",
+    imageSrc: "/media/hf-02-document-intelligence.png",
+    imageAlt:
+      "Layered monochrome technical engineering drawings and vellum drafting sheets with a small clear glass prism resting in the corner",
   },
   {
     index: "02",
@@ -71,8 +76,9 @@ const CAPABILITIES: CapabilityItem[] = [
     href: "/services#data",
     slot: "HF-03",
     studyTitle: "Data Engineering & Knowledge Infrastructure",
-    studyBrief:
-      "Planned architectural study of repeating structural louvers under soft daylight.",
+    imageSrc: "/media/hf-03-data-infrastructure.png",
+    imageAlt:
+      "Monochrome anodized-aluminum sorting tray showing loose raw paper slips transitioning through machined channels into aligned archival index plates",
   },
   {
     index: "03",
@@ -82,8 +88,9 @@ const CAPABILITIES: CapabilityItem[] = [
     href: "/services#inventory",
     slot: "HF-04",
     studyTitle: "Private AI & Custom Engineering",
-    studyBrief:
-      "Planned monochrome composition of modular steel bays and quiet concrete geometry.",
+    imageSrc: "/media/hf-04-compute-hardware.png",
+    imageAlt:
+      "Tight monochrome macro photograph of a CNC-milled matte-black anodized aluminum heatsink fin array joined to a chamfered graphite thermal block",
   },
   {
     index: "04",
@@ -92,9 +99,8 @@ const CAPABILITIES: CapabilityItem[] = [
       "Supporting capability covering custom websites, web applications, internal platforms, and rapid MVP prototypes.",
     href: "/services#websites",
     slot: "HF-05",
-    studyTitle: "Digital Product & Web Engineering",
-    studyBrief:
-      "Planned raking-light study of crisp folded architectural paper grid planes.",
+    studyTitle: "Modular Software Architecture",
+    schematic: "hf-05",
   },
 ];
 
@@ -120,23 +126,38 @@ const WORK_SLOTS = [
   {
     index: "01",
     slot: "HF-07a",
-    label: "Reserved Case Study 01",
+    label: "Applied AI & Document Retrieval Study",
+    description:
+      "Conceptual architecture schematic tracing documents through chunking, indexing, retrieval, and a human review gate. Not a client deployment.",
+    mediaLabel: "HF-07a conceptual schematic",
+    href: "/portfolio#study-01",
     aspect: "3 / 2",
     reverse: false,
+    kind: "rag" as const,
   },
   {
     index: "02",
     slot: "HF-07b",
-    label: "Reserved Case Study 02",
+    label: "Data Pipeline & Knowledge Infrastructure Study",
+    description:
+      "Conceptual pipeline schematic outlining extraction, validation, normalization, indexing, and isolated exception routing. Not a client deployment.",
+    mediaLabel: "HF-07b conceptual schematic",
+    href: "/portfolio#study-02",
     aspect: "3 / 2",
     reverse: true,
+    kind: "pipeline" as const,
   },
   {
     index: "03",
     slot: "HF-07c",
-    label: "Reserved Case Study 03",
+    label: "Private AI & Controlled-Data Study",
+    description:
+      "Conceptual environment study illustrating an isolated on-premises compute enclosure inside a controlled private bay. Not a client deployment.",
+    mediaLabel: "HF-07c environment study",
+    href: "/portfolio#study-03",
     aspect: "3 / 2",
     reverse: false,
+    kind: "photo" as const,
   },
 ];
 
@@ -346,51 +367,52 @@ export default function Home() {
                 className={`work-plate${item.reverse ? " is-reverse" : ""}`}
               >
                 <div
-                  className="media-slot media-slot--dark work-plate__media"
+                  className="media-slot media-slot--dark media-slot--filled work-plate__media"
                   style={{ aspectRatio: item.aspect }}
-                  role="img"
-                  aria-label={`Placeholder for ${item.slot} case study plate`}
                 >
+                  {item.kind === "rag" ? (
+                    <RagRetrievalSvg theme="dark" />
+                  ) : item.kind === "pipeline" ? (
+                    <DataPipelineSvg theme="dark" />
+                  ) : (
+                    <Image
+                      src="/media/hf-07c-private-ai-bay.png"
+                      alt="Symmetrical monochrome interior photograph of a single sealed matte-black compute cabinet inside an isolated raised-floor private server bay"
+                      fill
+                      loading="lazy"
+                      sizes="(max-width: 1023px) calc(100vw - 32px), 780px"
+                      quality={85}
+                      className="media-plate__img"
+                    />
+                  )}
                   <span className="media-slot__corner media-slot__corner--tl" aria-hidden="true" />
                   <span className="media-slot__corner media-slot__corner--tr" aria-hidden="true" />
                   <span className="media-slot__corner media-slot__corner--bl" aria-hidden="true" />
                   <span className="media-slot__corner media-slot__corner--br" aria-hidden="true" />
-                  <span className="work-plate__crosshair work-plate__crosshair--h" aria-hidden="true" />
-                  <span className="work-plate__crosshair work-plate__crosshair--v" aria-hidden="true" />
-                  <div className="media-slot__inner work-plate__slot-inner">
-                    <span className="swiss-mono-meta">{item.slot}</span>
-                    <span className="swiss-mono-micro">3:2 EDITORIAL PLATE</span>
-                    <span className="media-slot__status">
-                      Sanitized UI or architectural study pending verification
-                    </span>
-                  </div>
                 </div>
 
                 <div className="work-plate__meta">
                   <div className="work-plate__copy">
-                    <span className="swiss-mono-meta">{item.index} / ENGAGEMENT</span>
+                    <span className="swiss-mono-meta">{item.index} / CONCEPTUAL STUDY</span>
                     <h3>{item.label}</h3>
-                    <p>
-                      Project title, client permission, and measured outcome are
-                      withheld until verification is complete.
-                    </p>
+                    <p>{item.description}</p>
                     <dl className="work-spec-list">
                       <div className="work-spec-list__row">
-                        <dt className="swiss-mono-micro">STATUS</dt>
-                        <dd>Pending verification</dd>
+                        <dt className="swiss-mono-micro">CLASS</dt>
+                        <dd>Conceptual study</dd>
                       </div>
                       <div className="work-spec-list__row">
                         <dt className="swiss-mono-micro">MEDIA</dt>
-                        <dd>{item.slot} placeholder</dd>
+                        <dd>{item.mediaLabel}</dd>
                       </div>
                       <div className="work-spec-list__row">
                         <dt className="swiss-mono-micro">OUTCOME</dt>
-                        <dd>Withheld until confirmed</dd>
+                        <dd>Withheld until client verified</dd>
                       </div>
                     </dl>
                   </div>
-                  <Link href="/portfolio" className="swiss-action-link swiss-action-link--light">
-                    Portfolio index <span aria-hidden="true">→</span>
+                  <Link href={item.href} className="swiss-action-link swiss-action-link--light">
+                    View monograph <span aria-hidden="true">→</span>
                   </Link>
                 </div>
               </article>

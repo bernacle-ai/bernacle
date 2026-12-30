@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import BernacleMark from "@/components/brand/BernacleMark";
 import JsonLd from "@/components/seo/JsonLd";
@@ -189,26 +190,24 @@ export default function AboutPage() {
                 teams into fragile workarounds.
               </p>
               <figure className="abt-media-slot">
-                <div
-                  className="media-slot media-slot--paper abt-plate"
-                  role="img"
-                  aria-label="Placeholder for HF-06 monochrome studio photograph"
-                >
+                <div className="media-slot media-slot--paper media-slot--filled abt-plate">
+                  <Image
+                    src="/media/hf-06-studio-atmosphere.png"
+                    alt="Minimalist monochrome engineering studio desk with a closed dark-linen notebook, brushed-aluminum scale ruler, mechanical drafting pencil, and unlit articulated aluminum lamp under north-window daylight"
+                    fill
+                    loading="lazy"
+                    sizes="(max-width: 1023px) calc(100vw - 32px), 680px"
+                    quality={85}
+                    className="media-plate__img"
+                  />
                   <span className="media-slot__corner media-slot__corner--tl" aria-hidden="true" />
                   <span className="media-slot__corner media-slot__corner--tr" aria-hidden="true" />
                   <span className="media-slot__corner media-slot__corner--bl" aria-hidden="true" />
                   <span className="media-slot__corner media-slot__corner--br" aria-hidden="true" />
-                  <div className="media-slot__inner">
-                    <span className="swiss-mono-meta">HF-06</span>
-                    <span className="swiss-mono-micro">16:10 STUDIO PLATE</span>
-                    <span className="media-slot__status">
-                      Atmospheric architectural placeholder pending approval
-                    </span>
-                  </div>
                 </div>
                 <figcaption className="capabilities-preview__caption">
                   <span className="swiss-mono-micro">
-                    FIG. 06 — STUDIO ENVIRONMENT (PENDING)
+                    FIG. 06 — STUDIO ATMOSPHERE STUDY (HF-06)
                   </span>
                 </figcaption>
               </figure>

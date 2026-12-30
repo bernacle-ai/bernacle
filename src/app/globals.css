@@ -1772,6 +1772,35 @@
   height: 14px;
   border-color: currentColor;
   opacity: 0.45;
+  z-index: 3;
+  pointer-events: none;
+}
+.media-slot--filled {
+  padding: 0;
+  background: var(--color-obsidian-soft);
+}
+.media-slot--paper.media-slot--filled {
+  background: #ECECE8;
+}
+.media-slot--filled .media-slot__corner {
+  color: var(--color-chalk);
+  opacity: 0.55;
+}
+.media-slot--paper.media-slot--filled .media-slot__corner {
+  color: var(--color-ink);
+  opacity: 0.42;
+}
+.media-plate__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+.editorial-schematic {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 .media-slot__corner--tl { top: 12px; left: 12px; border-top: 1px solid; border-left: 1px solid; }
 .media-slot__corner--tr { top: 12px; right: 12px; border-top: 1px solid; border-right: 1px solid; }
@@ -2255,13 +2284,42 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-.capabilities-plate__inner {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-  text-align: left;
-  animation: plateFadeIn var(--dur-media) var(--ease-editorial);
+.media-slot.capabilities-plate--media {
+  position: relative;
+  padding: 0;
+  display: block;
+  background: var(--color-obsidian-soft);
+}
+
+.capabilities-plate__layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-media) var(--ease-editorial);
+}
+
+.capabilities-plate__layer.is-active {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 1;
+}
+
+.capabilities-plate--media .media-slot__corner {
+  color: var(--color-chalk);
+  opacity: 0.52;
+  width: 10px;
+  height: 10px;
+}
+.capabilities-plate--media .media-slot__corner--tl { top: 8px; left: 8px; }
+.capabilities-plate--media .media-slot__corner--tr { top: 8px; right: 8px; }
+.capabilities-plate--media .media-slot__corner--bl { bottom: 8px; left: 8px; }
+.capabilities-plate--media .media-slot__corner--br { bottom: 8px; right: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .capabilities-plate__layer {
+    transition: none;
+  }
 }
 
 .capabilities-plate__slot {
@@ -2291,7 +2349,7 @@
 
 .capabilities-preview__caption {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
   margin-top: 10px;
@@ -2300,6 +2358,8 @@
 
 .capabilities-preview__counter {
   color: var(--color-ink);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 @media (max-width: 1023px) {

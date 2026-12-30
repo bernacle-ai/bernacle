@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import {
+  DataPipelineSvg,
+  RagRetrievalSvg,
+} from "@/components/architecture/EditorialSchematics";
 import JsonLd from "@/components/seo/JsonLd";
 
 const PORTFOLIO_BREADCRUMB = {
@@ -229,40 +234,35 @@ export default function PortfolioPage() {
               <div
                 className={`pf-monograph${study.reverse ? " is-reverse" : ""}`}
               >
-                {/* Reserved Architectural Plate Placeholder */}
+                {/* Conceptual Architecture Visual Plate */}
                 <figure className="pf-monograph__media">
                   <div
-                    className={`media-slot ${isDark ? "media-slot--dark" : "media-slot--paper"} pf-plate`}
-                    role="img"
-                    aria-label={`Conceptual visual placeholder ${study.slot} for ${study.title}`}
+                    className={`media-slot ${isDark ? "media-slot--dark" : "media-slot--paper"} media-slot--filled pf-plate`}
                   >
+                    {study.slot === "HF-07a" ? (
+                      <RagRetrievalSvg theme="dark" />
+                    ) : study.slot === "HF-07b" ? (
+                      <DataPipelineSvg theme={isDark ? "dark" : "paper"} />
+                    ) : (
+                      <Image
+                        src="/media/hf-07c-private-ai-bay.png"
+                        alt="Symmetrical monochrome interior photograph of a single sealed matte-black compute cabinet inside an isolated raised-floor private server bay"
+                        fill
+                        loading="lazy"
+                        sizes="(max-width: 1023px) calc(100vw - 32px), 700px"
+                        quality={85}
+                        className="media-plate__img"
+                      />
+                    )}
                     <span className="media-slot__corner media-slot__corner--tl" aria-hidden="true" />
                     <span className="media-slot__corner media-slot__corner--tr" aria-hidden="true" />
                     <span className="media-slot__corner media-slot__corner--bl" aria-hidden="true" />
                     <span className="media-slot__corner media-slot__corner--br" aria-hidden="true" />
-                    <span
-                      className={`work-plate__crosshair work-plate__crosshair--h${isDark ? "" : " pf-crosshair--paper"}`}
-                      aria-hidden="true"
-                    />
-                    <span
-                      className={`work-plate__crosshair work-plate__crosshair--v${isDark ? "" : " pf-crosshair--paper"}`}
-                      aria-hidden="true"
-                    />
-                    <div
-                      className={`media-slot__inner ${isDark ? "work-plate__slot-inner" : "pf-plate__inner-paper"}`}
-                    >
-                      <span className="swiss-mono-meta">{study.slot}</span>
-                      <span className="swiss-mono-micro">3:2 CONCEPT PLATE</span>
-                      <span className="media-slot__status">
-                        Visual asset pending separate approval — not a client
-                        screenshot
-                      </span>
-                    </div>
                   </div>
                   <figcaption
                     className={`pf-plate__caption swiss-mono-micro${isDark ? " is-dark" : ""}`}
                   >
-                    FIG. {study.index} — CONCEPTUAL ARCHITECTURE REFERENCE
+                    FIG. {study.index} — {study.slot} · CONCEPTUAL STUDY (NOT A CLIENT SCREENSHOT)
                   </figcaption>
                 </figure>
 
