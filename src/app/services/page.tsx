@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ServicesWorkflowDiagram from "@/components/architecture/ServicesWorkflowDiagram";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -453,6 +454,9 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
+
+      {/* ━━━ BAND 05B — INTEGRATED WORKFLOW ARCHITECTURE (Obsidian #080808) ━━━ */}
+      <ServicesWorkflowDiagram />
 
       {/* ━━━ BAND 06 — CAPABILITIES MATRIX (Warm Paper #F6F6F4) ━━━ */}
       <section

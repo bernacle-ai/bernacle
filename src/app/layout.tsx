@@ -5,6 +5,7 @@ import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import SkipLink from "@/components/layout/SkipLink";
 import EditorialRevealObserver from "@/components/motion/EditorialRevealObserver";
+import ScrollAmbientGradient from "@/components/motion/ScrollAmbientGradient";
 
 const geist = Geist({
   subsets: ["latin"],
@@ -51,6 +52,7 @@ export default function RootLayout({
     <html lang="en" className={`${geist.variable} ${ibmPlexMono.variable}`}>
       <body>
         <SkipLink />
+        <ScrollAmbientGradient />
         <EditorialRevealObserver />
         <SiteHeader />
         <div id="main-content" tabIndex={-1}>

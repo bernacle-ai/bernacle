@@ -5,6 +5,7 @@ import BernacleMark from "@/components/brand/BernacleMark";
 import CapabilitiesIndex, {
   type CapabilityItem,
 } from "@/components/editorial/CapabilitiesIndex";
+import HomeArchitectureDiagram from "@/components/architecture/HomeArchitectureDiagram";
 
 export const metadata: Metadata = {
   title: {
@@ -278,6 +279,9 @@ export default function Home() {
           <CapabilitiesIndex items={CAPABILITIES} />
         </div>
       </section>
+
+      {/* ━━━ BAND 03B — 04-LAYER ENGINEERING ARCHITECTURE (Obsidian #080808) ━━━ */}
+      <HomeArchitectureDiagram />
 
       {/* ━━━ BAND 04 — SELECTED WORK STRUCTURAL PLATES (Obsidian #080808) ━━━ */}
       <section className="chapter chapter--obsidian" aria-labelledby="work-heading">
